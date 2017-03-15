@@ -1,6 +1,6 @@
 ### [Perfil de metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#perfil-de-metadatos-1)
  * [Agregar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-metadato)
- * Eliminar un metadato
+ * [Eliminar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#eliminar-un-metadato)
  * Modificar metadatos del formulario de carga (intro+links)
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicación)
@@ -136,7 +136,36 @@ Ver [Páginas de un item](https://github.com/uner-digital/DSpace/wiki/Operacione
 
 Ver [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
 
-### Eliminar un metadato (paso a paso como el anterior)
+### Eliminar un metadato
+
+> **ADVERTENCIA IMPORTANTE**: antes de realizar cualquier acción es importante hacer un _BACKUP_ de la base de datos!!!!!!
+
+Eliminar un metadato implica básicamente 2 acciones a nivel de base de datos:
+* Eliminar cualquier metadato correspondiente en la tabla `metadatavalue`.
+* Eliminar el metadato de la tabla `metadatafieldregistry`.
+
+Según la forma de eliminación que se utilice, estas acciones se pueden realizar automáticamente o manualmente. 
+
+## Eliminación manual
+ 1 - Primero se debe saber cuál es el `metadata_field_id` del metadato a eliminar (supongamos 'XY') y luego ejecutar la siguiente eliminación SQL:
+```sql
+DELETE FROM metadatavalue WHERE metadata_field_id  = 'XY';
+```
+ 2 - Luego eliminar el metadato de la tabla `metadatafieldregistry`:
+```sql
+DELETE FROM metadatafieldregistry WHERE metadata_field_id  = 'XY';
+```
+ 3 - Luego eliminar cada referencia al metadato en los archivos del sistema correspondientes a: registries, crosswalks, input-forms, y vista de XMLUI.
+
+## Eliminación automática mediante interfaz web (UI)
+1. Loguearse en DSpace como un administrador del sitio.
+2. Acceder a la opción *Registros > Metadatos* del menú de administración (URL admin/metadata-registry).
+3. Seguir el enlace sobre el schema correspondiente al metadato a eliminar.
+4. Seleccionar el checkbox correspondiente al metadato a eliminar en la tabla inferior y apretar el botón de borrado.
+5. Confirmar la eliminación.
+
+La desventaja de este método es que no realiza las eliminaciones en los archivos del sistema como se realiza en el _paso 3_ de la eliminación manual. 
+
 ### Modificar metadatos del formulario de carga (intro+links)
 
 ## Modificar mensajes de la aplicación
