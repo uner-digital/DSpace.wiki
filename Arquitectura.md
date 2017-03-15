@@ -7,7 +7,8 @@
 
 DSpace es un proyecto Maven escrito mayoritariamente en el lenguaje de programación JAVA. Se divide en varios subproyectos, y generalmente cada uno se corresponde con una aplicación en DSpace.
 
-## Capas en DSpace
+## Arquitectura
+
 DSpace se divide en varias capas donde se alojan distintas aplicaciones que implementan sus funcionalidades.
  * **Capa de Aplicación**:
    * Incluye todas las herramientas que permiten al exterior (usuarios u otros sistemas) hacer uso del repositorio; por ejemplo XMLUI, JSPUI, módulo OAI, SWORD Server, entre otros.
