@@ -1,7 +1,7 @@
 ### [Perfil de metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#perfil-de-metadatos-1)
  * [Agregar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-metadato)
  * [Eliminar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#eliminar-un-metadato)
- * Modificar metadatos del formulario de carga (intro+links)
+ * [Modificar metadatos del formulario de carga (intro+links)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-metadatos-del-formulario-de-carga)
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicación)
  * Plantillas de correo
@@ -167,6 +167,190 @@ DELETE FROM metadatafieldregistry WHERE metadata_field_id  = 'XY';
 La desventaja de este método es que no realiza las eliminaciones en los archivos del sistema como se realiza en el _paso 3_ de la eliminación manual. 
 
 ### Modificar metadatos del formulario de carga (intro+links)
+
+#### Agregar campo
+
+Agregar un campo para el metadato **'thesis.degree'**
+
+`<field>`:
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type>onebox</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+</field>
+```
+Tener en cuenta que esta forma no tiene básicamente ninguna restricción sobre su visualización.
+
+#### Restringir a una tipología documental en particular
+
+Utilizar el tag **`<type-bind>`**.
+
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type>onebox</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+</field>
+```
+#### Configurar obligatoriedad del campo
+
+Utilizar el campo **`<required>`** (además podemos indicar qué mensaje mostrarle al usuario cuando no completa este campo).
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type>onebox</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+  <required>¡Este campo no puede estar vacío! Debe indicar el grado correspondiente a la Tesis.</required>
+</field>
+```
+
+#### Configurar carga para usuario de Submission y Workflow
+Los formularios del [`input-forms.xml`](https://github.com/CICBA/DSpace/blob/master/dspace/config/input-forms.xml) son utilizados tanto en el proceso de [Submission](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow#submission) como en el de [Workflow](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow#workflow). 
+
+Si quisiéramos ocultar el campo para el Submission configuramos para que sólo aparezca en el Workflow:
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type>onebox</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+  <required>¡Este campo no puede estar vacío! Debe indicar el grado correspondiente a la Tesis.</required>
+  <visibility>workflow</visibility>
+</field>
+```
+
+Si quisiéramos que este campo sea visible para el usuario común pero utilizando un `<hint>` más sencillo, debemos agregar un campo adicional:
+```xml
+<!-- Sólo visible durante Submission-->
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <!-- ... -->
+  <hint>Indique el nivel de grado de su trabajo de Tesis.</hint>
+  <!-- ... -->
+  <visibility>submit</visibility>
+</field>
+
+<!-- Sólo visible durante Workflow-->
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <!-- ... -->
+  <hint>Indique el nivel de grado de su trabajo de Tesis. Utilice alguno de los valores especificados en el estándar de NDLTD para definir los niveles de educación relacionado a una Tesis.</hint>
+  <!-- ... -->
+  <visibility>workflow</visibility>
+</field>
+```
+
+#### Configurar campo para que sea repetible
+
+Utilizar el tag `<repeatable>`. Esta configuración acepta los valores `true` o `false`.
+
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type>onebox</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+  <repeatable>true</repeatable>
+  <required>¡Este campo no puede estar vacío! Debe indicar el grado correspondiente a la Tesis.</required>
+  <visibility>workflow</visibility>
+</field>
+```
+
+### Permitir seleccionar el lenguaje relativo al metadato
+Es común que a veces un metadato almacene texto en un lenguaje distinto al propio, por ejemplo en Portugués. DSpace permite indicar para cada metadato almacenado en la base de datos el lenguaje correspondiente al mismo. Para permitir la selección del lenguaje desde el formulario, es necesario agregar el tag `<language>` indicando en el mismo el value-pair que tendrá los lenguajes.
+
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type>onebox</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+  <repeatable>true</repeatable>
+  <required>¡Este campo no puede estar vacío! Debe indicar el grado correspondiente a la Tesis.</required>
+  <visibility>workflow</visibility>
+  <language value-pairs-name="language_values">true</language>
+</field>
+<!-- ... -->
+<form-value-pairs>
+  <value-pairs value-pairs-name="language_values" dc-term="{cualquier_valor}">
+    <pair>
+      <displayed-value>Español</displayed-value>
+      <stored-value>es</stored-value>
+    </pair>  
+    <pair>
+      <displayed-value>Inglés</displayed-value>
+      <stored-value>en</stored-value>
+    </pair>
+    <pair>
+      <displayed-value>Portugués</displayed-value>
+      <stored-value>pt</stored-value>
+    </pair>
+  </value-pairs>
+</form-value-pairs>
+```
+
+#### Seleccionar valores de una lista desplegable
+
+Podemos configurar el campo para que se visualice como un &lt;select&gt; HTML utilizando un tipo de campo **dropdown** y levante los valores necesarios de un `<value-pairs>`:
+
+```xml
+<field>
+  <dc-schema>thesis</dc-schema>
+  <dc-element>degree</dc-element>
+  <dc-qualifier>level</dc-qualifier>
+  <label>Nivel de grado de la Tesis</label>
+  <input-type value-pairs-name="thesis_degree_levels">dropdown</input-type>
+  <hint>Indique el nivel de grado de su trabajo de Tesis según los valores especificados en el estándar de NDLTD.</hint>
+  <type-bind>Tesis</type-bind>
+  <required>¡Este campo no puede estar vacío! Debe indicar el grado correspondiente a la Tesis.</required>
+  <visibility>workflow</visibility>
+</field>
+<!-- ... -->
+<form-value-pairs>
+  <value-pairs value-pairs-name="thesis_degree_levels" dc-term="{cualquier_valor}">
+    <pair>
+      <displayed-value>Undergraduate (pre-masters)</displayed-value>
+      <stored-value>0</stored-value>
+    </pair>  
+    <pair>
+      <displayed-value>Masters (pre-doctoral)</displayed-value>
+      <stored-value>1</stored-value>
+    </pair>
+    <pair>
+      <displayed-value>Doctoral (includes post-doctoral)</displayed-value>
+      <stored-value>2</stored-value>
+    </pair>
+  </value-pairs>
+</form-value-pairs>
+```
+
+#### Hacer el campo controlado por autoridad
+--> TODO <-- !!!!
 
 ## Modificar mensajes de la aplicación
 ## Discovery
