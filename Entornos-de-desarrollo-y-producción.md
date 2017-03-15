@@ -1,10 +1,28 @@
 # Armado del entorno de desarrollo
- * Dependencias
+ * [Dependencias](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#dependencias)
  * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
  * Descarga de fuentes
  * [Estructura de proyectos](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#estructura-de-proyectos)
  * Compilación y empaquetado: maven y ant
  * Deploy (idealmente eso se podría resolver con docker …)
+
+## Depenedencias
+
+Los siguientes son los requisitos comúnes de DSpace en su [v5.5](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware) y en su [v6.0](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware). Antes de instalar CICBA-DSpace, verificar cuál es la última sincronización con DSpace/DSpace para instalar las dependencias correctas, p.e. el release [CICBA-DSpace v5.5.0](https://github.com/CICBA/DSpace/releases/tag/dspace-cic-5.5.0) está basado en DSpace v5.5, y el release de CICBA-DSpace v6.0 está basado en DSpace v6.0. 
+
+* Sistema Operativo Unix-like
+* Oracle Java JDK 8 (ó OpenJDK 8)
+  * Configurarlo desde Eclipse.
+  * IMPORTANTE: si se instala la _OpenJDK_, instalar el paquete openjdk-8-jdk (_no_ instalar openjdk-8-jre, ya que necesitamos el paquete para desarrollo).
+* Apache Maven 3.0.5+
+  * JDK 1.6 o superior
+  * Internet Connection
+* Apache Ant 1.8+
+* PostgreSQL 9.4 o superior
+  * A partir de DSpace 6.x se necesita esta versión de PostgreSQL para poder instalar [pgcrypto](https://www.postgresql.org/docs/9.4/static/pgcrypto.html) en la base de datos.
+* Tomcat 8.x
+  * Tener en cuenta que algunas versiones de Tomcat ocasionan algunos [problemas](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-ServletEngine(ApacheTomcat7orlater,Jetty,CauchoResinorequivalent)) en DSpace.
+
 
 ## IDE
 
