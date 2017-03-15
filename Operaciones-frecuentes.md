@@ -1,34 +1,34 @@
-### [Perfil de metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/perfil-de-metadatos)
+### [Perfil de metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#perfil-de-metadatos-1)
  * Agregar un metadato (paso a paso con link a la documentación de cada aspecto a la wiki de uner o a la de dspace). Incluye:
    * input-forms,mapeos (oai, feed, google-scholar, messages ad-hoc, ítem-view, etc)
  * Eliminar un metadato (paso a paso como el anterior)
  * Modificar metadatos del formulario de carga (intro+links)
 
-### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/modificar-mensajes-de-la-aplicación)
+### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicación)
  * Plantillas de correo
  * Cambiar mensajes del formulario de carga (poner link a la parte de i18n)
  * Xmlui
  * Discovery
  * Páginas estáticas
 
-### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/discovery)
+### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#discovery)
 
  * Cambiar facets (agregar o quitar)
  * Agregar índices de browse
  * Cambiar cantidad de items listados por browse (resultPerPage)
 
-### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/oai)
+### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#oai)
  * Mapear un nuevo metadato
  * Revisar los datos que estan siendo indexados en el core OAI de solr → uso del prefix XOAI
  * Modificar el mapeo de tipologías para el SNRD u OpenAire
  * Validar perfil de metadatos ante el SNRD
 
-### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/estadísticas)
+### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
  * Activar/desactivar estadísticas al público
  * Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas
  * Modificar la visualización de la página de estadísticas (mencionar nombre de archivos y no mucho más)
 
-### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/modificación-de-la-vista)
+### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificación-de-la-vista)
  * Cambiar layout: header, footer, etc
  * Home
  * Community list
@@ -37,7 +37,7 @@
  * Visualización de listados de discovery
  * Cambiar visualización de estadísticas
 
-### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/configuraciones-frecuentes)
+### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-frecuentes)
  * Configuraciones personalizadas del servidor (local.cfg)
  * Cambiar hostname
  * Cambiar URL del servidor
@@ -46,7 +46,7 @@
  * Configuraciones generales del repositorio (local_custom.cfg)
    * Agregar un idioma.
    * GoogleAnalytics.
-### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/otras-acciones-frecuentes)
+### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#otras-acciones-frecuentes)
  * Agregar otro administrador del sistema
  * Ver el valor actual de una propiedad de configuración
  * Mantenimiento del índice de búsqueda (Regenerar)
