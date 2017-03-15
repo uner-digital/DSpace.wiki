@@ -3,7 +3,7 @@
  * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
  * [Descarga de fuentes](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#descarga-de-fuentes)
  * [Estructura de proyectos](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#estructura-de-proyectos)
- * Compilación y empaquetado: maven y ant
+ * [Compilación y empaquetado: maven y ant](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#compilación-y-empaquetado)
  * Deploy (idealmente eso se podría resolver con docker …)
 
 ## Depenedencias
@@ -188,3 +188,51 @@ Los [overlays](https://maven.apache.org/plugins/maven-war-plugin/overlays.html) 
 A modo ilustrativo, se muestra un overlay entre dos proyectos maven:
 
 ![maven_overlay_pequena](https://cloud.githubusercontent.com/assets/6214284/23913375/92ba5686-08c1-11e7-8699-a75dea44215b.png)
+
+## Compilación y empaquetado
+
+##### Crear el directorio de instalación de Dspace
+
+El directorio de instalación de DSpace contendrá todo el código de DSpace ya montado, con las dependencias resueltas y configurado, luego de ejecutar maven.
+```bash
+~$ cd [dspace-source]
+~$ mkdir install
+```
+
+##### Crear y configurar el archivo **local.cfg**
+
+En este archivo se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. Este archivo no se encuentra versionado, por lo que para crearlo debemos hacer los siguiente:
+```bash
+cd [dspace-source]
+cp local.cfg.EXAMPLE local.cfg
+### Luego debemos editar este archivo con nuestras configuraciones particulares
+```
+Para más información ir a la [documentación de DSpace](https://wiki.duraspace.org/display/DSDOC6x/Configuration+Reference#ConfigurationReference-Thelocal.cfgConfigurationPropertiesFile).
+
+##### Construir el paquete de instalación
+
+Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los siguientes parámetros.
+
+```bash
+~$ cd [dspace-source]
+~$ mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
+```
+
+> Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace v6 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
+Si se tiene un problema similar al de éste [enlace](http://stackoverflow.com/questions/13752519/how-to-change-maven-java-home), ejecutar la siguiente linea:
+```bash
+~$ JAVA_HOME=path_to_jdk_8 mvn package
+```
+
+Ésto permitirá que durante el tiempo de ejecución de <code>mvn</code> se utilice la JDK indicada en la variable de entorno *JAVA_HOME* (p.e. _/usr/lib/jvm/java-1.8.0-openjdk-i386/_).
+
+**NOTA**: el directorio al que apunta *JAVA_HOME* debe ser el del entorno del desarrollo de java (es decir, debe contener todas las herramientas disponibles en JRE, como _tools.jar_).
+
+##### Instalar el fuente de RIUNER
+
+Ahora se procede a instalar RIUNER a partir del instalador, que se encuentra en el directorio _[dspace-source]/dspace/target/dspace-installer_. 
+```bash
+~$ cd [dspace-source]/dspace/target/dspace-installer
+~$ ant fresh_install
+```
+En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo **build.xml** en _[dspace-source]/dspace/target/dspace-installer_.
