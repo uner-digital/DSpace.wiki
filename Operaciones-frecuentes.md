@@ -458,9 +458,9 @@ Para más información, ir a la página de [Discovery](https://wiki.duraspace.or
 
 #### Mapear un nuevo metadato
 
-Los campos en OAI se mapean a un determinado metadataFormat. Los metadataFormat se encuentran en **[dspace]/config/crosswalks/oai/metadataFormats** 
+Los campos en OAI se mapean a un determinado metadataFormat. Los metadataFormat se encuentran en [**[dspace]/config/crosswalks/oai/metadataFormats**](https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks/oai/metadataFormats) 
 
-Previamente los campos pueden ser formateados para un conetexto en particular en los transformers. Los transformers se encuentran en **[dspace]/config/crosswalks/oai/metadataFormats** 
+Previamente los campos pueden ser formateados para un conetexto en particular en los transformers. Los transformers se encuentran en [**[dspace]/config/crosswalks/oai/transformers**](https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks/oai/transformers)
 
 Ejemplo donde el metadato dc.type se formatea para driver y para snrd:
 
