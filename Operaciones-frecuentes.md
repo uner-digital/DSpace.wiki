@@ -126,6 +126,104 @@ Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vo
 Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo [`config/dspace.cfg`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/dspace.cfg), en la sección Authority Control Settings
 
 ### 4. Editar la visualización del ítem
+
+Ver [Páginas de un item](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#páginas-de-un-item)
+
+ 4. Agregar las traducciones necesarias (por lo menos el label del campo) en el archivo [`dspace/modules/xmlui/src/main/webapp/i18n/messages[_XX].xml`](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui/src/main/webapp/i18n) correspondiente. El 'XX' indica el lenguaje en el que se encuentran los traducciones de un archivo en particular, p.e. 'messages_es.xml' contiene las traducciones en español.
+
+### 5. Editar los mapeos o crosswalks de metadatos
+ Si corresponde, editar los archivos de mapeos ubicados en [https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks](config/crosswalks) para incluir el nuevo metadato en la lista de mapeos (OAI, Google Scholar, Sword, RSS/Atom/OpenSearch).
+
+Ver [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
+
+### Eliminar un metadato (paso a paso como el anterior)
+### Modificar metadatos del formulario de carga (intro+links)
+
+## Modificar mensajes de la aplicación
+## Discovery
+## OAI
+
+#### Mapear un nuevo metadato
+
+Los campos en OAI se mapean a un determinado metadataFormat. Los metadataFormat se encuentran en **[dspace]/config/crosswalks/oai/metadataFormats** 
+
+Previamente los campos pueden ser formateados para un conetexto en particular en los transformers. Los transformers se encuentran en **[dspace]/config/crosswalks/oai/metadataFormats** 
+
+Ejemplo donde el metadato dc.type se formatea para driver y para snrd:
+
+```xml
+	<!-- Formatting dc.type-->  
+	<xsl:template match="/doc:metadata/doc:element[@name='dc']/doc:element[@name='type']">
+		<xsl:variable name="type" select="./doc:element/doc:field[@name='value']/text()"/>
+		<xsl:call-template name="type-driver">
+			<xsl:with-param name="theValue" select="$type"/>				
+		</xsl:call-template>
+		<xsl:call-template name="type-snrd">
+			<xsl:with-param name="theValue" select="$type"/>
+		</xsl:call-template>
+	</xsl:template>
+
+	<xsl:template name="type-driver">
+		<xsl:param name="theValue" />
+		
+		<xsl:variable name="finalValue">
+			<xsl:choose>
+
+				...
+
+				<xsl:when test="$theValue ='Artículo'">
+					article
+				</xsl:when>
+				<xsl:when test="$theValue ='Comunicación'">
+					article
+				</xsl:when>
+
+				...
+
+			</xsl:choose>
+		</xsl:variable>
+		<doc:element name="type">
+			<doc:element name='driver'>
+				<doc:field name="value"><xsl:value-of select="normalize-space($finalValue)"/></doc:field>							
+			</doc:element>
+		</doc:element>
+	</xsl:template>
+
+```
+Una vez transformado los metadatos necesarios, se mapean los campos. 
+
+Ejemplo donde se mapea un campo `` dc.type ``(formateado para driver) con `` dc:type `` en `` cic_oai_dc.xsl ``:
+
+```xml
+<xsl:stylesheet 
+	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+	xmlns:doc="http://www.lyncode.com/xoai"
+	version="1.0">
+	<xsl:output omit-xml-declaration="yes" method="xml" indent="yes" />
+	
+	<xsl:template match="/">
+		<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" 
+			
+			...
+			
+			<!-- dc.type driver -->
+			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='type']/doc:element[@name='driver']/doc:field[@name='value']">
+				<dc:type><xsl:value-of select="concat('info:eu-repo/semantics/',.)" /></dc:type>
+			</xsl:for-each>
+
+			...
+
+
+		</oai_dc:dc>
+	</xsl:template>
+</xsl:stylesheet>
+```
+
+## Estadísticas
+## Modificar la vista
+
+#### Páginas de un item
+
  1. Abrir el archivo [`dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/aspect/artifactbrowser/item-view.xsl`](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/aspect/artifactbrowser/item-view.xsl)
  2. Ubicar el template con nombre itemSummaryView-DIM
  3. Si no se requiere ninguna visualización especial para el metadato, entonces agregar el siguiente fragmento de código en el lugar correspondiente. Ojo de no romper el XSL
@@ -137,18 +235,7 @@ Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesau
     </xsl:call-template>
     ```
     NOTA: si no aplica, puede omitirse el `@qualifier`.
- 4. Agregar las traducciones necesarias (por lo menos el label del campo) en el archivo `dspace/modules/xmlui/src/main/webapp/i18n/messages[_XX].xml` correspondiente. El 'XX' indica el lenguaje en el que se encuentran los traducciones de un archivo en particular, p.e. 'messages_es.xml' contiene las traducciones en español.
 
-### 5. Editar los mapeos o crosswalks de metadatos
- Si corresponde, editar los archivos de mapeos ubicados en [https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks](config/crosswalks) para incluir el nuevo metadato en la lista de mapeos (OAI, Google Scholar, Sword, RSS/Atom/OpenSearch).
 
-### Eliminar un metadato (paso a paso como el anterior)
-### Modificar metadatos del formulario de carga (intro+links)
-
-## Modificar mensajes de la aplicación
-## Discovery
-## OAI
-## Estadísticas
-## Modificar la vista
 ## Configuraciones frecuentes
 ## Otras acciones frecuentes
