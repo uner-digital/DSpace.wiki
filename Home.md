@@ -10,5 +10,3 @@ RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos
 * [Configuración del servidor de producción](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n)
 * [Operaciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes)
 * [Problemas frecuentes](https://github.com/uner-digital/DSpace/wiki/Problemas-frecuentes)
-
-(https://github.com/uner-digital/DSpace/wiki/Problemas-frecuentes)
