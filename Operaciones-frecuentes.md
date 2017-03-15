@@ -1,5 +1,5 @@
 ### [Perfil de metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#perfil-de-metadatos-1)
- * Agregar un metadato
+ * [Agregar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-metadato)
  * Eliminar un metadato
  * Modificar metadatos del formulario de carga (intro+links)
 
@@ -17,7 +17,7 @@
  * Cambiar cantidad de items listados por browse (resultPerPage)
 
 ### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#oai)
- * Mapear un nuevo metadato
+ * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
  * Revisar los datos que estan siendo indexados en el core OAI de solr → uso del prefix XOAI
  * Modificar el mapeo de tipologías para el SNRD u OpenAire
  * Validar perfil de metadatos ante el SNRD
