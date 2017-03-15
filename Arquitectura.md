@@ -1,5 +1,5 @@
-* Arquitectura
-  * Tecnología
+* [Arquitectura]:(https://github.com/uner-digital/DSpace/wiki/Arquitectura#arquitectura)
+  * [Tecnología]:(https://github.com/uner-digital/DSpace/wiki/Arquitectura#tecnología)
   * Modelo (dspace-api)
   * Aplicaciones (rest, xmlui, oai, sword, etc)
   * Módulos (embargo, google-scholar, discovery, auth, estadísticas, etc)
