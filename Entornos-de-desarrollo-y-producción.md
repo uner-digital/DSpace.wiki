@@ -1,4 +1,3 @@
-# Armado del entorno de desarrollo
  * [Dependencias](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#dependencias)
  * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
  * [Descarga de fuentes](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#descarga-de-fuentes)
