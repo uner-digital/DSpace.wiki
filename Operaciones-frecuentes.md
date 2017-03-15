@@ -1,7 +1,6 @@
 ### [Perfil de metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#perfil-de-metadatos-1)
- * Agregar un metadato (paso a paso con link a la documentación de cada aspecto a la wiki de uner o a la de dspace). Incluye:
-   * input-forms,mapeos (oai, feed, google-scholar, messages ad-hoc, ítem-view, etc)
- * Eliminar un metadato (paso a paso como el anterior)
+ * Agregar un metadato
+ * Eliminar un metadato
  * Modificar metadatos del formulario de carga (intro+links)
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicación)
@@ -120,14 +119,14 @@ Para utilizar estos elementos es necesario que el metadato en cuestión este con
 
 #### Uso del plugin de DSpace
 
-Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vocabulary>), asegurarse de que exista el xml en el directorio config/controlled-vocabularies, con la estructura correspondiente.
+Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vocabulary>), asegurarse de que exista el xml en el directorio [`config/controlled-vocabularies`](https://github.com/uner-digital/DSpace/tree/master/dspace/config/controlled-vocabularies), con la estructura correspondiente.
 
 #### Uso de Plungins personalizados
 
-Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo `config/dspace.cfg`, en la sección Authority Control Settings
+Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo [`config/dspace.cfg`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/dspace.cfg), en la sección Authority Control Settings
 
 ### 4. Editar la visualización del ítem
- 1. Abrir el archivo `dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl`
+ 1. Abrir el archivo [`dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/aspect/artifactbrowser/item-view.xsl`](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/aspect/artifactbrowser/item-view.xsl)
  2. Ubicar el template con nombre itemSummaryView-DIM
  3. Si no se requiere ninguna visualización especial para el metadato, entonces agregar el siguiente fragmento de código en el lugar correspondiente. Ojo de no romper el XSL
 
@@ -141,7 +140,7 @@ Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesau
  4. Agregar las traducciones necesarias (por lo menos el label del campo) en el archivo `dspace/modules/xmlui/src/main/webapp/i18n/messages[_XX].xml` correspondiente. El 'XX' indica el lenguaje en el que se encuentran los traducciones de un archivo en particular, p.e. 'messages_es.xml' contiene las traducciones en español.
 
 ### 5. Editar los mapeos o crosswalks de metadatos
- Si corresponde, editar los archivos de mapeos ubicados en config/crosswalks para incluir el nuevo metadato en la lista de mapeos (OAI, Google Scholar, Sword, RSS/Atom/OpenSearch).
+ Si corresponde, editar los archivos de mapeos ubicados en [https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks](config/crosswalks) para incluir el nuevo metadato en la lista de mapeos (OAI, Google Scholar, Sword, RSS/Atom/OpenSearch).
 
 ### Eliminar un metadato (paso a paso como el anterior)
 ### Modificar metadatos del formulario de carga (intro+links)
