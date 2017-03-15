@@ -12,7 +12,7 @@
 
 ### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#discovery)
 
- * Cambiar facets (agregar o quitar)
+ * [Cambiar facets (agregar o quitar)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-facets)
  * Agregar índices de browse
  * Cambiar cantidad de items listados por browse (resultPerPage)
 
@@ -170,6 +170,106 @@ La desventaja de este método es que no realiza las eliminaciones en los archivo
 
 ## Modificar mensajes de la aplicación
 ## Discovery
+
+### Ejemplos de configuraciones en discovery.xml.
+
+#### No indexar ciertos metadatos.
+
+Como excluir los metadatos dc.description.provenance para items y dc.rights para comunidades/colecciones:
+
+```xml
+<property name="toIgnoreMetadataFields">
+    <map>
+        <entry>
+            <key><util:constant static-field="org.dspace.core.Constants.COMMUNITY"/></key>
+            <list>
+                <value>dc.rights</value>
+            </list>
+        </entry>
+        <entry>
+            <key><util:constant static-field="org.dspace.core.Constants.COLLECTION"/></key>
+            <list>
+                <value>dc.rights</value>
+            </list>
+        </entry>
+        <entry>
+            <key><util:constant static-field="org.dspace.core.Constants.ITEM"/></key>
+            <list>
+                <value>dc.description.provenance</value>
+            </list>
+        </entry>
+    </map>
+</property>
+```
+
+#### Cambiar facets
+
+Configurar un filtro de búsqueda que no está incluido como facet:
+
+```xml
+<bean id="searchFilterTitle" class="org.dspace.discovery.configuration.DiscoverySearchFilter">
+    <property name="indexFieldName" value="title"/>
+    <property name="metadataFields">
+        <list>
+            <value>dc.title</value>
+        </list>
+    </property>
+</bean>
+```
+
+Las siguiente propiedades tienen como objetivo: 
+
+ * ***indexFieldName:*** Nombre del filtro de búsqueda con el que solr indexara el metadato.
+ * ***metadataFields:*** Lista de los metadatos que deben ser incluidos en el facet.
+
+Los facets extienden de los filtros de búsqueda agregando algunas propiedades como se muestra a continuación:
+
+```xml
+<bean id="searchFilterAuthor" class="org.dspace.discovery.configuration.DiscoverySearchFilterFacet">
+    <property name="indexFieldName" value="author"/>
+    <property name="metadataFields">
+        <list>
+            <value>dcterms.creator.author</value>
+            <value>dcterms.creator.compilator</value>
+            <value>dcterms.creator.corporate</value>
+            <value>dcterms.creator.editor</value>
+        </list>
+    </property>
+    <property name="facetLimit" value="10"/>
+    <property name="sortOrderSidebar" value="COUNT"/>
+    <property name="sortOrderFilterPage" value="COUNT"/>
+</bean>
+```
+
+#### Facets jerárquicos (basados en taxonomías)
+
+Para implementar esta funcionalidad el valor del metadato debe estar compuesto por los términos divididos por un divisor. Por ejemplo "CARTOGRAPHY::PHOTOGRAMMETRY", donde Cartography y Photogrammetry son términos, dividos por "::". 
+
+El facet mostrará el nivel superior, y al cliquear en él el resto de los facets serán visualizados. 
+
+```xml
+<bean id="searchFilterSubject" class="org.dspace.discovery.configuration.HierarchicalSidebarFacetConfiguration">
+    <property name="indexFieldName" value="subject"/>
+    <property name="metadataFields">
+        <list>
+            <value>dc.subject</value>
+        </list>
+    </property>
+    <property name="sortOrder" value="COUNT"/>
+    <property name="splitter" value="::"/>
+    <property name="skipFirstNodeLevel" value="false"/>
+</bean>
+```
+
+Notar que la clase SidebarFacetConfiguration cambió a HierarchicalSidebarFacetConfiguration.
+
+Propiedades:
+
+ * ***splitter***: el divisor utilizado para separar nodos.
+ * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
+
+Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
+
 ## OAI
 
 #### Mapear un nuevo metadato
