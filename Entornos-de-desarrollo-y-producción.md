@@ -2,7 +2,7 @@
  * Dependencias
  * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
  * Descarga de fuentes
- * Estructura de proyectos
+ * [Estructura de proyectos](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#estructura-de-proyectos)
  * Compilación y empaquetado: maven y ant
  * Deploy (idealmente eso se podría resolver con docker …)
 
@@ -91,7 +91,7 @@ Una amplia [lista de IDEs](https://en.wikibooks.org/wiki/Java_Programming/Java_I
 
 DSpace es una plataforma escrita en JAVA y dividido en una jerarquía de proyectos Maven.
 
-## Directorios importantes en DSpace
+#### Directorios importantes en DSpace
 
 Básicamente se tienen 3 directorios principales:
 * **directorio de código fuente**
@@ -100,7 +100,7 @@ Básicamente se tienen 3 directorios principales:
 
 Se puede encontrar una descripción detallada de éstos en la sección [Directory and Files](https://wiki.duraspace.org/display/DSDOC6x/Directories+and+Files) en la documentación oficial.
 
-## Proyectos Maven
+#### Proyectos Maven
 
 DSpace es un proyecto maven compuesto de otros subproyectos maven.
 ![Estructura de proyectos Maven](https://cloud.githubusercontent.com/assets/6214284/23761795/c5b83dfc-04d2-11e7-952b-701059367324.png)
