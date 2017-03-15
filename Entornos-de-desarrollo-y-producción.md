@@ -1,6 +1,6 @@
 # Armado del entorno de desarrollo
  * Dependencias
- * [IDE]https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n/#ide
+ * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
  * Descarga de fuentes
  * Estructura de proyectos: indicar dónde se debe meter mano
  * Compilación y empaquetado: maven y ant
