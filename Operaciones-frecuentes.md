@@ -19,7 +19,7 @@
 ### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#oai)
  * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
  * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
- * [Modificar el mapeo de tipologías para el SNRD u OpenAire](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Modificar-el-mapeo-de-tipologías-para-el-SNRD-u-OpenAire)
+ * [Modificar el mapeo de tipologías para el SNRD u OpenAire](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-el-mapeo-de-tipolog%C3%ADas-para-el-snrd-u-openaire)
  * Validar perfil de metadatos ante el SNRD
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
@@ -279,6 +279,7 @@ Utilizar el tag `<repeatable>`. Esta configuración acepta los valores `true` o 
 ```
 
 ### Permitir seleccionar el lenguaje relativo al metadato
+
 Es común que a veces un metadato almacene texto en un lenguaje distinto al propio, por ejemplo en Portugués. DSpace permite indicar para cada metadato almacenado en la base de datos el lenguaje correspondiente al mismo. Para permitir la selección del lenguaje desde el formulario, es necesario agregar el tag `<language>` indicando en el mismo el value-pair que tendrá los lenguajes.
 
 ```xml
@@ -542,9 +543,13 @@ Ejemplo:
 
 ## Modificar el mapeo de tipologías para el SNRD u OpenAire
 
-Para modificar el mapeo de tipologías, modificar el archivo [xoai.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
 
-Ejemplo de mapo del campo dc.type para SNRD:
+
+## Agregar un nuevo tipo documento para OAI
+
+Para agregar un nuevo tipo de documento a OAI, modificar el archivo [xoai.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
+
+Ejemplo de mapeo del campo dc.type para SNRD:
 
 ```xml
 <CustomCondition id="snrdDocumentsubtypeFilter">
