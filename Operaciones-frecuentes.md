@@ -41,7 +41,7 @@
  * Cambiar layout: header, footer, etc
  * Home
  * Community list
- * Página de un ítem
+ * [Vista de un ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#vista-de-un-item)
  * Páginas estáticas
  * Visualización de listados de discovery
  * Cambiar visualización de estadísticas
@@ -623,6 +623,32 @@ Ejemplo de mapeo del campo dc.type para SNRD:
     ```
     NOTA: si no aplica, puede omitirse el `@qualifier`.
 
+## Modificación de la vista
+
+### Vista de un ítem
+
+La de vista de un item puede ser modificada en `dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl`.
+
+#### Visualizar nuevo metadato
+Para visualizar un nuevo metadato (ejemplo [dcterms.isFormatOf](http://purl.org/dc/terms/isFormatOf)), primero hay que localizar en qué parte de la página HTML queremos ponerlo.
+
+Una vez localizada esta parte dentro del `item-view.xsl`, agregar el siguiente fragmento de código:
+```xml
+<xsl:call-template name="render-metadata">
+    <xsl:with-param name="field" select="'dcterms.isFormatOf'"/>
+    <xsl:with-param name="container" select="'li'"/>
+</xsl:call-template>
+```
+
+Y luego configurar el `messages_es.xml` y `messages.xml` para que se visualice el label del metadato en español e inglés respectivamente:
+*messages_es.xml*
+```xml
+<message key="xmlui.dri2xhtml.METS-1.0.item-dcterms_isFormatOf">Es formato de</message>
+```
+*messages.xml*
+```xml
+<message key="xmlui.dri2xhtml.METS-1.0.item-dcterms_isFormatOf">Is format of</message>
+```
 
 ## Configuraciones frecuentes
 ## Otras acciones frecuentes
