@@ -231,6 +231,8 @@ Para modificar la [registry de metadatos](https://wiki.duraspace.org/display/DSD
 ***
 Para una guía completa de todas las operaciones posibles a ejecutar desde línea de comandos, leer la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) en DSpace.
 
+## Errores y accesos al log
+
 * DSpace log: 
   * **[dspace]/log/dspace.log** (generalmente)
 * Solr log: 
