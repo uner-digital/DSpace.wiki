@@ -15,7 +15,7 @@
     * [Testear configuración de email](https://github.com/uner-digital/DSpace/wiki/Arquitectura#testear-configuraci%C3%B3n-de-email)
     * [Re-indexar cores de discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai)
     * [Cargar nuevos metadatos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#cargar-nuevos-metadatos-al-sistema)
-    * [Errores y accesos al log](https://github.com/uner-digital/DSpace/wiki/Arquitectura#Errores-y-accesos-al-log)
+    * [Errores y accesos al log](https://github.com/uner-digital/DSpace/wiki/Arquitectura#errores-y-accesos-al-log)
 
 
 
