@@ -1,5 +1,5 @@
 * [Proceso de carga (submission)](https://github.com/uner-digital/DSpace/wiki/Ingesta#submission)
-* [Formularios de carga de metadatos (input-forms.xml)](https://github.com/uner-digital/DSpace/wiki/Ingesta#input-forms.xml)
+* [Formularios de carga de metadatos (input-forms.xml)](https://github.com/uner-digital/DSpace/wiki/Ingesta#input-formsxml)
 * [Flujos de trabajo (workflow)](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflow)
 * Importación / exportación de metadatos
 
@@ -61,10 +61,10 @@ Este archivo XML consta de la siguiente estructura:
     </submission-definitions>
 </item-submission>
 ```
-###### &lt;submission-map&gt;
+##### &lt;submission-map&gt;
 Podemos definir varios &lt;submission-process&gt; y mapearlos con las colecciones que querramos en la sección &lt;submission-map&gt; (como por ejemplo un submission para una [colección de autoarchivo](https://github.com/CICBA/DSpace/blob/b16ffe7af50de7a8d50e9f2226ef2b661666bbef/dspace/config/item-submission.xml#L21)). Existe un mapeo por defecto llamado *traditional*, el cual fue diseñado para mapear con cualquier colección que no tenga definido un &lt;name-map&gt; específico.
 
-###### &lt;step&gt;
+##### &lt;step&gt;
 Los &lt;steps&gt; pueden definirse tanto en la sección de &lt;step-definitions&gt; como dentro de cada &lt;submission-process&gt;. El orden en el que éstos aparecen en el &lt;submission-process&gt; definen el orden de ejecución que tendrán.
 
 Su estructura consta de los siguientes elementos:
@@ -131,11 +131,11 @@ En el archivo [input-forms.xml](https://github.com/uner-digital/DSpace/blob/mast
 
  </form-value-pairs>
 ```
-###### &lt;form-map&gt;
+##### &lt;form-map&gt;
 Se pueden definir una cantidad arbitraria de formularios, y cada uno mapea con una colección particular. Al igual que en el item-submission.xml, existe un formulario por defecto llamado *traditional* que aplica para cualquier colección que NO tenga definido un formulario.
 
 
-###### &lt;field&gt;
+##### &lt;field&gt;
 Los [&lt;field&gt;](https://wiki.duraspace.org/display/DSDOC5x/Submission+User+Interface#SubmissionUserInterface-CompositionofaField) son los elementos que permiten la interacción entre el usuario y DSpace. Definen la correspondencia entre un campo del formulario y un metadato del sistema, además de otras restricciones sobre el campo. Los elementos que componen un campo son:
 * **&lt;dc-schema&gt;, &lt;dc-element&gt;, &lt;dc-qualifier&gt;**: Definen el esquema, elemento y calificador de un metadato. P.e.: _dc.date.issued_. El único elemento opcional de estos es el &lt;dc-qualifier&gt;.
 * **&lt;repeteable&gt;**: indica si el campo admite múltiples instancias o no.
@@ -220,15 +220,15 @@ workflow.framework=xmlworkflow
 	   </workflow>
 </wf-config>
 ```
-###### &lt;workflow-map&gt;
+##### &lt;workflow-map&gt;
 
 Acá se definen el mapeo de colecciones a workflows. Al igual que en el Submission, existe un mapeo genérico llamado ```workflow="default"``` que mapea con cualquier colección que no tenga definido un mapeo específico. También se pueden definir mapeos específicos para colecciones particulares, como la de autoarchivo con handle 11746/2. 
 
-###### &lt;workflow&gt;
+##### &lt;workflow&gt;
 
 En estos elementos se definen los pasos a ejecutar en un workflow y el flujo de ejecución. Un workflow consta de un nombre (atributo *name*) y de una indicación del paso inicial (atributo *start*).
 
-###### &lt;step&gt;
+##### &lt;step&gt;
 
 Dentro de cada workflow se pueden escribir la serie de pasos a ejecutar, y el orden de ejecución no depende del orden de aparición en este archivo, sino del flujo definido. Un paso consta de:
 * **id**: string que identifica al paso.
@@ -237,11 +237,11 @@ Dentro de cada workflow se pueden escribir la serie de pasos a ejecutar, y el or
 * **nextStep**: si la ejecución de este paso termina correctamente, este atributo indica el paso siguiente a ejecutar.
 * **&lt;alternativeOutcome&gt;**: desde acá también se puede definir el próximo paso a ejecutarse, pero en esta sección se puede determinar el siguiente paso a ejecutar según el código de salida resultante de la ejecución del paso actual (a través del atributo *status*).
 
-###### &lt;actions&gt;
+##### &lt;actions&gt;
 
 Son la unidades básicas de ejecución dentro de un paso. Cada acción son realizadas de forma automáticas o mediante un usuario. Una vez que un usuario se adjudica la ejecución de un paso, pasará a ejecutar todas sus acciones  
 
-###### &lt;roles&gt;
+##### &lt;roles&gt;
 
 ```xml
 <role id="Administrador_CIC" name="CIC-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
