@@ -41,7 +41,7 @@
  * Cambiar layout: header, footer, etc
  * Home
  * Community list
- * [Vista de un ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#vista-de-un-item)
+ * [Vista de un ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#vista-de-un-%C3%ADtem)
  * Páginas estáticas
  * Visualización de listados de discovery
  * Cambiar visualización de estadísticas
