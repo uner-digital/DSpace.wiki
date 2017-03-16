@@ -37,7 +37,7 @@
  * Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas
  * Modificar la visualización de la página de estadísticas (mencionar nombre de archivos y no mucho más)
 
-### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificación-de-la-vista)
+### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificaci%C3%B3n-de-la-vista)
  * Cambiar layout: header, footer, etc
  * Home
  * Community list
