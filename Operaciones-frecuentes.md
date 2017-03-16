@@ -12,7 +12,7 @@
    * [Hacer el campo controlado por autoridad](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#hacer-el-campo-controlado-por-autoridad)
 
 
-### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicación)
+### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicaci%C3%B3n)
  * Plantillas de correo
  * Cambiar mensajes del formulario de carga (poner link a la parte de i18n)
  * Xmlui
@@ -390,6 +390,29 @@ Podemos configurar el campo para que se visualice como un &lt;select&gt; HTML ut
 --> TODO <-- !!!!
 
 ## Modificar mensajes de la aplicación
+
+### Agregar páginas estáticas
+
+Las páginas estáticas se encuentran bajo el directorio `[/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page)`. En el final del nombre del archivo se agrega un sufijo indicando el idioma, por ejemplo *_es* (español), *_en* (inglés).
+
+#### Agregar una página estática
+1. Crear un archivo XHTML bajo el directorio `/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page`. Por ej., agregamos la página 'hello_world_es.xhtml'
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<div>
+    <h4>¡Hola Mundo!</h4>
+</div>
+```
+Y también en inglés en la página 'hello_world_en.xhtml'
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<div>
+    <h4>¡Hello world!</h4>
+</div>
+```
+
 ## Discovery
 
 ### Ejemplos de configuraciones en discovery.xml.
@@ -490,6 +513,10 @@ Propiedades:
  * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
 
 Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
+
+## Modificar mensajes de la aplicación
+
+
 
 ## OAI
 
