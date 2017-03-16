@@ -42,7 +42,7 @@
  * Home
  * Community list
  * [Vista de un ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#vista-de-un-%C3%ADtem)
- * Páginas estáticas
+ * [Páginas estáticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#p%C3%A1ginas-est%C3%A1ticas)
  * Visualización de listados de discovery
  * Cambiar visualización de estadísticas
 
@@ -391,27 +391,6 @@ Podemos configurar el campo para que se visualice como un &lt;select&gt; HTML ut
 
 ## Modificar mensajes de la aplicación
 
-### Páginas estáticas
-
-Las páginas estáticas se encuentran bajo el directorio `[/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page)`. En el final del nombre del archivo se agrega un sufijo indicando el idioma, por ejemplo *_es* (español), *_en* (inglés).
-
-#### Agregar una página estática
-1. Crear un archivo XHTML bajo el directorio `/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page`. Por ej., agregamos la página 'hello_world_es.xhtml'
-```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-
-<div>
-    <h4>¡Hola Mundo!</h4>
-</div>
-```
-Y también en inglés en la página 'hello_world_en.xhtml'
-```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-
-<div>
-    <h4>¡Hello world!</h4>
-</div>
-```
 
 ## Discovery
 
@@ -675,6 +654,28 @@ Y luego configurar el `messages_es.xml` y `messages.xml` para que se visualice e
 *messages.xml*
 ```xml
 <message key="xmlui.dri2xhtml.METS-1.0.item-dcterms_isFormatOf">Is format of</message>
+```
+
+### Páginas estáticas
+
+Las páginas estáticas se encuentran bajo el directorio `[/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page)`. En el final del nombre del archivo se agrega un sufijo indicando el idioma, por ejemplo *_es* (español), *_en* (inglés).
+
+#### Agregar una página estática
+1. Crear un archivo XHTML bajo el directorio `/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page`. Por ej., agregamos la página 'hello_world_es.xhtml'
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<div>
+    <h4>¡Hola Mundo!</h4>
+</div>
+```
+Y también en inglés en la página 'hello_world_en.xhtml'
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<div>
+    <h4>¡Hello world!</h4>
+</div>
 ```
 
 ## Configuraciones frecuentes
