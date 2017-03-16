@@ -10,7 +10,14 @@
     * [Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Arquitectura#submission-y-workflow)
     * [Google-analytics](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-analytics)
     * [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estadísticas)
-  * Línea de comandos
+  * [Línea de comandos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#línea-de-comandos)
+    * [Agregar un nuevo usuario](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#agregar-un-nuevo-usuario)
+    * [Testear configuración de email](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#testear-configuraci%C3%B3n-de-email)
+    * [Re-indexar cores de discovery y oai](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#re-indexar-cores-discovery-y-oai)
+    * [Cargar nuevos metadatos](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#cargar-nuevos-metadatos-al-sistema)
+    * [Errores y accesos al log](https://github.com/uner-digital/DSpace/wiki/Errores-y-accesos-al-log)
+
+
 
 DSpace es un proyecto Maven escrito mayoritariamente en el lenguaje de programación JAVA. Se divide en varios subproyectos, y generalmente cada uno se corresponde con una aplicación en DSpace.
 
@@ -178,3 +185,78 @@ La forma mas sencilla de utilizarlo es ingresando a la dirección del servidor d
 DSpace provee una herramienta para interactuar con las estadísticas de SOLR, el uso esta herramienta esta especificado en 
 
 https://wiki.duraspace.org/display/DSDOC4x/Managing+Usage+Statistics
+
+### Línea de comandos
+
+> Todas las acciones por línea de comandos deben ejecutarse en el directorio de instalación de DSpace, y no en el directorio del código fuente.
+
+## Agregar un nuevo usuario
+- Nuevo **Administrador** del sistema
+```bash
+./bin/dspace create-administrator
+```
+- Nuevo usuario común
+```bash
+./bin/dspace user --add -l es -g Nombre -s Apellido -m email@dominio.com -p <password>
+```
+## Testear configuración de email
+```bash
+./bin/dspace test-email
+```
+## Re-indexar cores discovery y oai
+#### Discovery
+Ante cambios en la configuración de Discovery, es necesario reconstruir todo el índice...
+```bash
+./bin/dspace index-discovery -bos
+```
+Sino simplemente basta con actualizarlo (sin parámetros `-bos`)
+```bash
+./bin/dspace index-discovery
+```
+#### OAI
+Ante cambios en el código de la aplicación OAI, es necesario reconstruir todo el índice...
+```bash
+./bin/dspace oai import -co
+```
+Sino simplemente basta con actualizarlo (sin los parámetros `-co`)
+```bash
+./bin/dspace oai import
+```
+## Cargar nuevos metadatos al sistema
+Para modificar la [registry de metadatos](https://wiki.duraspace.org/display/DSDOC6x/Metadata+and+Bitstream+Format+Registries) en DSpace
+```bash
+./bin/dspace registry-loader -metadata /path/to/new-metadata.xml
+```
+
+***
+Para una guía completa de todas las operaciones posibles a ejecutar desde línea de comandos, leer la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) en DSpace.
+
+* DSpace log: 
+  * **[dspace]/log/dspace.log** (generalmente)
+* Solr log: 
+  * **[dspace]/log/solr.log** (generalmente)
+* Tomcat log directory: **[tomcat]/logs** (generalmente)
+  *  **[tomcat]** instalación de tomcat.
+* (Sólo para XMLUI) Cocoon log: 
+  * **[dspace]/log/cocoon.log**
+
+
+Para ver el log de dspace en tiempo real, se puede ejecutar el siguiente comando en linux
+
+```
+tail -F /var/logs/dspace.log
+```
+
+que dará una salida similar a 
+
+```
+2009-05-18 12:52:45,935 WARN  org.dspace.app.webui.servlet.DSpaceServlet @ name\
+@place:session_id=F32DD4066DD475B8841A2A2204961B9A:ip_addr=1.2\
+.3.4:database_error:org.postgresql.util.PSQLException: ERROR: duplicate key \
+violates unique constraint "metadatafieldregistry_pkey"
+org.postgresql.util.PSQLException: ERROR: duplicate key violates unique constra\
+int "metadatafieldregistry_pkey"
+        at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryE\
+xecutorImpl.java:1525)
+```
+
