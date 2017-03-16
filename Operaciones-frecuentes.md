@@ -21,7 +21,7 @@
  * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
  * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
  * [Modificar el mapeo de tipologías para el SNRD u OpenAire](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-el-mapeo-de-tipolog%C3%ADas-para-el-snrd-u-openaire)
- * [Agregar un nuevo tipo documento para OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-OAI)
+ * [Agregar un nuevo tipo documento para OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-oai)
  * Validar perfil de metadatos ante el SNRD
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
@@ -177,6 +177,7 @@ Para agregar un nuevo tipo de documento, modificar [input-forms.xml]()
 
 ```xml
 
+Ejemplo donde se muestra como agregar el tipo "Documento de trabajo".
 
 <value-pairs value-pairs-name="uner_types" dc-term="dc_type">
 	<pair>
@@ -192,6 +193,8 @@ Para agregar un nuevo tipo de documento, modificar [input-forms.xml]()
 </value-pairs>
 
 ```
+
+De ser necesario mapear en OAI, ver [Agregar un nuevo tipo documento para OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-oai)
 
 #### Agregar campo
 
