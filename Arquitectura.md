@@ -6,10 +6,10 @@
     * [Discovery](https://github.com/uner-digital/DSpace/wiki/Arquitectura#discovery)
     * [Embargo](https://github.com/uner-digital/DSpace/wiki/Arquitectura#embargo)
     * [Authority Managment](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authority)
-    * [SUbmission y Workflow](https://github.com/uner-digital/DSpace/wiki/Arquitectura#submission-y-workflow)
-    * [Google-scholar](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-scholar)
+    * [Internazionalización](https://github.com/uner-digital/DSpace/wiki/Arquitectura#internazionalización)
+    * [Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Arquitectura#submission-y-workflow)
+    * [Google-analytics](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-analytics)
     * [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estadísticas)
-
   * Línea de comandos
 
 DSpace es un proyecto Maven escrito mayoritariamente en el lenguaje de programación JAVA. Se divide en varios subproyectos, y generalmente cada uno se corresponde con una aplicación en DSpace.
@@ -89,13 +89,13 @@ El módulo de embargo actual se basa en la existencia de "Resource Policies" res
 
 ### Authority Managment
 
-## ¿Qué es un autoridad?
+#### ¿Qué es un autoridad?
 
 Una **autoridad** es una fuente de valores fijos para un dominio determinado, donde cada valor es identificado por una clave.
 
 La necesidad de unificar los puntos de acceso a un determinado catálogo bibliográfico y entidad asociadas, como autores, es el origen del concepto de autoridades. 
 
-## Herramienta de gestión de autoridades
+#### Herramienta de gestión de autoridades
 
 La gestión de autoridades se realiza sobre una plataforma definida especialmente para CIC-DIGITAL y que se sustenta sobre el software de gestión de contenidos **Drupal** y varios módulos complementarios.
 
@@ -132,3 +132,49 @@ El módulo de Submission persiste datos en la base de datos cada vez que un env�
 Para gestionar la carga de items en un repositorio, DSpace ofrece un mecanismo de revisión para determinar cuándo un envío de una publicación está apto o no para su archivo en el repositorio. Este mecanimos recibe el nombre de "Workflow" y básicamente define un conjunto de pasos a seguir. Cuando estos pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
 
 Existen 2 variante para la implementación del Workflow en DSpace: "Legacy 3-step Workflow" y el "XMLWorkflow".
+
+### Google-Analytics
+
+Google Analytics es una herramienta de analítica web de la empresa Google. Ofrece información agrupada del tráfico que llega a los sitios web según la audiencia, la adquisición, el comportamiento y las conversiones que se llevan a cabo en el sitio web.
+
+Se pueden obtener informes como el seguimiento de usuarios exclusivos, el rendimiento del segmento de usuarios, los resultados de las diferentes campañas de marketing online, las sesiones por fuentes de tráfico, tasas de rebote, duración de las sesiones, contenidos visitados, conversiones (para ecommerce), etc. Este producto se desarrolló basándose en la compra de Urchin (hasta entonces la mayor compañía de análisis estadístico de páginas web) por parte de Google.
+
+#### Configuración
+
+En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que las siguientes configuraciones esten descomentadas
+
+* application.name = Dummy project 
+(la documentación de DSpace hace la siguiente aclaracion con respecto a este valor: _"Not sure if this property is required but it was in the example code provided by Google. Please do not delete."_, por lo que no deberia modificarse ese valor)
+
+* table.id = ga:12345678
+  * loguear en el dashboard de google analytics
+  * ir a la sección de admin
+  * seleccionar la opción _ver configuración_ en la columna que dice "_ver todos los datos del sitio web_"
+  * La propiedad es _ID de vista_ (a pesar de la confusión que podrían generar los nombres) este valor debe reemplazar la parte numerica del ejemplo de arriba
+
+* account.email = El email que se genera automáticamente cuando se crea el proyecto en https://console.developers.google.com/project
+
+* certificate.location = _La ruta al archivo P12 que descargamos previamente_
+
+* authorization.admin.usage = true
+
+#### Links útiles
+
+https://wiki.duraspace.org/display/DSDOC5x/DSpace+Google+Analytics+Statistics
+https://developers.google.com/analytics/devguides/reporting/core/v3/
+https://developers.google.com/identity/protocols/OAuth2ServiceAccount
+https://console.developers.google.com/iam-admin/projects
+https://www.google.com/analytics
+
+
+## Estadísticas
+
+Paralelamente se cuenta con un módulo de estadísticas provisto por Apache SOLR que registra datos crudos de todos los accesos realizados al sistema. Para utilizar este modulo es necesario tener un mínimo conocimiento del lenguaje de consultas de SOLR
+
+La forma mas sencilla de utilizarlo es ingresando a la dirección del servidor de SOLR (indicada en la propiedad solr.server del archivo de configuración local.cfg) donde se provee una interfaz relativamente amigable para realizar las consultas
+
+![](http://i570.photobucket.com/albums/ss142/adornofacundo/solrExample_zpslphhu8ey.png)
+
+DSpace provee una herramienta para interactuar con las estadísticas de SOLR, el uso esta herramienta esta especificado en 
+
+https://wiki.duraspace.org/display/DSDOC4x/Managing+Usage+Statistics
