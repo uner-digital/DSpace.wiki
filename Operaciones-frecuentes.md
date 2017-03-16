@@ -2,7 +2,15 @@
  * [Agregar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-metadato)
  * [Eliminar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#eliminar-un-metadato)
  * [Modificar metadatos del formulario de carga (intro+links)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-metadatos-del-formulario-de-carga)
- * [Agregar un nuevo tipo de documento](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-de-documento)
+   * [Agregar un nuevo tipo de documento](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-de-documento)
+   * [Agregar campo al formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Agregar-campo-al-formulario-de-carga)
+   * [Configurar obligatoriedad del campo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Configurar-obligatoriedad-del-campo)
+   * [Configurar carga para usuario de Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Configurar-carga-para-usuario-de-Submission-y-Workflow)
+   * [Configurar campo para que sea repetible](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Configurar-campo-para-que-sea-repetible)
+   * [Permitir seleccionar el lenguaje relativo al metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Permitir-seleccionar-el-lenguaje-relativo-al-metadato)
+   * [Seleccionar valores de una lista desplegable](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Seleccionar-valores-de-una-lista-desplegable)
+   * [Hacer el campo controlado por autoridad](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Hacer-el-campo-controlado-por-autoridad)
+
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicación)
  * Plantillas de correo
