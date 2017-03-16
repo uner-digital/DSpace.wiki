@@ -2,6 +2,7 @@
  * [Agregar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-metadato)
  * [Eliminar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#eliminar-un-metadato)
  * [Modificar metadatos del formulario de carga (intro+links)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-metadatos-del-formulario-de-carga)
+ * [Agregar un nuevo tipo de documento](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-de-documento)
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicación)
  * Plantillas de correo
@@ -20,6 +21,7 @@
  * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
  * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
  * [Modificar el mapeo de tipologías para el SNRD u OpenAire](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-el-mapeo-de-tipolog%C3%ADas-para-el-snrd-u-openaire)
+ * [Agregar un nuevo tipo documento para OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-OAI)
  * Validar perfil de metadatos ante el SNRD
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
@@ -167,6 +169,29 @@ DELETE FROM metadatafieldregistry WHERE metadata_field_id  = 'XY';
 La desventaja de este método es que no realiza las eliminaciones en los archivos del sistema como se realiza en el _paso 3_ de la eliminación manual. 
 
 ### Modificar metadatos del formulario de carga (intro+links)
+
+
+### Agregar un nuevo tipo de documento
+
+Para agregar un nuevo tipo de documento, modificar [input-forms.xml]()
+
+```xml
+
+
+<value-pairs value-pairs-name="uner_types" dc-term="dc_type">
+	<pair>
+
+		...
+
+		<displayed-value>Documento de trabajo</displayed-value>
+		<stored-value>uner:types/articulo/documento_de_trabajo</stored-value>
+
+		...
+
+	</pair>
+</value-pairs>
+
+```
 
 #### Agregar campo
 
