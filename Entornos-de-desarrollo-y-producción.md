@@ -1,13 +1,14 @@
- * [Dependencias](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#dependencias)
- * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
+ * [Dependencias](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#dependencias-dspace)
  * [Descarga de fuentes](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#descarga-de-fuentes)
  * [Estructura de proyectos](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#estructura-de-proyectos)
+ * [Base de datos](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#base-de-datos)
  * [Compilación y empaquetado: maven y ant](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#compilación-y-empaquetado)
+ * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
  * Deploy (idealmente eso se podría resolver con docker …)
 
-## Depenedencias
+## Dependencias DSpace
 
-Los siguientes son los requisitos comúnes de DSpace en su [v5.5](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware) y en su [v6.0](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware). Antes de instalar CICBA-DSpace, verificar cuál es la última sincronización con DSpace/DSpace para instalar las dependencias correctas, p.e. el release [CICBA-DSpace v5.5.0](https://github.com/CICBA/DSpace/releases/tag/dspace-cic-5.5.0) está basado en DSpace v5.5, y el release de CICBA-DSpace v6.0 está basado en DSpace v6.0. 
+Los siguientes son los requisitos comúnes de DSpace en su [v6.0](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware).
 
 * Sistema Operativo Unix-like
 * Oracle Java JDK 8 (ó OpenJDK 8)
@@ -23,11 +24,146 @@ Los siguientes son los requisitos comúnes de DSpace en su [v5.5](https://wiki.d
   * Tener en cuenta que algunas versiones de Tomcat ocasionan algunos [problemas](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-ServletEngine(ApacheTomcat7orlater,Jetty,CauchoResinorequivalent)) en DSpace.
 
 
+## Descarga de fuentes
+
+> Constantes:
+* _[dspace-source]_ → Directorio donde se descomprimió/clonó el código fuente de Dspace; por ej: /home/user/dspace/cicba_DSpace_master
+* _[dspace]_ → Directorio donde se intalará la versión de desarrollo de CICBA-Dspace a partir del paquete de instalación creado.
+* _[tomcat]_ → Directorio de instalación de Tomcat 8.
+
+##### (1) Instalación de dependencias
+```bash
+sudo apt-get update; sudo apt-get install git maven ant openjdk-8-jdk git postgresql-9.4 tomcat8 postgresql-contrib postgresql-contrib-9.4
+```
+
+Tener en cuenta que el nombre de algunos paquetes puede variar en distintas distribuciones Linux, además de que pueden cambiar las versiones explícitas en el nombre del paquete.
+
+##### (2) Obtener el código fuente
+
+Para poder obtener el código fuente hay 2 alternativas.
+
+a) Descargar y descomprimir el .zip con los archivos del repositorio de CICBA en Github, en el directorio [dspace-source]. Tener en cuenta que esta forma de conseguir el código fuente no nos sirve para el desarrollo a través de GIT.    
+
+b) Crear el directorio [dspace-source] y hacer un clone del repositorio [CICBA/DSpace](https://github.com/CICBA/DSpace.git) en Github
+```bash
+~$ mkdir [dspace-source]
+~$ cd [dspace-source]
+~$ git clone https://github.com/CICBA/DSpace.git
+```
+Mediante esta forma, podemos mantener sincronizado el código con el repositorio remoto https://github.com/CICBA/DSpace.git a través de GIT.
+
+## Estructura de proyectos
+
+DSpace es una plataforma escrita en JAVA y dividido en una jerarquía de proyectos Maven.
+
+#### Directorios importantes en DSpace
+
+Básicamente se tienen 3 directorios principales:
+* **directorio de código fuente**
+* **directorio de instalación**
+* **directorio de aplicaciones o webapps**
+
+Se puede encontrar una descripción detallada de éstos en la sección [Directory and Files](https://wiki.duraspace.org/display/DSDOC6x/Directories+and+Files) en la documentación oficial.
+
+#### Proyectos Maven
+
+DSpace es un proyecto maven compuesto de otros subproyectos maven.
+![Estructura de proyectos Maven](https://cloud.githubusercontent.com/assets/6214284/23761795/c5b83dfc-04d2-11e7-952b-701059367324.png)
+
+Cada proyecto maven tiene un archivo [pom.xml](https://maven.apache.org/guides/introduction/introduction-to-the-pom.html) asociado, que define la configuración del proyecto: nombre, propiedades, dependencias a librerias, dependencias a otros subproyectos, etc...
+
+#### Overlays
+
+Los [overlays](https://maven.apache.org/plugins/maven-war-plugin/overlays.html) permiten reutilizar y sobreescribir con cambios propios el código de otro proyecto maven. Esto sucede, por ejemplo, entre los proyectos **dspace-xmlui** y **dspace/modules/xmlui** en DSpace.
+
+* Permiten "extender" una aplicación web (war), agregando nuevos elementos o redefiniendo los existentes.
+* En maven, se hace overlay siempre que una aplicación web depende de otra aplicación web.
+* Maven permite configurar explícitamente el orden en el que se realizará el overlay y qué recursos deben considerarse en el proceso
+
+A modo ilustrativo, se muestra un overlay entre dos proyectos maven:
+
+![maven_overlay_pequena](https://cloud.githubusercontent.com/assets/6214284/23913375/92ba5686-08c1-11e7-8699-a75dea44215b.png)
+
+## Base de datos
+
+##### (1) Preparación de la BBDD
+
+Se crea un usuario en PostgreSQL que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
+```bash
+~$ sudo su -c "createuser -d -P -R -S dspace_user" postgres
+#Enter password for new role:
+#Enter it again:
+```
+
+##### (2) Crear la BBDD
+
+Se crea la base de datos en PostgreSQL que usará DSpace. El dueño de la misma es _"dspace_user"_.
+```bash
+~$ sudo su -c "createdb -U dspace_user -O dspace_user -E UNICODE dspace_cic -h localhost" postgres
+#password (de dspace_user)
+```
+Luego instalamos *pgcrypto* (sólo necesario para DSpace v6.0 o +)
+```bash
+# Login to the database as a superuser, and enable the pgcrypto extension on this database
+psql -U postgres -h localhost dspace_cic -c "CREATE EXTENSION pgcrypto;"
+```
+
+*NOTA*: notar que las relaciones/tablas en la BBDD se crean (automáticamente) cuando se inicia por primera vez la aplicación de DSpace.
+
+## Compilación y empaquetado
+
+##### Crear el directorio de instalación de Dspace
+
+El directorio de instalación de DSpace contendrá todo el código de DSpace ya montado, con las dependencias resueltas y configurado, luego de ejecutar maven.
+```bash
+~$ cd [dspace-source]
+~$ mkdir install
+```
+
+##### Crear y configurar el archivo **local.cfg**
+
+En este archivo se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. Este archivo no se encuentra versionado, por lo que para crearlo debemos hacer los siguiente:
+```bash
+cd [dspace-source]
+cp local.cfg.EXAMPLE local.cfg
+### Luego debemos editar este archivo con nuestras configuraciones particulares
+```
+Para más información ir a la [documentación de DSpace](https://wiki.duraspace.org/display/DSDOC6x/Configuration+Reference#ConfigurationReference-Thelocal.cfgConfigurationPropertiesFile).
+
+##### Construir el paquete de instalación
+
+Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los siguientes parámetros.
+
+```bash
+~$ cd [dspace-source]
+~$ mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
+```
+
+> Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace v6 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
+Si se tiene un problema similar al de éste [enlace](http://stackoverflow.com/questions/13752519/how-to-change-maven-java-home), ejecutar la siguiente linea:
+```bash
+~$ JAVA_HOME=path_to_jdk_8 mvn package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
+```
+
+Ésto permitirá que durante el tiempo de ejecución de <code>mvn</code> se utilice la JDK indicada en la variable de entorno *JAVA_HOME* (p.e. _/usr/lib/jvm/java-1.8.0-openjdk-i386/_).
+
+**NOTA**: el directorio al que apunta *JAVA_HOME* debe ser el del entorno del desarrollo de java (es decir, debe contener todas las herramientas disponibles en JRE, como _tools.jar_).
+
+##### Instalar el fuente de RIUNER
+
+Ahora se procede a instalar RIUNER a partir del instalador, que se encuentra en el directorio _[dspace-source]/dspace/target/dspace-installer_. 
+```bash
+~$ cd [dspace-source]/dspace/target/dspace-installer
+~$ ant fresh_install
+```
+En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo **build.xml** en _[dspace-source]/dspace/target/dspace-installer_.
+
+
 ## IDE
 
 El entorno de desarrollo es una de las cuestiones más importantes a considerar cuando se trabaja, ya que puede facilitarnos mucho las tareas de desarrollo, testing y colaboración.
 
-### Eclipse IDE
+# Eclipse IDE
 
 [Eclipse](https://www.eclipse.org/) posee algunas variantes para el desarrollo en JAVA:
 * _Eclipse IDE for Java EE Developers_: entorno orientado mas que nada para el desarrollo de aplicaciones web.
@@ -103,135 +239,3 @@ Una amplia [lista de IDEs](https://en.wikibooks.org/wiki/Java_Programming/Java_I
 * [NetBeans](https://netbeans.org/)
 * [IntelliJ IDEA](https://www.jetbrains.com/idea/)
 * [BlueJ](http://www.bluej.org/about.html)
-
-## Descarga de fuentes
-
-> Constantes:
-* _[dspace-source]_ → Directorio donde se descomprimió/clonó el código fuente de Dspace; por ej: /home/user/dspace/cicba_DSpace_master
-* _[dspace]_ → Directorio donde se intalará la versión de desarrollo de CICBA-Dspace a partir del paquete de instalación creado.
-* _[tomcat]_ → Directorio de instalación de Tomcat 8.
-
-##### (1) Instalación de dependencias
-```bash
-sudo apt-get update; sudo apt-get install git maven ant openjdk-8-jdk git postgresql-9.4 tomcat8 postgresql-contrib postgresql-contrib-9.4
-```
-
-Tener en cuenta que el nombre de algunos paquetes puede variar en distintas distribuciones Linux, además de que pueden cambiar las versiones explícitas en el nombre del paquete.
-
-##### (2) Obtener el código fuente
-
-Para poder obtener el código fuente hay 2 alternativas.
-
-a) Descargar y descomprimir el .zip con los archivos del repositorio de CICBA en Github, en el directorio [dspace-source]. Tener en cuenta que esta forma de conseguir el código fuente no nos sirve para el desarrollo a través de GIT.    
-
-b) Crear el directorio [dspace-source] y hacer un clone del repositorio [CICBA/DSpace](https://github.com/CICBA/DSpace.git) en Github
-```bash
-~$ mkdir [dspace-source]
-~$ cd [dspace-source]
-~$ git clone https://github.com/CICBA/DSpace.git
-```
-Mediante esta forma, podemos mantener sincronizado el código con el repositorio remoto https://github.com/CICBA/DSpace.git a través de GIT.
-
-##### (3) Preparación de la BBDD
-
-Se crea un usuario en PostgreSQL que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
-```bash
-~$ sudo su -c "createuser -d -P -R -S dspace_user" postgres
-#Enter password for new role:
-#Enter it again:
-```
-
-##### (4) Crear la BBDD
-
-Se crea la base de datos en PostgreSQL que usará DSpace. El dueño de la misma es _"dspace_user"_.
-```bash
-~$ sudo su -c "createdb -U dspace_user -O dspace_user -E UNICODE dspace_cic -h localhost" postgres
-#password (de dspace_user)
-```
-Luego instalamos *pgcrypto* (sólo necesario para DSpace v6.0 o +)
-```bash
-# Login to the database as a superuser, and enable the pgcrypto extension on this database
-psql -U postgres -h localhost dspace_cic -c "CREATE EXTENSION pgcrypto;"
-```
-
-*NOTA*: notar que las relaciones/tablas en la BBDD se crean (automáticamente) cuando se inicia por primera vez la aplicación de DSpace.
-
-## Estructura de proyectos
-
-DSpace es una plataforma escrita en JAVA y dividido en una jerarquía de proyectos Maven.
-
-#### Directorios importantes en DSpace
-
-Básicamente se tienen 3 directorios principales:
-* **directorio de código fuente**
-* **directorio de instalación**
-* **directorio de aplicaciones o webapps**
-
-Se puede encontrar una descripción detallada de éstos en la sección [Directory and Files](https://wiki.duraspace.org/display/DSDOC6x/Directories+and+Files) en la documentación oficial.
-
-#### Proyectos Maven
-
-DSpace es un proyecto maven compuesto de otros subproyectos maven.
-![Estructura de proyectos Maven](https://cloud.githubusercontent.com/assets/6214284/23761795/c5b83dfc-04d2-11e7-952b-701059367324.png)
-
-Cada proyecto maven tiene un archivo [pom.xml](https://maven.apache.org/guides/introduction/introduction-to-the-pom.html) asociado, que define la configuración del proyecto: nombre, propiedades, dependencias a librerias, dependencias a otros subproyectos, etc...
-
-#### Overlays
-
-Los [overlays](https://maven.apache.org/plugins/maven-war-plugin/overlays.html) permiten reutilizar y sobreescribir con cambios propios el código de otro proyecto maven. Esto sucede, por ejemplo, entre los proyectos **dspace-xmlui** y **dspace/modules/xmlui** en DSpace.
-
-* Permiten "extender" una aplicación web (war), agregando nuevos elementos o redefiniendo los existentes.
-* En maven, se hace overlay siempre que una aplicación web depende de otra aplicación web.
-* Maven permite configurar explícitamente el orden en el que se realizará el overlay y qué recursos deben considerarse en el proceso
-
-A modo ilustrativo, se muestra un overlay entre dos proyectos maven:
-
-![maven_overlay_pequena](https://cloud.githubusercontent.com/assets/6214284/23913375/92ba5686-08c1-11e7-8699-a75dea44215b.png)
-
-## Compilación y empaquetado
-
-##### Crear el directorio de instalación de Dspace
-
-El directorio de instalación de DSpace contendrá todo el código de DSpace ya montado, con las dependencias resueltas y configurado, luego de ejecutar maven.
-```bash
-~$ cd [dspace-source]
-~$ mkdir install
-```
-
-##### Crear y configurar el archivo **local.cfg**
-
-En este archivo se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. Este archivo no se encuentra versionado, por lo que para crearlo debemos hacer los siguiente:
-```bash
-cd [dspace-source]
-cp local.cfg.EXAMPLE local.cfg
-### Luego debemos editar este archivo con nuestras configuraciones particulares
-```
-Para más información ir a la [documentación de DSpace](https://wiki.duraspace.org/display/DSDOC6x/Configuration+Reference#ConfigurationReference-Thelocal.cfgConfigurationPropertiesFile).
-
-##### Construir el paquete de instalación
-
-Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los siguientes parámetros.
-
-```bash
-~$ cd [dspace-source]
-~$ mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
-```
-
-> Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace v6 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
-Si se tiene un problema similar al de éste [enlace](http://stackoverflow.com/questions/13752519/how-to-change-maven-java-home), ejecutar la siguiente linea:
-```bash
-~$ JAVA_HOME=path_to_jdk_8 mvn package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
-```
-
-Ésto permitirá que durante el tiempo de ejecución de <code>mvn</code> se utilice la JDK indicada en la variable de entorno *JAVA_HOME* (p.e. _/usr/lib/jvm/java-1.8.0-openjdk-i386/_).
-
-**NOTA**: el directorio al que apunta *JAVA_HOME* debe ser el del entorno del desarrollo de java (es decir, debe contener todas las herramientas disponibles en JRE, como _tools.jar_).
-
-##### Instalar el fuente de RIUNER
-
-Ahora se procede a instalar RIUNER a partir del instalador, que se encuentra en el directorio _[dspace-source]/dspace/target/dspace-installer_. 
-```bash
-~$ cd [dspace-source]/dspace/target/dspace-installer
-~$ ant fresh_install
-```
-En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el archivo **build.xml** en _[dspace-source]/dspace/target/dspace-installer_.
