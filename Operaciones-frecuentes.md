@@ -18,7 +18,7 @@
 
 ### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#oai)
  * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
- * Revisar los datos que estan siendo indexados en el core OAI de solr → uso del prefix XOAI
+ * [Revisar los datos que estan siendo indexados en el core OAI de solr]:(https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso#del#prefix#oai)
  * Modificar el mapeo de tipologías para el SNRD u OpenAire
  * Validar perfil de metadatos ante el SNRD
 
@@ -531,6 +531,14 @@ Ejemplo donde se mapea un campo `` dc.type ``(formateado para driver) con `` dc:
 	</xsl:template>
 </xsl:stylesheet>
 ```
+
+### Uso del prefix OAI
+
+Para poder ver revisar los datos que están siendo indexados en el core OAI de solr, utilizar el prefix OAI
+
+Ejemplo:
+
+    http://uner.sedici.unlp.edu.ar/oai/snrd?verb=ListRecords&metadataPrefix=xoai
 
 ## Estadísticas
 ## Modificar la vista
