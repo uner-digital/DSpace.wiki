@@ -18,8 +18,8 @@
 
 ### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#oai)
  * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
- * [Revisar los datos que estan siendo indexados en el core OAI de solr]:(https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso#del#prefix#oai)
- * Modificar el mapeo de tipologías para el SNRD u OpenAire
+ * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
+ * [Modificar el mapeo de tipologías para el SNRD u OpenAire](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Modificar-el-mapeo-de-tipologías-para-el-SNRD-u-OpenAire)
  * Validar perfil de metadatos ante el SNRD
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
