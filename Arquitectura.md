@@ -50,8 +50,8 @@ A comienzos del 2016 se comenzó a desarrollar la [nueva interfaz de DSpace](htt
 En la base de datos creada por DSpace se guardan todos los datos correspondientes al modelo de DSpace
 
 **Indexación**: DSpace ofrece la posibilidad de usar un motor de indexación para realizar búsquedas sobre el repositorio. Estos son:
- * ([Apache Solr](https://en.wikipedia.org/wiki/Apache_Solr)
- * [ElasticSearch](https://en.wikipedia.org/wiki/Elasticsearch)[deprecated en DSpace 6.X]). 
+ * [Apache Solr](https://en.wikipedia.org/wiki/Apache_Solr)
+ * [ElasticSearch](https://en.wikipedia.org/wiki/Elasticsearch) (deprecated en DSpace 6.X). 
 
 Cualquiera de estos motores ofrece características como búsquedas a texto completo (full-text search), resaltado de búsquedas (hit highlighting), búsquedas facetadas (faceted search), indexación en tiempo real, caché, así como una interfaz para su administración y una API REST.
 
