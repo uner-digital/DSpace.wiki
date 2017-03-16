@@ -540,6 +540,31 @@ Ejemplo:
 
     http://uner.sedici.unlp.edu.ar/oai/snrd?verb=ListRecords&metadataPrefix=xoai
 
+## Modificar el mapeo de tipologías para el SNRD u OpenAire
+
+Para modificar el mapeo de tipologías, modificar el archivo [xoai.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
+
+Ejemplo de mapo del campo dc.type para SNRD:
+
+```xml
+<CustomCondition id="snrdDocumentsubtypeFilter">
+	<Class>org.dspace.xoai.filter.DSpaceAtLeastOneMetadataFilter</Class>
+	<Configuration>
+		<string name="field">dc.type</string>
+		<string name="operator">equal</string>
+		<list name="values">
+
+                        ...
+
+			<string>Artículo</string>
+
+			...
+
+		</list>
+	</Configuration>			
+</CustomCondition>
+```
+
 ## Estadísticas
 ## Modificar la vista
 
