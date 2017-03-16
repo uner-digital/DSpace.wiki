@@ -391,7 +391,7 @@ Podemos configurar el campo para que se visualice como un &lt;select&gt; HTML ut
 
 ## Modificar mensajes de la aplicación
 
-### Agregar páginas estáticas
+### Páginas estáticas
 
 Las páginas estáticas se encuentran bajo el directorio `[/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page)`. En el final del nombre del archivo se agrega un sufijo indicando el idioma, por ejemplo *_es* (español), *_en* (inglés).
 
