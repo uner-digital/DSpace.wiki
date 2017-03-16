@@ -658,7 +658,7 @@ Y luego configurar el `messages_es.xml` y `messages.xml` para que se visualice e
 
 ### Páginas estáticas
 
-Las páginas estáticas se encuentran bajo el directorio `[/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page)`. En el final del nombre del archivo se agrega un sufijo indicando el idioma, por ejemplo *_es* (español), *_en* (inglés).
+Las páginas estáticas se encuentran bajo el directorio [`dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page`](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page). En el final del nombre del archivo se agrega un sufijo indicando el idioma, por ejemplo *_es* (español), *_en* (inglés).
 
 #### Agregar una página estática
 1. Crear un archivo XHTML bajo el directorio `/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page`. Por ej., agregamos la página 'hello_world_es.xhtml'
