@@ -2,7 +2,7 @@
   * [Tecnología](https://github.com/uner-digital/DSpace/wiki/Arquitectura#tecnología)
   * Modelo (dspace-api)
   * Aplicaciones (rest, xmlui, oai, sword, etc)
-  * Módulos (embargo, google-scholar, discovery, auth, estadísticas, etc)
+  * [Módulos (embargo, google-scholar, discovery, auth, estadísticas, etc)](https://github.com/uner-digital/DSpace/wiki/Arquitectura#módulos)
   * Línea de comandos
 
 DSpace es un proyecto Maven escrito mayoritariamente en el lenguaje de programación JAVA. Se divide en varios subproyectos, y generalmente cada uno se corresponde con una aplicación en DSpace.
@@ -63,3 +63,65 @@ En RIUNER se decidió utilizar la siguiente combinación de tecnologías para tr
 
 Para saber más acerca de las distintos componentes en DSpace leer el capítulo [Architechture](https://wiki.duraspace.org/display/DSDOC6x/Architecture) en la wiki de DSpace.
 
+** Módulos
+
+### Discovery
+
+**Discovery** es el módulo de búsqueda de contenido en el repositorio. Este módulo habilita la búsqueda facetada y el browsing o exploración del repositorio.
+
+La configuración de Discovery se encuentra separada en 2 archivos:
+ * **Configuración General:** [dspace-install-dir/config/modules/discovery.cfg](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-GeneralDiscoverysettings(config/modules/discovery.cfg))
+ * **Configuración de la interfaz:** [dspace-install-dir/config/spring/api/discovery.xml](https://wiki.duraspace.org/display/DSDOC6x/Discovery#Discovery-ModifyingtheDiscoveryUserInterface(config/spring/api/discovery.xml))
+
+### Embargo
+
+El módulo de Embargo es utilizado para asignar embargos sobre los ítems del repositorio. Un **embargo** es una restricción sobre el acceso a un determinado ítem luego de su publicación durante un determinado *período de tiempo*, ya sea a sus metadatos y bitstreams, o únicamente a sus bitstreams. Durante este período de tiempo, sólo el submitter de una publicación (o algun usuario con permiso de ADMIN sobre la misma) puede acceder al contenido embargado y la publicación se mantiene restringida al resto del público.
+
+#### Funcionamiento del módulo de embargo actual
+El módulo de embargo actual se basa en la existencia de "Resource Policies" restrictivas sobre el acceso a un determinado ítem. Una [ResourcePolicy](https://wiki.duraspace.org/display/DSDOC6x/Embargo#Embargo-ResourcePolicy) es un elemento del modelo de DSpace que determina permisos sobre los DSpaceObjects que habitan el repositorio, p.e. permiso de LECTURA, MODIFICACIÓN, etc.
+
+### Authority Managment
+
+## ¿Qué es un autoridad?
+
+Una **autoridad** es una fuente de valores fijos para un dominio determinado, donde cada valor es identificado por una clave.
+
+La necesidad de unificar los puntos de acceso a un determinado catálogo bibliográfico y entidad asociadas, como autores, es el origen del concepto de autoridades. 
+
+## Herramienta de gestión de autoridades
+
+La gestión de autoridades se realiza sobre una plataforma definida especialmente para CIC-DIGITAL y que se sustenta sobre el software de gestión de contenidos **Drupal** y varios módulos complementarios.
+
+Se eligió Drupal como herramienta de gestión dado que permite definir y gestionar de manera simple autoridades y vocabularios controlados, gracias a su soporte de nodos y taxonomías. Esta flexibilidad del modelo subyacente facilita el modelado de relaciones complejas a la vez que permite utilizar otras herramientas que ya existen como módulos de importación, exportación y provisión de un servicio de búsqueda SPARQL a partir de mapeos RDF. Particularmente este último módulo es que provee la funcionalidad necesaria para que sus datos sean accedidos desde DSpace en tripletas RDF. 
+
+### Internazionalización
+
+DSpace cuenta con una interfaz completamente internacionalizable. Además de proveer un amplio numero de idiomas en la que su interfaz esta internacionalizada (p.e. inglés, español, italiano, francés, alemán, etc...), provee mecanismos para modificar o crear nuevos mensajes de internacionalización para un idioma nuevo o ya existente.
+
+DSpace desarrolló el proyecto [dspace-xmlui-lang](https://github.com/DSpace/dspace-xmlui-lang) para traducir comunitariamente los archivos de i18n. Desde este proyeto se importan todos los archivos de i18n utilizados por XMLUI.
+
+### SUbmission y Workflow
+
+El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Person) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
+
+------
+
+### Submission
+
+El proceso de Submission en DSpace es un conjunto de pasos o _steps_, donde cada step se corresponde con una o más páginas de interfaz. Estos pasos permiten la interacción entre los usuarios y la aplicación a través del envio de formularios de datos. Tambien existen pasos automáticos que no requieren de una vista para ejecutarse, y por lo general, estos son ejecutados automáticamente por DSpace (p.e. un paso para agregar un determinado metadato dinámico). El proceso termina una vez todos los pasos fueron ejecutados, y tras su finalización, el item enviado por el usuario pasa al proceso de _Workflow_ para una revisión por parte de los administradores correspondientes.
+
+##### Modelo básico
+
+El módulo de Submission persiste datos en la base de datos cada vez que un envío es iniciado, generando una tupla en la tabla <code>workspaceitem</code>. La información guardada principalmente es:
+* ID del usuario (EPerson) que inició el envío.
+* La colección en donde se quiere enviar una publicación.
+* El item generado y asociado al envío.
+  * A su vez, se guarda en el sistema los bitstreams (archivos) que el usuario quiere depositar.
+
+![workspaceitem_simple_model](http://i570.photobucket.com/albums/ss142/adornofacundo/submission_classes_2_zps49normra.png)
+
+### Workflow
+
+Para gestionar la carga de items en un repositorio, DSpace ofrece un mecanismo de revisión para determinar cuándo un envío de una publicación está apto o no para su archivo en el repositorio. Este mecanimos recibe el nombre de "Workflow" y básicamente define un conjunto de pasos a seguir. Cuando estos pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
+
+Existen 2 variante para la implementación del Workflow en DSpace: "Legacy 3-step Workflow" y el "XMLWorkflow".
