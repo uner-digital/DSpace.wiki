@@ -2,7 +2,14 @@
   * [Tecnología](https://github.com/uner-digital/DSpace/wiki/Arquitectura#tecnología)
   * Modelo (dspace-api)
   * Aplicaciones (rest, xmlui, oai, sword, etc)
-  * [Módulos (embargo, google-scholar, discovery, auth, estadísticas, etc)](https://github.com/uner-digital/DSpace/wiki/Arquitectura#módulos)
+  * [Módulos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#módulos)
+    * [Discovery](https://github.com/uner-digital/DSpace/wiki/Arquitectura#discovery)
+    * [Embargo](https://github.com/uner-digital/DSpace/wiki/Arquitectura#embargo)
+    * [Authority Managment](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authority)
+    * [SUbmission y Workflow](https://github.com/uner-digital/DSpace/wiki/Arquitectura#submission-y-workflow)
+    * [Google-scholar](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-scholar)
+    * [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estadísticas)
+
   * Línea de comandos
 
 DSpace es un proyecto Maven escrito mayoritariamente en el lenguaje de programación JAVA. Se divide en varios subproyectos, y generalmente cada uno se corresponde con una aplicación en DSpace.
@@ -100,7 +107,7 @@ DSpace cuenta con una interfaz completamente internacionalizable. Además de pro
 
 DSpace desarrolló el proyecto [dspace-xmlui-lang](https://github.com/DSpace/dspace-xmlui-lang) para traducir comunitariamente los archivos de i18n. Desde este proyeto se importan todos los archivos de i18n utilizados por XMLUI.
 
-### SUbmission y Workflow
+### Submission y Workflow
 
 El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Person) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
 
