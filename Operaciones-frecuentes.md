@@ -712,9 +712,7 @@ En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que
   * seleccionar la opción _ver configuración_ en la columna que dice "_ver todos los datos del sitio web_"
   * La propiedad es _ID de vista_ (a pesar de la confusión que podrían generar los nombres) este valor debe reemplazar la parte numerica del ejemplo de arriba
 
-* account.email
-
-El email que se genera automáticamente cuando se crea el proyecto en https://console.developers.google.com/project
+* account.email = El email que se genera automáticamente cuando se crea el proyecto en https://console.developers.google.com/project
 
 ![](http://i570.photobucket.com/albums/ss142/adornofacundo/mailAnalytics_zpsxjcm3mfb.png)
 
