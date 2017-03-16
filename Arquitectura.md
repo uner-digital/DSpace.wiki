@@ -11,11 +11,11 @@
     * [Google-analytics](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-analytics)
     * [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estadísticas)
   * [Línea de comandos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#línea-de-comandos)
-    * [Agregar un nuevo usuario](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#agregar-un-nuevo-usuario)
-    * [Testear configuración de email](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#testear-configuraci%C3%B3n-de-email)
-    * [Re-indexar cores de discovery y oai](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#re-indexar-cores-discovery-y-oai)
-    * [Cargar nuevos metadatos](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#cargar-nuevos-metadatos-al-sistema)
-    * [Errores y accesos al log](https://github.com/uner-digital/DSpace/wiki/Linea-de-comandos#Errores-y-accesos-al-log)
+    * [Agregar un nuevo usuario](https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario)
+    * [Testear configuración de email](https://github.com/uner-digital/DSpace/wiki/Arquitectura#testear-configuraci%C3%B3n-de-email)
+    * [Re-indexar cores de discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai)
+    * [Cargar nuevos metadatos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#cargar-nuevos-metadatos-al-sistema)
+    * [Errores y accesos al log](https://github.com/uner-digital/DSpace/wiki/Arquitectura#Errores-y-accesos-al-log)
 
 
 
@@ -186,11 +186,11 @@ DSpace provee una herramienta para interactuar con las estadísticas de SOLR, el
 
 https://wiki.duraspace.org/display/DSDOC4x/Managing+Usage+Statistics
 
-### Línea de comandos
+## Línea de comandos
 
 > Todas las acciones por línea de comandos deben ejecutarse en el directorio de instalación de DSpace, y no en el directorio del código fuente.
 
-## Agregar un nuevo usuario
+### Agregar un nuevo usuario
 - Nuevo **Administrador** del sistema
 ```bash
 ./bin/dspace create-administrator
@@ -199,11 +199,11 @@ https://wiki.duraspace.org/display/DSDOC4x/Managing+Usage+Statistics
 ```bash
 ./bin/dspace user --add -l es -g Nombre -s Apellido -m email@dominio.com -p <password>
 ```
-## Testear configuración de email
+### Testear configuración de email
 ```bash
 ./bin/dspace test-email
 ```
-## Re-indexar cores discovery y oai
+### Re-indexar cores discovery y oai
 #### Discovery
 Ante cambios en la configuración de Discovery, es necesario reconstruir todo el índice...
 ```bash
@@ -222,7 +222,7 @@ Sino simplemente basta con actualizarlo (sin los parámetros `-co`)
 ```bash
 ./bin/dspace oai import
 ```
-## Cargar nuevos metadatos al sistema
+### Cargar nuevos metadatos al sistema
 Para modificar la [registry de metadatos](https://wiki.duraspace.org/display/DSDOC6x/Metadata+and+Bitstream+Format+Registries) en DSpace
 ```bash
 ./bin/dspace registry-loader -metadata /path/to/new-metadata.xml
