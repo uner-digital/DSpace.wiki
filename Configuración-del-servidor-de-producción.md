@@ -1,9 +1,9 @@
- * [Cronjobs[(https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs)
+ * [Cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs)
  * Rotación de logs
  * Proxy reverso, web container
  * BD
  * Actualizar aplicación (./build.sh prod)
- * Monitoreo del servidor: logs
+ * [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
 
 
 ## Cronjobs
@@ -65,3 +65,7 @@ Algunas de las tareas ejecutadas desde las cronjobs son las siguientes
 * `./bin/dspace oai import`: a través de este comando se actualiza el índice SOLR utilzado por la aplicación OAI 2.1 ('oai') con los últimos cambios sobre los DSpaceObjects en el repositorio.
 
 Para más información dirigirse a la página sobre las [CLI operations](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) en la documentación de DSpace.
+
+## Monitoreo del servidor
+
+
