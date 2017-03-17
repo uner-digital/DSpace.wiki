@@ -19,11 +19,11 @@
  * Discovery
  * Páginas estáticas
 
-### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#discovery)
+### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#discovery-1)
 
  * [Cambiar facets (agregar o quitar)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-facets)
  * Agregar índices de browse
- * Cambiar cantidad de items listados por browse (resultPerPage)
+ * [Cambiar cantidad de items listados por browse](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-cantidad-de-items-listados-por-browse)
 
 ### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#oai)
  * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
@@ -395,7 +395,7 @@ Podemos configurar el campo para que se visualice como un &lt;select&gt; HTML ut
 
 ## Discovery
 
-### Ejemplos de configuraciones en discovery.xml.
+### Ejemplos de configuraciones en [discovery.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/spring/api/discovery.xml).
 
 #### No indexar ciertos metadatos.
 
@@ -494,7 +494,13 @@ Propiedades:
 
 Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
 
-## Modificar mensajes de la aplicación
+### Cambiar cantidad de items listados por browse
+```xml
+
+  <property name="defaultRpp" value="10" />
+
+```
+
 
 
 
