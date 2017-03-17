@@ -702,6 +702,27 @@ Ejemplo de mapeo del campo dc.type para SNRD:
 </CustomCondition>
 ```
 
+### Validar perfil de metadatos ante el SNRD
+
+Para validar ante el SNRD ingresar en [repositoriosdigitales.mincyt.gob.ar:8080/snrd-dnet.web/pages/login.faces](http://repositoriosdigitales.mincyt.gob.ar:8080/snrd-dnet.web/pages/login.faces)
+
+Ingresar Email y clave:
+
+![1](https://cloud.githubusercontent.com/assets/11927172/24052349/f76ae290-0b13-11e7-9b2e-c20da059916a.png)
+
+Click en `Nueva solicitud` e ingresar el set a validar:
+
+![2](https://cloud.githubusercontent.com/assets/11927172/24052351/f78a0f1c-0b13-11e7-912e-272b06fe48b9.png)
+
+Para ver el detalle de la consulta, click en `Consulta resumida`
+
+![3](https://cloud.githubusercontent.com/assets/11927172/24052352/f79e7d3a-0b13-11e7-8823-b32fc8befed6.png)
+
+Para ver la el detalle de un error, click sobre el nombre del metadato.
+Ejemplo: dc:rights
+
+![4](https://cloud.githubusercontent.com/assets/11927172/24052353/f7a15bf4-0b13-11e7-99d5-d0c2f6444315.png)
+
 ## Estadísticas
 
 ### Activar/desactivar estadísticas al público
