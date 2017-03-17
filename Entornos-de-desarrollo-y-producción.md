@@ -131,7 +131,7 @@ En éste paso se ejecuta la orden <code>ant fresh_install</code> definida en el 
 
 El entorno de desarrollo es una de las cuestiones más importantes a considerar cuando se trabaja, ya que puede facilitarnos mucho las tareas de desarrollo, testing y colaboración.
 
-# Eclipse IDE
+### Eclipse IDE
 
 [Eclipse](https://www.eclipse.org/) posee algunas variantes para el desarrollo en JAVA:
 * _Eclipse IDE for Java EE Developers_: entorno orientado mas que nada para el desarrollo de aplicaciones web.
