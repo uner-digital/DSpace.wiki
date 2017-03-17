@@ -38,9 +38,9 @@
  * Modificar la visualización de la página de estadísticas (mencionar nombre de archivos y no mucho más)
 
 ### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificaci%C3%B3n-de-la-vista)
- * Cambiar layout: header, footer, etc
- * Home
- * Community list
+ * [Cambiar layout: header, footer, etc](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-layout-header-footer-etc)
+ * [Home](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#home)
+ * [Community list](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#community-list)
  * [Vista de un ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#vista-de-un-%C3%ADtem)
  * [Páginas estáticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#p%C3%A1ginas-est%C3%A1ticas)
  * Visualización de listados de discovery
@@ -630,6 +630,20 @@ Ejemplo de mapeo del campo dc.type para SNRD:
     NOTA: si no aplica, puede omitirse el `@qualifier`.
 
 ## Modificación de la vista
+
+### Cambiar layout: header, footer, etc
+
+Para realizar modificaciones en el layout, modificar el archivo [page-structure.xsl](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/core/page-structure.xsl)
+
+Observar que en este último archivo se encuentran los templates builHead, buildFooter entre otros.
+
+### Home
+
+
+
+### Community list
+
+Para modificar la Community list, modificar el archivo `community-list.xsl` en `xsl/aspect/artifactBrowser/community-list.xsl` 
 
 ### Vista de un ítem
 
