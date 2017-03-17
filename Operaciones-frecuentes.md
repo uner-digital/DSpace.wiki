@@ -495,6 +495,9 @@ Propiedades:
 Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
 
 ### Cambiar cantidad de items listados por browse
+
+Modificar el valor en [discovery.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/spring/api/discovery.xml) de la siguiente propiedad
+
 ```xml
 
   <property name="defaultRpp" value="10" />
