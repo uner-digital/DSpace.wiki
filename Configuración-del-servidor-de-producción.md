@@ -9,7 +9,7 @@
 * [Tomcat web container](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#tomcat-web-container)
 * [Apache como proxy reverso](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#apache-como-proxy-reverso)
 * BD
-* Actualizar aplicación (./build.sh prod)
+* [Actualizar aplicación](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#actualizar-aplicaci%C3%B3n)
 * [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
 
 
@@ -113,6 +113,29 @@ En un servidor de producción para aplicaciones DSpace, generalmente se utiliza 
 ![Apache como Proxy Reverso](https://cloud.githubusercontent.com/assets/6214284/24049728/aceeb8ca-0b0b-11e7-8433-c81b4eb902bf.png)
 
 Leer en la documentación de DSpace la sección [Using SSL on Apache HTTPD in front of Tomcat (running on ports 80 and 443)](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-UsingSSLonApacheHTTPDinfrontofTomcat(runningonports80and443)).
+
+## Actualizar aplicación
+
+Existe un script de actualización automática de la aplicación, ubicado en `$[DSPACE_SRC_DIR]/build.sh`. Sólo requiere la clave del usuario cada vez que se ejecuta (debido al apagado e reinicio de servidor Tomcat que debe ejecutarse mediante `sudo`).
+
+```bash
+##########################
+#USO: ./build.sh {dev|prod} 
+#
+#MODOS DE EJECUCIÓN
+#    dev [DESARROLLO]: se compila el proyecto utilizando el profile de desarrollo (development) de Mirage2, y además se ejecutan backups de la base de datos y archivos de configuración del directorio de instalación. En este modo, los archivos CSS y Javascript generados por Mirage2 no pasan por un proceso de 'minification'. 
+#    prod [PRODUCCIÓN]: en este modo, todos los archivos CSS y Javascript generados por Mirage2 pasaron por una 'minification'. 
+# 
+# VARIABLES CONFIGURABLES --> El script cuenta con algunas variables dependientes del entorno de ejecución, por lo que conviene editarlas antes de ejecutarlo... 
+# IMPORTANTE --> El script debe ejecutarse configurando la consola como "Login Shell", sino fallará la compilación de Mirage2... Para ésto, ejecutar /bin/bash --login antes de ejecutar el script, ó ejecutar el script de la siguiente forma: /bin/bash --login -c "./build.sh {dev|prod}". 
+##########################
+```
+
+Para la actualización del entorno de producción solo bastaría con ejecutar
+```bash
+/bin/bash --login
+./build.sh prod
+```
 
 ## Monitoreo del servidor
 
