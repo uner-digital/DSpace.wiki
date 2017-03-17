@@ -137,9 +137,11 @@ La necesidad de unificar los puntos de acceso a un determinado catálogo bibliog
 
 #### Herramienta de gestión de autoridades
 
-La gestión de autoridades se realiza sobre una plataforma definida especialmente para CIC-DIGITAL y que se sustenta sobre el software de gestión de contenidos **Drupal** y varios módulos complementarios.
+DSpace provee distintos mecanismos para permitir el uso de autoridades sobre los metadatos:
+1. Mediante el uso de archivos locales en texto plano que mantengan una jerarquía/conjunto de valores de autoridad. 
 
-Se eligió Drupal como herramienta de gestión dado que permite definir y gestionar de manera simple autoridades y vocabularios controlados, gracias a su soporte de nodos y taxonomías. Esta flexibilidad del modelo subyacente facilita el modelado de relaciones complejas a la vez que permite utilizar otras herramientas que ya existen como módulos de importación, exportación y provisión de un servicio de búsqueda SPARQL a partir de mapeos RDF. Particularmente este último módulo es que provee la funcionalidad necesaria para que sus datos sean accedidos desde DSpace en tripletas RDF. 
+2. Mediante la conexión a un sistema externo que administra autoridades.
+> P.e. en otro repositorio llamado CIC-Digital, la administración de autoridades se sustenta sobre el software de gestión de contenidos **Drupal** y varios módulos complementarios.  
 
 ### Internazionalización
 
@@ -151,23 +153,11 @@ DSpace desarrolló el proyecto [dspace-xmlui-lang](https://github.com/DSpace/dsp
 
 El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Person) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
 
-------
+#### Submission
 
-### Submission
+El Submission es un conjunto de pasos o *steps* que permiten enviar un nuevo item al repositorio a través de un *formulario de envío*. El formulario consta consta de un conjunto de páginas que permiten describir los metadatos del item. Cada step se corresponde con una o más páginas del formulario de envio, y permiten la interacción entre los usuarios y la aplicación. El proceso termina una vez todos los pasos fueron ejecutados, y tras su finalización, el item enviado por el usuario pasa al proceso de _Workflow_ para una revisión por parte de los administradores correspondientes.
 
-El proceso de Submission en DSpace es un conjunto de pasos o _steps_, donde cada step se corresponde con una o más páginas de interfaz. Estos pasos permiten la interacción entre los usuarios y la aplicación a través del envio de formularios de datos. Tambien existen pasos automáticos que no requieren de una vista para ejecutarse, y por lo general, estos son ejecutados automáticamente por DSpace (p.e. un paso para agregar un determinado metadato dinámico). El proceso termina una vez todos los pasos fueron ejecutados, y tras su finalización, el item enviado por el usuario pasa al proceso de _Workflow_ para una revisión por parte de los administradores correspondientes.
-
-##### Modelo básico
-
-El módulo de Submission persiste datos en la base de datos cada vez que un envío es iniciado, generando una tupla en la tabla <code>workspaceitem</code>. La información guardada principalmente es:
-* ID del usuario (EPerson) que inició el envío.
-* La colección en donde se quiere enviar una publicación.
-* El item generado y asociado al envío.
-  * A su vez, se guarda en el sistema los bitstreams (archivos) que el usuario quiere depositar.
-
-![workspaceitem_simple_model](http://i570.photobucket.com/albums/ss142/adornofacundo/submission_classes_2_zps49normra.png)
-
-### Workflow
+#### Workflow
 
 Para gestionar la carga de items en un repositorio, DSpace ofrece un mecanismo de revisión para determinar cuándo un envío de una publicación está apto o no para su archivo en el repositorio. Este mecanimos recibe el nombre de "Workflow" y básicamente define un conjunto de pasos a seguir. Cuando estos pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
 
