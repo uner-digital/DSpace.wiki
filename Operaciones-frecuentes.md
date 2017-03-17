@@ -14,9 +14,9 @@
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicaci%C3%B3n)
  * [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#plantillas-de-correo)
- * [Cambiar mensajes del formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#cambiar-mensajes-del-formulario-de-carga)
- * [Mensajes en XMLUI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#mensajes-en-xmlui)
- * Discovery
+ * [Cambiar mensajes del formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-mensajes-del-formulario-de-carga)
+ * [Mensajes en XMLUI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mensajes-en-xmlui)
+ * [Mensajes en Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mensajes-en-discovery)
  * Páginas estáticas
 
 ### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#discovery-1)
@@ -35,7 +35,7 @@
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
  * [Activar/desactivar estadísticas al público](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#activardesactivar-estad%C3%ADsticas-al-p%C3%BAblico)
  * Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas
- * [Modificar la visualización de la página de estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#modificar-la-visualizaci%C3%B3n-de-la-p%C3%A1gina-de-estad%C3%ADsticas)
+ * [Modificar la visualización de la página de estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-la-visualizaci%C3%B3n-de-la-p%C3%A1gina-de-estad%C3%ADsticas)
 
 ### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificaci%C3%B3n-de-la-vista)
  * [Cambiar layout: header, footer, etc](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-layout-header-footer-etc)
@@ -460,6 +460,11 @@ Por ejemplo, en el archivo [dspace/modules/xmlui/src/main/webapp/i18n/messages_e
 ```xml
 <message key="xmlui.general.dspace_home">Inicio</message>
 ```
+
+### Mensajes en Discovery
+
+Modificar mensajes en [aspects/Discovery/i18n/messages_es.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui/src/main/resources/aspects/Discovery/i18n/messages_es.xml) 
+
 ## Discovery
 
 ### Ejemplos de configuraciones en [discovery.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/spring/api/discovery.xml).
