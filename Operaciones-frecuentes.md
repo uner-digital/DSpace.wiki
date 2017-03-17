@@ -13,7 +13,7 @@
 
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicaci%C3%B3n)
- * Plantillas de correo
+ * [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#plantillas-de-correo)
  * Cambiar mensajes del formulario de carga (poner link a la parte de i18n)
  * Xmlui
  * Discovery
@@ -393,7 +393,7 @@ Podemos configurar el campo para que se visualice como un &lt;select&gt; HTML ut
 
 ### Plantillas de correo
 
-DSpace envía emails a los usuarios pertinentes, ante determinados eventos (archivo de una publicación en el repositorio, rechazo de un envío, etc.), a través una cuenta de correo institucional configurada desde la aplicación. Los mensajes enviados desde la aplicación son *internacionalizables* y reciben *parámetros* dependiendo del contexto de ejecución.
+DSpace envía emails a los usuarios pertinentes, ante determinados eventos (archivo de una publicación en el repositorio, rechazo de un envío, etc.), a través una cuenta de correo institucional configurada desde la aplicación en el archivo `dspace.cfg`. Los mensajes enviados desde la aplicación son *internacionalizables* y reciben *parámetros* dependiendo del contexto de ejecución.
 
 Los archivos de configuración de los emails se encuentran bajo el directorio `dspace/config/emails`. Para cada mensaje de email existente (originalmente están en inglés), hay varios derivados en otros idiomas (p.e. en español):
 * change_password --> change_password_es
