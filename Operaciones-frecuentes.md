@@ -17,7 +17,7 @@
  * [Cambiar mensajes del formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-mensajes-del-formulario-de-carga)
  * [Mensajes en XMLUI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mensajes-en-xmlui)
  * [Mensajes en Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mensajes-en-discovery)
- * Páginas estáticas
+ * [Mensajes en páginas estáticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mensajes-en-p%C3%A1ginas-est%C3%A1ticas)
 
 ### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#discovery-1)
 
@@ -464,6 +464,11 @@ Por ejemplo, en el archivo [dspace/modules/xmlui/src/main/webapp/i18n/messages_e
 ### Mensajes en Discovery
 
 Modificar mensajes en [aspects/Discovery/i18n/messages_es.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui/src/main/resources/aspects/Discovery/i18n/messages_es.xml) 
+
+### Mensajes en páginas estáticas
+
+Para internacionalizar los páginas estáticas se debe agregar un xhtml para cada páginas con su respectivo idioma.
+Ver en [https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/page) los archivos `que-es-riuner_en.xhtml` y `que-es-riuner_es.xhtml` donde al final del nombre del archivo se indica el lenguage con `_es` para español y `_en` para ingles. 
 
 ## Discovery
 
