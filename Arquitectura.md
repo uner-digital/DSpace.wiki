@@ -2,7 +2,7 @@
   * [Tecnología](https://github.com/uner-digital/DSpace/wiki/Arquitectura#tecnología)
   * [Modelo de contenidos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#modelo-de-contenidos)
   * [Estructura de proyectos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estructura-de-proyectos)
-  * Aplicaciones (rest, xmlui, oai, sword, etc)
+  * [Aplicaciones](https://github.com/uner-digital/DSpace/wiki/Arquitectura#aplicaciones)
   * [Módulos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#módulos)
     * [Discovery](https://github.com/uner-digital/DSpace/wiki/Arquitectura#discovery)
     * [Embargo](https://github.com/uner-digital/DSpace/wiki/Arquitectura#embargo)
@@ -55,12 +55,6 @@ A nivel relacional podemos decir que las comunidades poseen subcomunidades y col
 ## Tecnología
 
 **Intefaz gráfica**: actualmente, DSpace posee dos alternativas para la implementación de la GUI: XMLUI y JSPUI. 
-
- * **[XMLUI](https://wiki.duraspace.org/display/DSDOC5x/XMLUI+Configuration+and+Customization)**:
-   * Basado en el framework de aplicaciones web llamado [Apache Cocoon](https://en.wikipedia.org/wiki/Apache_Cocoon), y se divide en capas (estilos, temas y aspectos) que permiten su extensión y modularización mediante el uso de distintos archivos XML.
- * **[JSPUI](https://wiki.duraspace.org/display/DSDOC5x/JSPUI+Configuration+and+Customization)**:
-   * Basado en [JavaServer Pages](https://en.wikipedia.org/wiki/JavaServer_Pages), y utiliza JavaServlets para manejar la lógica de negocio y distintas páginas JSP que producen la vista en HTML para el usuario final.
-
 A comienzos del 2016 se comenzó a desarrollar la [nueva interfaz de DSpace](http://www.slideshare.net/tdonohue/introducing-the-new-dspace-user-interface), basada en Angular2.
 
 **Base de datos**: Se puede utilizar alguno de los siguientes DBMS: 
@@ -86,7 +80,6 @@ En RIUNER se decidió utilizar la siguiente combinación de tecnologías para tr
 * **PostgreSQL** como DBMS.
 * **Apache Solr** como motor de indexación.
 
-***
 
 Para saber más acerca de las distintos componentes en DSpace leer el capítulo [Architechture](https://wiki.duraspace.org/display/DSDOC6x/Architecture) en la wiki de DSpace.
 
@@ -121,6 +114,20 @@ Los [overlays](https://maven.apache.org/plugins/maven-war-plugin/overlays.html) 
 A modo ilustrativo, se muestra un overlay entre dos proyectos maven:
 
 ![maven_overlay_pequena](https://cloud.githubusercontent.com/assets/6214284/23913375/92ba5686-08c1-11e7-8699-a75dea44215b.png)
+
+## Aplicaciones
+DSpace se compone de varias aplicaciones y las más utilizadas son las siguientes:
+
+* [XMLUI](https://wiki.duraspace.org/display/DSDOC6x/XMLUI+Configuration+and+Customization): Basado en el framework de aplicaciones web llamado [Apache Cocoon](https://en.wikipedia.org/wiki/Apache_Cocoon), y se divide en capas (estilos, temas y aspectos) que permiten su extensión y modularización mediante el uso de distintos archivos XML.
+* [JSPUI](https://wiki.duraspace.org/display/DSDOC6x/JSPUI+Configuration+and+Customization): Basado en [JavaServer Pages](https://en.wikipedia.org/wiki/JavaServer_Pages), y utiliza JavaServlets para manejar la lógica de negocio y distintas páginas JSP que producen la vista en HTML para el usuario final.
+
+* [REST](https://wiki.duraspace.org/display/DSDOC6x/REST+API): la aplicación REST API provee un punto de acceso externo a DSpace para realizar operaciones CRUD sobre las Comunidades, Colecciones, Items y Bitstreams.
+
+* [SWORD](https://wiki.duraspace.org/display/DSDOC6x/SWORDv2+Server): aplicación que implementa el protocolo de interoperabilidad [sword](http://swordapp.org/) y permite el depósito remoto de items en el repositorio.
+
+* [OAI](https://wiki.duraspace.org/display/DSDOC6x/OAI): aplicación que permite la exposición de metadatos del repositorio acorde a lo especificado por el protocolo [oai-pmh](https://www.openarchives.org/pmh/). Mediante ciertas configuraciones puede activarse como cosechador también.
+
+* [SOLR](https://lucene.apache.org/solr/): esta aplicación es utilizada para indexar todo el contenido y permitir realizar operaciones complejas sobre el contenido del repositorio de una forma rápida. Los módulos que utilizan SOLR son *Discovery* (búsqueda en el repositorio), *OAI* (exposición de contenido mediante OAI-PMH) y *Statistics* (estadísticas del repositorio). 
 
 ## Módulos
 
