@@ -57,7 +57,7 @@
    * Agregar un idioma.
    * [Google Analytics.](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#google-analytics)
 ### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#otras-acciones-frecuentes)
- * Agregar otro administrador del sistema
+ * [Agregar otro administrador del sistema](https://github.com/uner-digital/DSpace/wiki/Arquitectura#Agregar-otro-administrador-del-sistema)
  * Ver el valor actual de una propiedad de configuración
  * Mantenimiento del índice de búsqueda (Regenerar)
  * Mantenimiento del índice de OAI
@@ -793,3 +793,8 @@ En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que
 
 
 ## Otras acciones frecuentes
+
+
+### Agregar otro administrador del sistema
+
+Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario](https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario)
