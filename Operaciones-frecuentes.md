@@ -464,6 +464,8 @@ Los facets extienden de los filtros de búsqueda agregando algunas propiedades c
 </bean>
 ```
 
+> Despues de modificar sidebarFacets o searchFilters, es necesario reindexar items existentes corriendo [dspace]/bin/dspace index-discovery -b, sino los cambios no apareceran
+
 #### Facets jerárquicos (basados en taxonomías)
 
 Para implementar esta funcionalidad el valor del metadato debe estar compuesto por los términos divididos por un divisor. Por ejemplo "CARTOGRAPHY::PHOTOGRAMMETRY", donde Cartography y Photogrammetry son términos, dividos por "::". 
@@ -490,6 +492,8 @@ Propiedades:
 
  * ***splitter***: el divisor utilizado para separar nodos.
  * ***skipFirstNodeLevel*** (opcional): Toma como valores "true" o "false" para no visualizar el nodo de nivel superior. Por defecto se selecciona "true".
+
+> Despues de modificar sidebarFacets o searchFilters, es necesario reindexar items existentes corriendo [dspace]/bin/dspace index-discovery -b, sino los cambios no apareceran
 
 Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
 
