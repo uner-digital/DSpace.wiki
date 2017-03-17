@@ -1,8 +1,8 @@
- * [Dependencias](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#dependencias-dspace)
- * [Descarga de fuentes](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#descarga-de-fuentes)
- * [Base de datos](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#base-de-datos)
- * [Compilación y empaquetado: maven y ant](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#compilación-y-empaquetado)
- * [IDE](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n#ide)
+ * [Dependencias](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo#dependencias-dspace)
+ * [Descarga de fuentes](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo#descarga-de-fuentes)
+ * [Base de datos](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo#base-de-datos)
+ * [Compilación y empaquetado: maven y ant](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo#compilación-y-empaquetado)
+ * [IDE](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo#ide)
  * Deploy (idealmente eso se podría resolver con docker …)
 
 ## Dependencias DSpace
