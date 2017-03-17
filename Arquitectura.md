@@ -1,6 +1,6 @@
 * [Arquitectura](https://github.com/uner-digital/DSpace/wiki/Arquitectura#arquitectura)
   * [Tecnología](https://github.com/uner-digital/DSpace/wiki/Arquitectura#tecnología)
-  * Modelo (dspace-api)
+  * [Modelo de contenidos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#modelo-de-contenidos)
   * [Estructura de proyectos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estructura-de-proyectos)
   * Aplicaciones (rest, xmlui, oai, sword, etc)
   * [Módulos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#módulos)
@@ -22,7 +22,7 @@
 
 DSpace es un proyecto Maven escrito mayoritariamente en el lenguaje de programación JAVA. Se divide en varios subproyectos, y generalmente cada uno se corresponde con una aplicación en DSpace.
 
-## Arquitectura
+# Arquitectura
 
 DSpace se divide en varias capas donde se alojan distintas aplicaciones que implementan sus funcionalidades.
  * **Capa de Aplicación**:
@@ -32,6 +32,8 @@ DSpace se divide en varias capas donde se alojan distintas aplicaciones que impl
  * **Capa de almacenamiento**:
    * Se encarga de todas las tareas específicas de guardado y recuperación desde almacenamiento secundario, es decir, bases de datos y sistema de archivos.
 
+### API basada en Servicios
+
 A partir de DSpace 6.X se realizó un refactoring de toda su API de tal forma de integrar [Hibernate](http://hibernate.org/) transformando la API de DSpace en una [API basada en Servicios](https://wiki.duraspace.org/display/DSPACE/DSpace+Service+based+api#DSpaceServicebasedapi-Servicebasedapi), dividiéndola en las siguientes partes:
 
 * **Capa de Servicios**: esta capa es totalmente pública y puede ser utilizada por la Capa de Aplicación. Se divide en 2 _subcapas_:
@@ -39,6 +41,16 @@ A partir de DSpace 6.X se realizó un refactoring de toda su API de tal forma de
    * **_Servicios de la capa de negocios_**: servicios que se corresponden a los antiguos *Managers* en DSpace (p.e. AuthorizationManager).
 * **Capa de acceso a la base de datos**: esta capa sólo puede ser accedida únicamente desde alguna de los servicios anteriores, y está habitada para acceder a la base de datos.
 * **Objetos de base de datos**: estos son objetos que se corresponden unívocamente con las tablas en la base de datos, y sólo tienen métodos getters y setters sobre las columnas de las tablas.
+
+## Modelo de contenidos
+
+El repositorio se organiza en una o más comunidades de nivel base que se organizan jerárquicamente en subcomunidades, que son como espacios de trabajo. Las **colecciones** son los “estantes” dentro de las **comunidades**, que agrupan contenido relacionado. Los **ítems** son las obras que van en los estantes y que se pretende que el público encuentre. Los **metadatos** describen al recurso almacenado. Los **bitstreams** son la representación digital del recurso.
+
+![Estructura básica repositorio](https://cloud.githubusercontent.com/assets/6214284/24043769/fa5303a6-0af6-11e7-9924-53819ac691e4.png)
+
+A nivel relacional podemos decir que las comunidades poseen subcomunidades y colecciones, las colecciones poseen ítems, los ítems se componen de bundles, y cada bundle posee bitstreams (archivos).
+
+![Descripción del modelo de datos en DSpace](https://cloud.githubusercontent.com/assets/6214284/24043972/ed9af3a2-0af7-11e7-85a3-a7fbe6158ebe.gif)
 
 ## Tecnología
 
@@ -284,4 +296,3 @@ int "metadatafieldregistry_pkey"
         at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryE\
 xecutorImpl.java:1525)
 ```
-
