@@ -1,7 +1,7 @@
 * [Proceso de carga (submission)](https://github.com/uner-digital/DSpace/wiki/Ingesta#submission)
 * [Formularios de carga de metadatos (input-forms.xml)](https://github.com/uner-digital/DSpace/wiki/Ingesta#input-formsxml)
 * [Flujos de trabajo (workflow)](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflow)
-* Importación / exportación de metadatos
+* [Importación / exportación de metadatos](https://github.com/uner-digital/DSpace/wiki/Ingesta#importaci%C3%B3n--exportaci%C3%B3n-de-metadatos)
 
 El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Person) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
 
@@ -256,3 +256,64 @@ Este elemento indica una correspondencia con algún grupo o entidad en el sistem
 
 
 Para más información, ir a la página de [Configurable Workflow](https://wiki.duraspace.org/display/DSDOC6x/Configurable+Workflow) en el wiki de DSpace.
+
+### Importación / exportación de metadatos
+
+Existen dos formas para exportar e importar metadatos, vía interface web o por línea de comandos.
+
+#### Exportación de metadatos
+
+* Web
+
+  * Loguearse como usuario Administrador
+  * Navegar a la Comunidad o Colección a exportar a CSV.
+  * Click en "Exportar metadatos" en el menú "Contexto" en el navbar
+
+* Por línea de comandos a través del comando `[dspace]/bin/dspace metadata-export` con flag:
+  * -f o --file
+    * Requerido. Nombre del archivo CSV resultante.
+  * -i o --id
+    * Handle del Item, Colección o Comunidad; o ID de la base de datos a exportar. Si no se especifica se exportan todos los items.
+  * -a o --all
+    * Incluye todos los metadatos que normalmente no son modificados o aquellos que se configuraron en `[dspace]/config/modules/bulkedit.cfg` para que sean ignorados en la exportación.
+
+#### Importación de metadatos
+
+* Web
+  * Editar archivo CSV correspondiente
+  * Loguarse como usuario Administrador
+  * Click en "Importar metadatos" y seleccionar archivo CSV
+  * Luego de subir el archivo CSV, si no hay ningun error, se mostraron los cambios a realizarse.
+
+Por defecto se permiten importar 1000 items. Para cambiar esta configurarción editar la propiedad `bulkedit.gui-item-limit` en [bulkedit.cfg](https://github.com/uner-digital/DSpace/blob/master/dspace/config/modules/bulkedit.cfg) 
+
+* Por línea de comandos a través del comando `[dspace]/bin/dspace metadata-import` con flag:
+  * -f o --file: 
+    * Requerido. Nombre del archivo CSV a importar.
+  * -s o --silent
+    * Modo silencioso. Esta función no pregunta si uno quiere hacer los cambios.
+  * -e o --email
+    * Requerida para agregar items. Email del usuario responsable de importar los items.
+  * -w o --workflow
+    * Cuando se importan items, estos se agregan al workflow para revisión en la colección correspondiente.
+  * -n o --notify
+    *  Cuando se agregan items usando el flag -w, se envían emails de notificación a sus responsables.
+
+#### Formato de CSV 
+
+La primera columna de el CSV debe definir los metadatos a importar. La primera columna debe ser la de "id" mientras que el resto de las otras columnas son opcionales. Estas últimas deben contener el nombre del metadato.
+
+Ejemplo: 
+
+`id,collection,dc.title,dc.contributor,dc.date.issued,etc,etc,etc.`
+
+Las filas que le siguen, se deben ver de la siguiente manera
+
+`350,2292,Item title,"Perez, Juan",2008`
+
+Si se quieren almacenar múltiples valores, estos se pueden separar mediante '||' (u otro caracter que uno haya definido en [bulkedit.cfg](https://github.com/uner-digital/DSpace/blob/master/dspace/config/modules/bulkedit.cfg) )
+
+Ejemplo:
+
+`Caballos||Perros||Gatos`
+
