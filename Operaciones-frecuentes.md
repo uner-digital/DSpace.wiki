@@ -47,9 +47,9 @@
  * [Ver DRI relativo a una página](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-dri-relativo-a-una-p%C3%A1gina)
 
 ### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-frecuentes)
- * [Configuraciones personalizadas del servidor (local.cfg)](
+ * [Configuraciones personalizadas del servidor](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-personalizadas-del-servidor)
  * [Cambiar hostname](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-hostname)
- * [Cambiar URL del servidor](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-URL-del-servidor)
+ * [Cambiar URL del servidor](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-url-del-servidor)
  * [Configuración de base de datos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-base-de-datos)
  * [Configuración de emails salientes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-emails-salientes)
  * [Configuraciones generales del repositorio](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-generales-del-repositorio)
@@ -852,7 +852,7 @@ Así, podremos ver el DRI luego de pasar por el transformer de internacionalizac
 
 ## Configuraciones frecuentes
 
-### Configuraciones personalizadas del servidor (local.cfg)
+### Configuraciones personalizadas del servidor
 
 Las configuraciones del servidor se encuentran en el archivo `local.cfg`. Se puede tomar como referencia [local.cfg.EXAMPLE](https://github.com/uner-digital/DSpace/blob/master/dspace/config/local.cfg.EXAMPLE)
 
