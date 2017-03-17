@@ -35,7 +35,7 @@
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
  * [Activar/desactivar estadísticas al público](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#activardesactivar-estad%C3%ADsticas-al-p%C3%BAblico)
  * Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas
- * Modificar la visualización de la página de estadísticas (mencionar nombre de archivos y no mucho más)
+ * [Modificar la visualización de la página de estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#modificar-la-visualizaci%C3%B3n-de-la-p%C3%A1gina-de-estad%C3%ADsticas)
 
 ### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificaci%C3%B3n-de-la-vista)
  * [Cambiar layout: header, footer, etc](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-layout-header-footer-etc)
@@ -699,6 +699,10 @@ Ejemplo de mapeo del campo dc.type para SNRD:
 
 Modificar la propiedad 
 `usage-statistics.authorization.admin.usage` en [usage-statistics.cfg](https://github.com/uner-digital/DSpace/blob/master/dspace/config/modules/usage-statistics.cfg) con `true` o `false`
+
+### Modificar la visualización de la página de estadísticas
+
+Realizar las moficiaciones necesarias en [statistics.xsl](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/core/statistics.xsl)
 
 
 
