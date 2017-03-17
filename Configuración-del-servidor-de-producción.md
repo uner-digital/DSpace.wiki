@@ -3,9 +3,9 @@
   * [Validar sintaxis de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#validar-sintaxis-de-cronjobs)
   * [Logs de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#logs-de-cronjobs)
   * [Cronjobs de DSpace](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs-de-dspace)
-* [Rotación de logs]([logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#rotaci%C3%B3n-de-logs)
+* [Rotación de logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#rotaci%C3%B3n-de-logs)
   * [logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#logrotate)
-  * [Archivos de log]([logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-log))
+  * [Archivos de log](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-log)
 * Proxy reverso, web container
 * BD
 * Actualizar aplicación (./build.sh prod)
