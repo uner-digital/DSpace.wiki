@@ -13,7 +13,7 @@
 
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicaci%C3%B3n)
- * [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#plantillas-de-correo)
+ * [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#plantillas-de-correo)
  * Cambiar mensajes del formulario de carga (poner link a la parte de i18n)
  * Xmlui
  * Discovery
@@ -33,7 +33,7 @@
  * Validar perfil de metadatos ante el SNRD
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
- * Activar/desactivar estadísticas al público
+ * [Activar/desactivar estadísticas al público](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#activardesactivar-estad%C3%ADsticas-al-p%C3%BAblico)
  * Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas
  * Modificar la visualización de la página de estadísticas (mencionar nombre de archivos y no mucho más)
 
@@ -59,8 +59,8 @@
 ### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#otras-acciones-frecuentes)
  * [Agregar otro administrador del sistema](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-otro-administrador-del-sistema)
  * Ver el valor actual de una propiedad de configuración
- * [Mantenimiento del índice de búsqueda](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda)
- * [Mantenimiento del índice de OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#mantenimiento-del-%C3%ADndice-de-oai)
+ * [Mantenimiento del índice de búsqueda](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda)
+ * [Mantenimiento del índice de OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-oai)
 ## Perfil de metadatos
 
 ### Agregar un metadato
@@ -682,6 +682,14 @@ Ejemplo de mapeo del campo dc.type para SNRD:
 ```
 
 ## Estadísticas
+
+### Activar/desactivar estadísticas al público
+
+Modificar la propiedad 
+`usage-statistics.authorization.admin.usage` en [usage-statistics.cfg](https://github.com/uner-digital/DSpace/blob/master/dspace/config/modules/usage-statistics.cfg) con `true` o `false`
+
+
+
 ## Modificar la vista
 
 #### Páginas de un item
