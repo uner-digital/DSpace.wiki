@@ -34,7 +34,7 @@
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
  * [Activar/desactivar estadísticas al público](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#activardesactivar-estad%C3%ADsticas-al-p%C3%BAblico)
- * Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas
+ * [Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#agregar-direcciones-de-ips-de-botsspiders-a-la-lista-de-direcciones-que-deben-ser-omitidas-en-las-estad%C3%ADsticas)
  * [Modificar la visualización de la página de estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-la-visualizaci%C3%B3n-de-la-p%C3%A1gina-de-estad%C3%ADsticas)
 
 ### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificaci%C3%B3n-de-la-vista)
@@ -729,6 +729,17 @@ Ejemplo: dc:rights
 
 Modificar la propiedad 
 `usage-statistics.authorization.admin.usage` en [usage-statistics.cfg](https://github.com/uner-digital/DSpace/blob/master/dspace/config/modules/usage-statistics.cfg) con `true` o `false`
+
+### Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas
+
+Los archivos en de ips a filtrar se encuentran en [dspace/config/spiders/](https://github.com/uner-digital/DSpace/tree/master/dspace/config/spiders)
+
+Para agregar nuevos archivos, es necesario modificar [solr-statistics.cfg](https://github.com/uner-digital/DSpace/blob/master/dspace/config/modules/solr-statistics.cfg) agregando una url con ips a filtrar a ` solr-statistics.spiderips.urls`
+
+Como se registran todos los accesos es necesario correr los siguientes comandos para filtrar las ips con el flag de bot. 
+
+`[dspace]/bin/dspace stats-util -m` (para marcar el flag de bot)
+`[dspace]/bin/dspace stats-util -f` (para eliminar las ips con el flag de bot)
 
 ### Modificar la visualización de la página de estadísticas
 
