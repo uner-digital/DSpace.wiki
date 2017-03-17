@@ -159,7 +159,7 @@ El Submission es un conjunto de pasos o *steps* que permiten enviar un nuevo ite
 
 #### Workflow
 
-Para gestionar la carga de items en un repositorio, DSpace ofrece un mecanismo de revisión para determinar cuándo un envío de una publicación está apto o no para su archivo en el repositorio. Este mecanimos recibe el nombre de "Workflow" y básicamente define un conjunto de pasos a seguir. Cuando estos pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
+El Workflow es un mecanismo para la revisión de los items enviados mediante el Submission. Determina cuándo un envío está apto o no para su archivo en el repositorio. Básicamente, el workflow define un conjunto de *pasos* o *steps* a seguir. Cuando estos pasos son ejecutados *sin interrupción* hasta el final, entonces el envío es archivado en el repositorio.
 
 Existen 2 variante para la implementación del Workflow en DSpace: "Legacy 3-step Workflow" y el "XMLWorkflow".
 
