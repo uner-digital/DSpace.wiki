@@ -13,4 +13,4 @@
 
 * Un UNER-ADMIN no puede enviar un item a una nueva Comunidad Padre "XXY"
   > Una comunidad padre es aquella que no tiene ancestros, es decir, está "arriba de todo" en la jerarquía.
-  * En este caso falta agregar el permiso de **ADMIN** para la Comunidad "XXY" para el grupo "UNER-ADMIN".
+  * En este caso falta agregar el permiso de **ADMIN** sobre la Comunidad "XXY" para el grupo "UNER-ADMIN".
