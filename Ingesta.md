@@ -62,13 +62,13 @@ Este archivo XML consta de la siguiente estructura:
 </item-submission>
 ```
 ##### &lt;submission-map&gt;
-Podemos definir varios &lt;submission-process&gt; y mapearlos con las colecciones que querramos en la sección &lt;submission-map&gt; (como por ejemplo un submission para una [colección de autoarchivo](https://github.com/CICBA/DSpace/blob/b16ffe7af50de7a8d50e9f2226ef2b661666bbef/dspace/config/item-submission.xml#L21)). Existe un mapeo por defecto llamado *traditional*, el cual fue diseñado para mapear con cualquier colección que no tenga definido un &lt;name-map&gt; específico.
+Podemos definir varios &lt;submission-process&gt; y mapearlos con las colecciones que querramos en la sección &lt;submission-map&gt; (como por ejemplo un submission para una colección de autoarchivo). Existe un mapeo por defecto llamado *traditional*, el cual fue diseñado para mapear con cualquier colección que no tenga definido un &lt;name-map&gt; específico.
 
 ##### &lt;step&gt;
 Los &lt;steps&gt; pueden definirse tanto en la sección de &lt;step-definitions&gt; como dentro de cada &lt;submission-process&gt;. El orden en el que éstos aparecen en el &lt;submission-process&gt; definen el orden de ejecución que tendrán.
 
 Su estructura consta de los siguientes elementos:
-* **&lt;heading&gt;**: aquí se coloca una [clave i18n](https://github.com/CICBA/DSpace/wiki/Internacionalizaci%C3%B3n-(i18n)), y el texto relacionado a esta clave será utilizado para describir el nombre del paso en el trail que se visualiza durante el submission.
+* **&lt;heading&gt;**: aquí se coloca una clave i18n, y el texto relacionado a esta clave será utilizado para describir el nombre del paso en el trail que se visualiza durante el submission.
 * **&lt;xmlui-binding&gt;**: la ruta entera Java (paquete y clase) a la clase que define la *vista* de este &lt;step&gt; en XMLUI. Si no se define esta clase, el paso se considera como automático.
 * **&lt;jspui-binding&gt;**: ídem a &lt;xmlui-binding&gt; pero en JSPUI.
 * **&lt;processing-class&gt;**: la ruta entera Java (paquete y clase) a la clase que procesa la información contenida en el formulario enviado por el usuario cuando termina de ejecutar este paso. Este elemento es **obligatorio**.
@@ -146,7 +146,7 @@ Los [&lt;field&gt;](https://wiki.duraspace.org/display/DSDOC5x/Submission+User+I
 * **&lt;type-bind&gt;**: indica una restricción a nivel de tipología documental (dc.type). Existen 2 tipos de patrones a incluir aquí:
   * _Patrón positivo_: Si el tipo de documento seleccionado por el usuario coincide con el patrón incluido aquí adentro, entonces el campo es mostrado. P.e. si el patrón es ```<type-bind>Artículo,Objeto de conferencia</type-bind>``` entonces el campo se mostrará sólo para las tipologías *Artículo* y *Objeto de conferencia*.
   * _Patrón negativo_: El patrón comienza con un "!". Si el tipo de documento seleccionado por el usuario coincide con el patrón incluido aquí adentro, entonces el campo NO es mostrado. P.e. si el patrón es ```<type-bind>!Artículo,Objeto de conferencia</type-bind>``` entonces el campo se mostrará para cualquier tipología que NO sea *Artículo* y *Objeto de conferencia*.
-* **&lt;i18n&gt;**: si está en ```true```, entonces despliega al lado del campo un selector de idioma, de tal forma que el campo pueda aceptar varias instancias del mismo campo en diferentes idiomas. Los idiomas a mostrar son tomados de la propiedad [webui.supported.locales](https://github.com/CICBA/DSpace/blob/master/dspace/config/dspace.cfg#L1414).
+* **&lt;i18n&gt;**: si está en ```true```, entonces despliega al lado del campo un selector de idioma, de tal forma que el campo pueda aceptar varias instancias del mismo campo en diferentes idiomas. Los idiomas a mostrar son tomados de la propiedad [webui.supported.locales](https://github.com/uner-digital/DSpace/blob/master/dspace/config/dspace.cfg).
 
 Para más información, ir a la página de [Submission User Interface](https://wiki.duraspace.org/display/DSDOC5x/Submission+User+Interface) en el wiki de DSpace.
 
@@ -156,7 +156,7 @@ Para más información, ir a la página de [Submission User Interface](https://w
 
 Para gestionar la carga de items en un repositorio, DSpace ofrece un mecanismo de revisión para determinar cuándo un envío de una publicación está apto o no para su archivo en el repositorio. Este mecanimos recibe el nombre de "Workflow" y básicamente define un conjunto de pasos a seguir. Cuando estos pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
 
-Existen 2 variante para la implementación del Workflow en DSpace: "Legacy 3-step Workflow" y el "XMLWorkflow". CICBA-DSpace viene configurado para utilizar el "XMLWorkflow", aunque en el código fuente de DSpace, el "Legacy 3-step Workflow" viene activado por defecto.
+Existen 2 variante para la implementación del Workflow en DSpace: "Legacy 3-step Workflow" y el "XMLWorkflow". RIUNER viene configurado para utilizar el "XMLWorkflow", aunque en el código fuente de DSpace, el "Legacy 3-step Workflow" viene activado por defecto.
 
 #### XMLWorkflow
 
@@ -196,11 +196,11 @@ workflow.framework=xmlworkflow
         <name-map collection="11746/2" workflow="autoarchive"/>
     </workflow-map>
 
-	   <workflow start="CIC-ADMIN_review" id="autoarchive">
+	   <workflow start="UNER-ADMIN_review" id="autoarchive">
       		<roles>
-   			      <role id="Administrador_CIC" name="CIC-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
+   			      <role id="Administrador_UNER" name="UNER-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
 		      </roles>
-		      <step id="CIC-ADMIN_review" role="Administrador_CIC" userSelectionMethod="claimaction">
+		      <step id="UNER-ADMIN_review" role="Administrador_UNER" userSelectionMethod="claimaction">
 			         <actions>
  				           <action id="changecollection"/>
 				            <action id="editaction"/>
@@ -208,11 +208,11 @@ workflow.framework=xmlworkflow
 		      </step>
    	</workflow>
 	
-	   <workflow start="CIC-ADMIN_review" id="default">
+	   <workflow start="UNER-ADMIN_review" id="default">
 		      <roles>
-			         <role id="Administrador_CIC" name="CIC-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
+			         <role id="Administrador_UNER" name="UNER-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
 		      </roles>
-		      <step id="CIC-ADMIN_review" role="Administrador_CIC" userSelectionMethod="rejectrole">
+		      <step id="UNER-ADMIN_review" role="Administrador_UNER" userSelectionMethod="rejectrole">
 			         <actions>
 				            <action id="editaction"/>
          			</actions>
@@ -244,7 +244,7 @@ Son la unidades básicas de ejecución dentro de un paso. Cada acción son reali
 ##### &lt;roles&gt;
 
 ```xml
-<role id="Administrador_CIC" name="CIC-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
+<role id="Administrador_UNER" name="UNER-ADMIN" scope="repository" description="Rol asigando para las personas encargadas de gestionar el repositorio, principalmente a partir de la carga."/>
 ```
 Este elemento indica una correspondencia con algún grupo o entidad en el sistema, quedando determinado a traves del atributo *scope* principalmente, junto a otro atributos más según el tipo de scope. Existen 3 tipos de scope: 
 
