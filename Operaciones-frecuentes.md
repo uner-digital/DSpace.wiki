@@ -20,7 +20,7 @@
  * [Mensajes en páginas estáticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mensajes-en-p%C3%A1ginas-est%C3%A1ticas)
 
 ### [Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#discovery-1)
-
+ * [No indexar ciertos metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#no-indexar-ciertos-metadatos)
  * [Cambiar facets (agregar o quitar)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-facets)
  * Agregar índices de browse
  * [Cambiar cantidad de items listados por browse](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-cantidad-de-items-listados-por-browse)
