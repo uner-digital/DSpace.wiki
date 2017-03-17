@@ -53,8 +53,8 @@
  * [Configuración de base de datos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-base-de-datos)
  * [Configuración de emails salientes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-emails-salientes)
  * [Configuraciones generales del repositorio](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-generales-del-repositorio)
-   * Agregar un idioma.
-   * [Google Analytics.](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#google-analytics)
+   * [Agregar un idioma](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-idioma)
+   * [Google Analytics](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#google-analytics)
 ### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#otras-acciones-frecuentes)
  * [Agregar otro administrador del sistema](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-otro-administrador-del-sistema)
  * Ver el valor actual de una propiedad de configuración
@@ -889,6 +889,10 @@ Ver [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operacion
 ### Configuraciones generales del repositorio
 
 Las configuraciones generales se ubican en el archivo `local_custom.cfg`. En el se encuentran las configuraciones independientes del entorno de desarrollo.
+
+### Agregar un idioma
+
+Modificar la propiedad `webui.supported.locales` en `local_custom.cfg`
 
 ### Google Analytics
 
