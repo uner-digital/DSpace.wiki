@@ -45,6 +45,7 @@
  * [Páginas estáticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#p%C3%A1ginas-est%C3%A1ticas)
  * Visualización de listados de discovery
  * Cambiar visualización de estadísticas
+ * [Ver DRI realitvo a una página](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-dri realitvo-a-una-página)
 
 ### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-frecuentes)
  * Configuraciones personalizadas del servidor (local.cfg)
@@ -253,7 +254,7 @@ Utilizar el campo **`<required>`** (además podemos indicar qué mensaje mostrar
 ```
 
 #### Configurar carga para usuario de Submission y Workflow
-Los formularios del [`input-forms.xml`](https://github.com/CICBA/DSpace/blob/master/dspace/config/input-forms.xml) son utilizados tanto en el proceso de [Submission](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow#submission) como en el de [Workflow](https://github.com/CICBA/DSpace/wiki/Submission-y-Workflow#workflow). 
+Los formularios del [`input-forms.xml`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/input-forms.xml) son utilizados tanto en el proceso de [Submission](https://github.com/uner-digital/DSpace/wiki/Submission-y-Workflow#submission) como en el de [Workflow](https://github.com/uner-digital/DSpace/wiki/Submission-y-Workflow#workflow). 
 
 Si quisiéramos ocultar el campo para el Submission configuramos para que sólo aparezca en el Workflow:
 ```xml
@@ -647,7 +648,7 @@ Para modificar la Community list, modificar el archivo `community-list.xsl` en `
 
 ### Vista de un ítem
 
-La de vista de un item puede ser modificada en `dspace/modules/xmlui/src/main/webapp/themes/cicba/lib/xsl/aspect/artifactbrowser/item-view.xsl`.
+La de vista de un item puede ser modificada en `dspace/modules/xmlui/src/main/webapp/themes/uner-digital/lib/xsl/aspect/artifactbrowser/item-view.xsl`.
 
 #### Visualizar nuevo metadato
 Para visualizar un nuevo metadato (ejemplo [dcterms.isFormatOf](http://purl.org/dc/terms/isFormatOf)), primero hay que localizar en qué parte de la página HTML queremos ponerlo.
@@ -691,6 +692,44 @@ Y también en inglés en la página 'hello_world_en.xhtml'
     <h4>¡Hello world!</h4>
 </div>
 ```
+
+### Visualización de listados de discovery
+
+Los resultados de Discovery se visualizan al realizar una búsqueda en **/discovery?query=<término de búsqueda>**.
+
+#### Visualización de los resultados
+
+Los visualización de los resultados de Discovery es realizada por el archivo [dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/aspect/discovery/discovery.xsl](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/aspect/discovery/discovery.xsl).
+
+#### Agregar un metadato a los resultados
+
+Para agregar un metadato a los resultados de búsqueda debemos:
+1. Localizar el `<xsl:template name="itemSummaryList">` en el archivo `discovery.xsl` de nuestro tema .
+2. Agregar el campo en cuestión respetando la estructura del *grid-system*.
+
+P.e. agregaremos el metadato **thesis.degree.grantor** agregando en el template el siguiente código:
+```xml
+  <xsl:template name="itemSummaryList">
+        <!-- ... --->
+        <div class="col-md-12">
+            	<!-- thesis.degree.grantor -->
+            	<div class="row discovery-metadata-thesis-degree-grantor">
+	                <xsl:if test="dri:list[@n=(concat($handle, ':thesis.degree.grantor')) and descendant::text()]">
+	                    <xsl:call-template name="renderDiscoveryField">
+	            	        <xsl:with-param name="value">
+	                            <xsl:value-of select="dri:list[@n=(concat($handle, ':thesis.degree.grantor'))]/dri:item[position()=1]/text()" />
+	        	            </xsl:with-param>
+	    	                <xsl:with-param name="classname" select="'metadata-thesis-degree-grantor'"/>
+		                </xsl:call-template>
+	                </xsl:if>
+                </div>
+            </div>
+   </xsl:template>       
+```
+
+### Ver DRI realitvo a una página
+
+
 
 ## Configuraciones frecuentes
 
