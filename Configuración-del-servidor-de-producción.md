@@ -1,18 +1,18 @@
- * [Cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs)
- * Rotación de logs
- * Proxy reverso, web container
- * BD
- * Actualizar aplicación (./build.sh prod)
- * [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
+* [Cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs)
+  * [Archivos de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-cronjobs)
+  * [Validar sintaxis de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#validar-sintaxis-de-cronjobs)
+  * [Logs de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#logs-de-cronjobs)
+  * [Cronjobs de DSpace](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs-de-dspace)
+* [Rotación de logs]([logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#rotaci%C3%B3n-de-logs)
+  * [logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#logrotate)
+  * [Archivos de log]([logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-log))
+* Proxy reverso, web container
+* BD
+* Actualizar aplicación (./build.sh prod)
+* [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
 
 
 ## Cronjobs
-
-**INDICE**
-* [Archivos de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-cronjobs)
-* [Validar sintaxis de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#validar-sintaxis-de-cronjobs)
-* [Logs de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#logs-de-cronjobs)
-* [Cronjobs de DSpace](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs-de-dspace)
 
 Dentro de las tareas de línea de comandos, existen un conjunto de ellas que necesitan ejecutarse frecuentemente a través del uso de [cronjobs](https://en.wikipedia.org/wiki/Cron#Overview). En sistemas basados en Debian, existen [configuraciones de cronjobs](https://debian-administration.org/article/56/Command_scheduling_with_cron) a distintos niveles, pero en particular, nuestras configuraciones de cronjobs las tendremos *centralizadas* en archivos bajo el directorio `/etc/cron.d/`.
 
@@ -65,6 +65,41 @@ Algunas de las tareas ejecutadas desde las cronjobs son las siguientes
 * `./bin/dspace oai import`: a través de este comando se actualiza el índice SOLR utilzado por la aplicación OAI 2.1 ('oai') con los últimos cambios sobre los DSpaceObjects en el repositorio.
 
 Para más información dirigirse a la página sobre las [CLI operations](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) en la documentación de DSpace.
+
+## Rotación de logs
+
+Periodicamente en el servidor es necesario hacer una rotación de los archivos de logs (o [log rotation](https://en.wikipedia.org/wiki/Log_rotation)) debido a que éstos pueden llegar a crecer execesivamente de tamaño (varias decenas de GBs) y consumir el espacio libre disponible. Rotar los archivos siginifica un conjunto de acciones:
+* reducir el tamaño del archivo original
+* almacenar antiguas entradas de logs en distintos archivos de rotación
+* eliminar archivos de logs rotados a medida que pasa el tiempo
+* comprimir archivos de rotación
+* etc.
+
+#### logrotate
+Mediante [logrotate](https://linux.die.net/man/8/logrotate) uno puede realizar rotaciones de forma automática. Por ejemplo, podemos especificar que se rote periódicamente el archivo `solr.log` (que con el paso del tiempo crece excesivamente):
+**/etc/logrotate.d/dspace**
+```bash
+/path/to/solr.log
+{
+  su dspace dspace
+  missingok
+  notifempty
+  weekly
+  size 100M
+  rotate 5
+  copytruncate
+  compress
+  delaycompress
+}
+```
+
+#### Archivos de log
+
+Los siguientes son archivos de logs a considerar para su rotación cuando se trabaja con DSpace:
+* [DSPACE_INSTALL_DIR]/log/dspace.log
+* [DSPACE_INSTALL_DIR]/log/solr.log
+* [DSPACE_INSTALL_DIR]/log/checker.log
+* /var/log/tomcatX/catalina.out 
 
 ## Monitoreo del servidor
 
