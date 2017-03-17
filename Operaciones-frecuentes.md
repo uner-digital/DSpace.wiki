@@ -59,9 +59,8 @@
 ### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#otras-acciones-frecuentes)
  * [Agregar otro administrador del sistema](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-otro-administrador-del-sistema)
  * Ver el valor actual de una propiedad de configuración
- * Mantenimiento del índice de búsqueda (Regenerar)
- * Mantenimiento del índice de OAI
-
+ * [Mantenimiento del índice de búsqueda](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda)
+ * [Mantenimiento del índice de OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#mantenimiento-del-%C3%ADndice-de-oai)
 ## Perfil de metadatos
 
 ### Agregar un metadato
@@ -807,3 +806,11 @@ En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que
 ### Agregar otro administrador del sistema
 
 Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario](https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario)
+
+### Mantenimiento del índice de búsqueda
+
+Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai)
+
+### Mantenimiento del índice de OAI
+
+Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#oai)
