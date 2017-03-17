@@ -19,8 +19,8 @@ Dentro de las tareas de línea de comandos, existen un conjunto de ellas que nec
 
 #### Archivos de cronjobs
 El sistema ejecutará las cronjobs configuradas bajo el direcotrio `/etc/cron.d/`. Existen 2 archivos de cronjbos cuyo contenido se encuentran en los siguientes archivos:
-* [cron.d-backups](https://github.com/CICBA/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/config/cron.d-backups)
-* [cron.d-dspace](https://github.com/CICBA/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/config/cron.d-dspace)
+* [cron.d-backups](https://github.com/uner-digital/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/config/cron.d-backups)
+* [cron.d-dspace](https://github.com/uner-digital/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/config/cron.d-dspace)
 
 #### Validar sintaxis de cronjobs
 Para validar las sintaxis de las cronjobs de forma inmediata, podemos utilizar una herramienta llamada [chkcrontab](https://pypi.python.org/pypi/chkcrontab). Por defecto, el script sólo valida sintaxis y retorna los errores encontrados a la salida estandar.
@@ -138,5 +138,4 @@ Para la actualización del entorno de producción solo bastaría con ejecutar
 ```
 
 ## Monitoreo del servidor
-
 
