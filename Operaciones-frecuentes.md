@@ -47,12 +47,12 @@
  * [Ver DRI relativo a una página](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-dri-relativo-a-una-p%C3%A1gina)
 
 ### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-frecuentes)
- * Configuraciones personalizadas del servidor (local.cfg)
- * Cambiar hostname
- * Cambiar URL del servidor
- * Configuración de base de datos
- * Configuración de emails salientes
- * Configuraciones generales del repositorio (local_custom.cfg)
+ * [Configuraciones personalizadas del servidor (local.cfg)](
+ * [Cambiar hostname](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-hostname)
+ * [Cambiar URL del servidor](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-URL-del-servidor)
+ * [Configuración de base de datos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-base-de-datos)
+ * [Configuración de emails salientes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-emails-salientes)
+ * [Configuraciones generales del repositorio](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-generales-del-repositorio)
    * Agregar un idioma.
    * [Google Analytics.](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#google-analytics)
 ### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#otras-acciones-frecuentes)
@@ -851,6 +851,44 @@ Así, podremos ver el DRI luego de pasar por el transformer de internacionalizac
 ![Ver DRI](https://wiki.duraspace.org/download/attachments/19006375/Onetheme.jpg?version=1&modificationDate=1290152545324&api=v2)
 
 ## Configuraciones frecuentes
+
+### Configuraciones personalizadas del servidor (local.cfg)
+
+Las configuraciones del servidor se encuentran en el archivo `local.cfg`. Se puede tomar como referencia [local.cfg.EXAMPLE](https://github.com/uner-digital/DSpace/blob/master/dspace/config/local.cfg.EXAMPLE)
+
+### Cambiar hostname
+
+Modificar en `local.cfg` la propiedad `dspace.hostname`
+
+### Cambiar URL del servidor
+
+Modificar en `local.cfg` la propiedad `dspace.baseUrl`
+
+### Configuración de base de datos.
+
+Modificar en `local.cfg` las propiedades 
+
+* URL de la BD 
+  * `db.url`
+
+* JDBC Driver:
+  * `db.driver`
+
+* Database dialect
+  * `db.dialect`
+
+* Usuario de la base de datos y password:
+  * `db.username`
+  * `db.password`
+
+
+### Configuración de emails salientes
+
+Ver [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#plantillas-de-correo)
+
+### Configuraciones generales del repositorio
+
+Las configuraciones generales se ubican en el archivo `local_custom.cfg`. En el se encuentran las configuraciones independientes del entorno de desarrollo.
 
 ### Google Analytics
 
