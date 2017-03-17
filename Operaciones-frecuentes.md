@@ -44,14 +44,13 @@
  * [Vista de un ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#vista-de-un-%C3%ADtem)
  * [Páginas estáticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#p%C3%A1ginas-est%C3%A1ticas)
  * [Visualización de listados de discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#visualizaci%C3%B3n-de-listados-de-discovery)
- * Cambiar visualización de estadísticas
  * [Ver DRI relativo a una página](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-dri-relativo-a-una-p%C3%A1gina)
 
 ### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-frecuentes)
  * Configuraciones personalizadas del servidor (local.cfg)
  * Cambiar hostname
  * Cambiar URL del servidor
- * Configuración de base de datos.
+ * Configuración de base de datos
  * Configuración de emails salientes
  * Configuraciones generales del repositorio (local_custom.cfg)
    * Agregar un idioma.
