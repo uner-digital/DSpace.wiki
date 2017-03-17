@@ -6,7 +6,7 @@ RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos
 * Introducción a dspace
   * [Arquitectura](https://github.com/uner-digital/DSpace/wiki/Arquitectura)
   * [Ingesta](https://github.com/uner-digital/DSpace/wiki/Ingesta)
-* [Entornos de desarrollo y producción](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo-y-producci%C3%B3n)
+* [Entornos de desarrollo y producción](https://github.com/uner-digital/DSpace/wiki/Entornos-de-desarrollo)
 * [Configuración del servidor de producción](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n)
 * [Operaciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes)
 * [Problemas frecuentes](https://github.com/uner-digital/DSpace/wiki/Problemas-frecuentes)
