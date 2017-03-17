@@ -53,11 +53,7 @@ b) Crear el directorio [dspace-source] y hacer un clone del repositorio [uner-di
 Mediante esta forma, podemos mantener sincronizado el código con el repositorio remoto https://github.com/uner-digital/DSpace.git a través de GIT.
 
 ## Base de datos
-uente
-
-Para poder obtener el código fuente hay 2 alternativas.
-
-a) Descargar y descomprimir el .zip con los archivos del repositorio en Github, en el directorio [dspace-source]. Tener en cuenta que esta f
+Antes de utilizar DSpace hay que crear y configurar la base de datos.
 ##### (1) Preparación de la BBDD
 
 Se crea un usuario en PostgreSQL que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
