@@ -7,6 +7,9 @@
     * [Discovery](https://github.com/uner-digital/DSpace/wiki/Arquitectura#discovery)
     * [Embargo](https://github.com/uner-digital/DSpace/wiki/Arquitectura#embargo)
     * [Authority Managment](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authority)
+    * [Authorization](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authorization)
+      * [Resource Policy](https://github.com/uner-digital/DSpace/wiki/Arquitectura#resource-policy)
+      * [Grupos Anonymous, Administrator y UNER-ADMIN](https://github.com/uner-digital/DSpace/wiki/Arquitectura#grupos-anonymous-administrator-y-uner-admin)
     * [Internazionalización](https://github.com/uner-digital/DSpace/wiki/Arquitectura#internazionalización)
     * [Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Arquitectura#submission-y-workflow)
     * [Google-analytics](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-analytics)
@@ -161,6 +164,26 @@ DSpace provee distintos mecanismos para permitir el uso de autoridades sobre los
 
 2. Mediante la conexión a un sistema externo que administra autoridades.
 > P.e. en otro repositorio llamado CIC-Digital, la administración de autoridades se sustenta sobre el software de gestión de contenidos **Drupal** y varios módulos complementarios.  
+
+### Authorization
+
+El módulo de autorización determina qué acciones puede realizar cierto usuario. Está basado en un conjunto de entidades llamadas "Resource Policies", donde cada una tiene información de [permisos](https://github.com/uner-digital/DSpace/blob/master/dspace-api/src/main/java/org/dspace/core/Constants.java#L75-L123).
+
+#### Resource Policy
+Una [ResourcePolicy](https://wiki.duraspace.org/display/DSDOC6x/Embargo#Embargo-ResourcePolicy) es un elemento del modelo de DSpace que determina permisos sobre los DSpaceObjects que habitan el repositorio, p.e. permiso de LECTURA, MODIFICACIÓN, ADMIN, etc.
+
+policy_id | resource_type_id | resource_id | action_id | start_date | end_date |  rpname  | rptype | rpdescription | eperson_id | epersongroup_id  | dspace_object
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+37266 |  4 | 736 | 11 |  |  |  | TYPE_CUSTOM | Permiso de ADMIN Comm XXY |  | 1a93579f-b8dc-XXXX-YYYY-b7fe91083763 | 47140beb-2650-AAAA-BBBB-28d0b1ee3b98
+
+#### Grupos Anonymous, Administrator y UNER-ADMIN
+Los **grupos** (Group) en DSpace son entidades que agrupan usuarios (EPerson) y a las que pueden adjudicarseles determinados permisos.
+
+* **Anonymous**: este grupo conteniene todos los usuarios que ingresan a DSpace (que inician sesión o no). Cualquier usuario tiene pertencencia a este grupo, independientemente si pertenece a otros grupos o no. Muchas veces, este grupo sirve para determinar ciertas cuestiones de la aplicación, p.e.: "si (User in Anonymous) entonces --> Hacer Submit a Colección de Autoarchivo".
+
+* **Administrator**: este grupo contiene a todos los usuarios que son Administradores del Sistema en DSpace. El usuario que pertenezca a este grupo tiene casi dominio total de la aplicación a través de la backend web.
+
+* **UNER-ADMIN**: este grupo conteniene a todos los bibliotecarios propios de RIUNER. Estos usuarios tienen permiso de *Administrador* sobre todas las colecciones en el sitio, y pueden eliminar/crear/modificar cualquier Contenido (Comunidad-Colección-Item-Bundle-Bitstream) del repositorio.
 
 ### Internazionalización
 
