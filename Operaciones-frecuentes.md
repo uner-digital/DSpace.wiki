@@ -30,7 +30,7 @@
  * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
  * [Modificar el mapeo de tipologías para el SNRD u OpenAire](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-el-mapeo-de-tipolog%C3%ADas-para-el-snrd-u-openaire)
  * [Agregar un nuevo tipo documento para OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-oai)
- * Validar perfil de metadatos ante el SNRD
+ * [Validar perfil de metadatos ante el SNRD](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#validar-perfil-de-metadatos-ante-el-snrd)
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
  * [Activar/desactivar estadísticas al público](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#activardesactivar-estad%C3%ADsticas-al-p%C3%BAblico)
