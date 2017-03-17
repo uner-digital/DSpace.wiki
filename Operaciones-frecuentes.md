@@ -57,7 +57,7 @@
    * [Google Analytics](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#google-analytics)
 ### [Otras acciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#otras-acciones-frecuentes)
  * [Agregar otro administrador del sistema](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-otro-administrador-del-sistema)
- * Ver el valor actual de una propiedad de configuración
+ * [Ver el valor actual de una propiedad de configuración](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-el-valor-actual-de-una-propiedad-de-configuraci%C3%B3n)
  * [Mantenimiento del índice de búsqueda](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda)
  * [Mantenimiento del índice de OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-oai)
 ## Perfil de metadatos
@@ -973,6 +973,13 @@ En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que
 ### Agregar otro administrador del sistema
 
 Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario](https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario)
+
+### Ver el valor actual de una propiedad de configuración
+
+Ejecutar `./dspace dsprop -p` pasando como parametro el nombre de la propiedada a consultar
+Ejemplo:
+
+` ./dspace dsprop -p db.schema`
 
 ### Mantenimiento del índice de búsqueda
 
