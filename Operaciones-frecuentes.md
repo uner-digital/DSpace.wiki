@@ -43,9 +43,9 @@
  * [Community list](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#community-list)
  * [Vista de un ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#vista-de-un-%C3%ADtem)
  * [Páginas estáticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#p%C3%A1ginas-est%C3%A1ticas)
- * Visualización de listados de discovery
+ * [Visualización de listados de discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#visualizaci%C3%B3n-de-listados-de-discovery)
  * Cambiar visualización de estadísticas
- * [Ver DRI realitvo a una página](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-dri realitvo-a-una-página)
+ * [Ver DRI relativo a una página](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-dri-relativo-a-una-p%C3%A1gina)
 
 ### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-frecuentes)
  * Configuraciones personalizadas del servidor (local.cfg)
@@ -727,8 +727,25 @@ P.e. agregaremos el metadato **thesis.degree.grantor** agregando en el template 
    </xsl:template>       
 ```
 
-### Ver DRI realitvo a una página
+### Ver DRI relativo a una página
 
+Existen 2 formas para ver como se compone el DRI de un página en particular. La primera es agregando 'DRI/' antes de la URL de la página.
+
+Ejemplo: 
+
+  * [http://uner.sedici.unlp.edu.ar/DRI/handle/123456789/2](http://uner.sedici.unlp.edu.ar/DRI/handle/123456789/2)
+  * [http://uner.sedici.unlp.edu.ar/DRI/ ](http://uner.sedici.unlp.edu.ar/DRI/)
+
+De esta forma vemos el DRI antes de pasar por el transformer de Internacionalización.
+
+La otra forma es agregar '?XML' al final de la URL.
+
+Ejemplo:
+
+  * [http://uner.sedici.unlp.edu.ar/handle/123456789/2?XML](http://uner.sedici.unlp.edu.ar/handle/123456789/2?XML)
+  * [http://uner.sedici.unlp.edu.ar/?XML ](http://uner.sedici.unlp.edu.ar/?XML)
+
+Así, podremos ver el DRI luego de pasar por el transformer de internacionalización.
 
 
 ## Configuraciones frecuentes
