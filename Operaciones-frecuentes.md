@@ -747,6 +747,7 @@ Ejemplo:
 
 Así, podremos ver el DRI luego de pasar por el transformer de internacionalización.
 
+![Ver DRI](https://wiki.duraspace.org/download/attachments/19006375/Onetheme.jpg?version=1&modificationDate=1290152545324&api=v2)
 
 ## Configuraciones frecuentes
 
