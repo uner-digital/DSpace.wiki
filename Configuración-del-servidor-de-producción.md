@@ -6,7 +6,8 @@
 * [Rotación de logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#rotaci%C3%B3n-de-logs)
   * [logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#logrotate)
   * [Archivos de log](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-log)
-* Proxy reverso, web container
+* [Tomcat web container](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n/_edit#tomcat-web-container)
+* [Apache como proxy reverso](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n/_edit#apache-como-proxy-reverso)
 * BD
 * Actualizar aplicación (./build.sh prod)
 * [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
@@ -76,7 +77,7 @@ Periodicamente en el servidor es necesario hacer una rotación de los archivos d
 * etc.
 
 #### logrotate
-Mediante [logrotate](https://linux.die.net/man/8/logrotate) uno puede realizar rotaciones de forma automática. Por ejemplo, podemos especificar que se rote periódicamente el archivo `solr.log` (que con el paso del tiempo crece excesivamente):
+Mediante [logrotate](https://linux.die.net/man/8/logrotate) se pueden realizar rotaciones de forma automática. Por ejemplo, podemos especificar que se rote periódicamente el archivo `solr.log` (que con el paso del tiempo crece excesivamente):
 **/etc/logrotate.d/dspace**
 ```bash
 /path/to/solr.log
@@ -96,10 +97,22 @@ Mediante [logrotate](https://linux.die.net/man/8/logrotate) uno puede realizar r
 #### Archivos de log
 
 Los siguientes son archivos de logs a considerar para su rotación cuando se trabaja con DSpace:
-* [DSPACE_INSTALL_DIR]/log/dspace.log
-* [DSPACE_INSTALL_DIR]/log/solr.log
-* [DSPACE_INSTALL_DIR]/log/checker.log
+* $[DSPACE_INSTALL_DIR]/log/dspace.log
+* $[DSPACE_INSTALL_DIR]/log/solr.log
+* $[DSPACE_INSTALL_DIR]/log/checker.log
 * /var/log/tomcatX/catalina.out 
+
+## Tomcat Web Container
+
+Tomcat es el web container que normalmente se utiliza para alojar las [aplicaciones](https://github.com/uner-digital/DSpace/wiki/Arquitectura#aplicaciones) que DSpace ofrece. Al momento de instalarlo hay que tener una serie de consideraciones para evitar problemas posteriormente. Leer en la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-ServletEngine(ApacheTomcat7orlater,Jetty,CauchoResinorequivalent)) para averiguar las configuraciones recomendadas para Tomcat.
+
+## Apache como Proxy reverso
+
+En un servidor de producción para aplicaciones DSpace, generalmente se utiliza un Apache Web Server como punto de entrada a DSpace. DSpace es levantado por un Web Container, por ejemplo, Apache Tomcat. Todas las solicitudes hacia Tomcat son primero manejadas por Apache Web Server y luego pasan a Tomcat.
+
+![Apache como Proxy Reverso](https://cloud.githubusercontent.com/assets/6214284/24049728/aceeb8ca-0b0b-11e7-8433-c81b4eb902bf.png)
+
+Leer en la documentación de DSpace la sección [Using SSL on Apache HTTPD in front of Tomcat (running on ports 80 and 443)](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-UsingSSLonApacheHTTPDinfrontofTomcat(runningonports80and443)).
 
 ## Monitoreo del servidor
 
