@@ -14,8 +14,8 @@
 
 ### [Modificar mensajes de la aplicación](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-mensajes-de-la-aplicaci%C3%B3n)
  * [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#plantillas-de-correo)
- * Cambiar mensajes del formulario de carga (poner link a la parte de i18n)
- * Xmlui
+ * [Cambiar mensajes del formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#cambiar-mensajes-del-formulario-de-carga)
+ * [Mensajes en XMLUI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#mensajes-en-xmlui)
  * Discovery
  * Páginas estáticas
 
@@ -447,7 +447,19 @@ RIUNER
 ```
 * Recompilar la aplicación.
 
+### Cambiar mensajes del formulario de carga
 
+Ver [Editar la visualización del ítem](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#4-editar-la-visualizaci%C3%B3n-del-%C3%ADtem)
+
+### Mensajes en XMLUI
+
+Los archivos de internacionalización se encuentran en [dspace/modules/xmlui/src/main/webapp/i18n](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui/src/main/webapp/i18n).
+
+Por ejemplo, en el archivo [dspace/modules/xmlui/src/main/webapp/i18n/messages_es.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui/src/main/webapp/i18n/messages_es.xml) uno podría cambiar el valor para la calve `xmlui.general.dspace_home` modificando:
+
+```xml
+<message key="xmlui.general.dspace_home">Inicio</message>
+```
 ## Discovery
 
 ### Ejemplos de configuraciones en [discovery.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/spring/api/discovery.xml).
