@@ -718,7 +718,7 @@ Para ver el detalle de la consulta, click en `Consulta resumida`
 
 ![3](https://cloud.githubusercontent.com/assets/11927172/24052352/f79e7d3a-0b13-11e7-8823-b32fc8befed6.png)
 
-Para ver la el detalle de un error, click sobre el nombre del metadato.
+Para ver el detalle de un error, click sobre el nombre del metadato.
 Ejemplo: dc:rights
 
 ![4](https://cloud.githubusercontent.com/assets/11927172/24052353/f7a15bf4-0b13-11e7-99d5-d0c2f6444315.png)
