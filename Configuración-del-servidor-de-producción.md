@@ -6,8 +6,8 @@
 * [Rotación de logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#rotaci%C3%B3n-de-logs)
   * [logrotate](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#logrotate)
   * [Archivos de log](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-log)
-* [Tomcat web container](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n/_edit#tomcat-web-container)
-* [Apache como proxy reverso](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n/_edit#apache-como-proxy-reverso)
+* [Tomcat web container](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#tomcat-web-container)
+* [Apache como proxy reverso](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#apache-como-proxy-reverso)
 * BD
 * Actualizar aplicación (./build.sh prod)
 * [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
