@@ -26,8 +26,8 @@ Los siguientes son los requisitos comúnes de DSpace en su [v6.0](https://wiki.d
 ## Descarga de fuentes
 
 > Constantes:
-* _[dspace-source]_ → Directorio donde se descomprimió/clonó el código fuente de Dspace; por ej: /home/user/dspace/cicba_DSpace_master
-* _[dspace]_ → Directorio donde se intalará la versión de desarrollo de CICBA-Dspace a partir del paquete de instalación creado.
+* _[dspace-source]_ → Directorio donde se descomprimió/clonó el código fuente de Dspace del repositorio; por ej: /home/user/dspace/DSpace_master
+* _[dspace]_ → Directorio donde se intalará el código DSpace a partir de un paquete de instalación creado a partir del fuente.
 * _[tomcat]_ → Directorio de instalación de Tomcat 8.
 
 ##### (1) Instalación de dependencias
@@ -41,18 +41,23 @@ Tener en cuenta que el nombre de algunos paquetes puede variar en distintas dist
 
 Para poder obtener el código fuente hay 2 alternativas.
 
-a) Descargar y descomprimir el .zip con los archivos del repositorio de CICBA en Github, en el directorio [dspace-source]. Tener en cuenta que esta forma de conseguir el código fuente no nos sirve para el desarrollo a través de GIT.    
+a) Descargar y descomprimir el *.zip* con los archivos del repositorio en Github, en el directorio [dspace-source]. 
+> Tener en cuenta que esta forma de conseguir el código fuente no nos sirve para el desarrollo a través de GIT.    
 
-b) Crear el directorio [dspace-source] y hacer un clone del repositorio [CICBA/DSpace](https://github.com/CICBA/DSpace.git) en Github
+b) Crear el directorio [dspace-source] y hacer un clone del repositorio [uner-digital/DSpace](https://github.com/uner-digital/DSpace.git) en Github
 ```bash
 ~$ mkdir [dspace-source]
 ~$ cd [dspace-source]
-~$ git clone https://github.com/CICBA/DSpace.git
+~$ git clone https://github.com/uner-digital/DSpace.git
 ```
-Mediante esta forma, podemos mantener sincronizado el código con el repositorio remoto https://github.com/CICBA/DSpace.git a través de GIT.
+Mediante esta forma, podemos mantener sincronizado el código con el repositorio remoto https://github.com/uner-digital/DSpace.git a través de GIT.
 
 ## Base de datos
+uente
 
+Para poder obtener el código fuente hay 2 alternativas.
+
+a) Descargar y descomprimir el .zip con los archivos del repositorio en Github, en el directorio [dspace-source]. Tener en cuenta que esta f
 ##### (1) Preparación de la BBDD
 
 Se crea un usuario en PostgreSQL que accederá a la base de datos de DSpace. En este caso de ejemplo, el usuario se llama _"dspace_user"_
@@ -66,13 +71,13 @@ Se crea un usuario en PostgreSQL que accederá a la base de datos de DSpace. En 
 
 Se crea la base de datos en PostgreSQL que usará DSpace. El dueño de la misma es _"dspace_user"_.
 ```bash
-~$ sudo su -c "createdb -U dspace_user -O dspace_user -E UNICODE dspace_cic -h localhost" postgres
+~$ sudo su -c "createdb -U dspace_user -O dspace_user -E UNICODE dspace_repo -h localhost" postgres
 #password (de dspace_user)
 ```
 Luego instalamos *pgcrypto* (sólo necesario para DSpace v6.0 o +)
 ```bash
 # Login to the database as a superuser, and enable the pgcrypto extension on this database
-psql -U postgres -h localhost dspace_cic -c "CREATE EXTENSION pgcrypto;"
+psql -U postgres -h localhost dspace_repo -c "CREATE EXTENSION pgcrypto;"
 ```
 
 *NOTA*: notar que las relaciones/tablas en la BBDD se crean (automáticamente) cuando se inicia por primera vez la aplicación de DSpace.
@@ -180,11 +185,11 @@ Una vez instalado, es necesario referenciar la instancia dónde tenemos instalad
 
 ##### Configurando Eclipse
 
-Al iniciar por primera vez eclipse, se nos preguntará dónde queremos crear nuestro workspace. En éste se guardarán información relativa a eclipse. No es necesario que sea el directorio donde se encuentra el repositorio git de CICBA-DSpace, sino que puede ser cualquier directorio en nuestro filesystem.
+Al iniciar por primera vez eclipse, se nos preguntará dónde queremos crear nuestro workspace. En éste se guardarán información relativa a eclipse. No es necesario que sea el directorio git donde se encuentra el codigo del repositorio, sino que puede ser cualquier directorio en nuestro filesystem.
 
 ![seleccionar_eclipse_workspace](http://i570.photobucket.com/albums/ss142/adornofacundo/eclipse_select_workspace_zpskyrhk0so.png)
 
-Luego, tendremos que importar los [proyectos de DSpace](https://github.com/CICBA/DSpace/wiki/Estructura-de-Proyecto-DSpace) sobre los que nos interese trabajar. Para esto usamos la opción *Import* en el tab de _Package Explorer_. Seleccionamos sólo aquellos proyectos sobre los que queremos desarrollar, por ejemplo: dspace-xmlui, dspace-api, etc.
+Luego, tendremos que importar los [proyectos de DSpace](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estructura-de-proyectos) sobre los que nos interese trabajar. Para esto usamos la opción *Import* en el tab de _Package Explorer_. Seleccionamos sólo aquellos proyectos sobre los que queremos desarrollar, por ejemplo: dspace-xmlui, dspace-api, etc.
 
 1. Sobre el panel _Package Explorer_, abrir el menú contextual y seleccionar **Import**.
 2. Seleccionar _Maven > Existing Maven Projects_.
