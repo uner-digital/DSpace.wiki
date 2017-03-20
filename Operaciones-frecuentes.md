@@ -32,7 +32,7 @@
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
  * [Activar/desactivar estadísticas al público](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#activardesactivar-estad%C3%ADsticas-al-p%C3%BAblico)
- * [Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes/_edit#agregar-direcciones-de-ips-de-botsspiders-a-la-lista-de-direcciones-que-deben-ser-omitidas-en-las-estad%C3%ADsticas)
+ * [Agregar direcciones de IPs de bots/spiders a la lista de direcciones que deben ser omitidas en las estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-direcciones-de-ips-de-botsspiders-a-la-lista-de-direcciones-que-deben-ser-omitidas-en-las-estad%C3%ADsticas)
  * [Modificar la visualización de la página de estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-la-visualizaci%C3%B3n-de-la-p%C3%A1gina-de-estad%C3%ADsticas)
 
 ### [Modificación de la vista (Frontend XMLUI)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificaci%C3%B3n-de-la-vista)
