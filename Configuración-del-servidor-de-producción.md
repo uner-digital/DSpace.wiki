@@ -62,7 +62,7 @@ Algunas de las tareas ejecutadas desde las cronjobs son las siguientes
 * `./bin/dspace index-discovery`: a través de este comando se actualiza el índice de búsqueda ('search') con los últimos cambios sobre los DSpaceObjects en el repositorio.
 * `./bin/dspace index-discovery -o`: a través de este comando se optimiza el índice de búsqueda.
 * `./bin/dspace sub-daily`: a través de este comando se realiza el envío de emails a los usuarios suscriptos a una colección o comunidad.
-* `./bin/dspace filter-media -m100 -q`: a través de este comando se ejecutan "silenciosamente" todos los [filters media](https://wiki.duraspace.org/display/DSDOC6x/Mediafilters+for+Transforming+DSpace+Content) configurados en [dspace.cfg](https://github.com/CICBA/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/config/dspace.cfg#L334) sobre los primeros 100 bitstreams pendientes de procesar.
+* `./bin/dspace filter-media -m100 -q`: a través de este comando se ejecutan "silenciosamente" todos los [filters media](https://wiki.duraspace.org/display/DSDOC6x/Mediafilters+for+Transforming+DSpace+Content) configurados en [dspace.cfg](https://github.com/uner-digital/DSpace/blob/dspace-cic-6.0-rc2.2/dspace/config/dspace.cfg#L334) sobre los primeros 100 bitstreams pendientes de procesar.
 * `./bin/dspace oai import`: a través de este comando se actualiza el índice SOLR utilzado por la aplicación OAI 2.1 ('oai') con los últimos cambios sobre los DSpaceObjects en el repositorio.
 
 Para más información dirigirse a la página sobre las [CLI operations](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) en la documentación de DSpace.
