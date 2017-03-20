@@ -737,7 +737,7 @@ Como se registran todos los accesos es necesario correr los siguientes comandos 
 
 ### Modificar la visualización de la página de estadísticas
 
-Realizar las moficiaciones necesarias en [statistics.xsl](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/core/statistics.xsl)
+Realizar las modificiaciones necesarias en [statistics.xsl](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/core/statistics.xsl)
 
 
 
