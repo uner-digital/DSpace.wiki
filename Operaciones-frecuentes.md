@@ -582,16 +582,86 @@ Modificar el valor en [discovery.xml](https://github.com/uner-digital/DSpace/blo
 
 ```
 
-
-
-
 ## OAI
 
 #### Mapear un nuevo metadato
 
 Los campos en OAI se mapean a un determinado metadataFormat. Los metadataFormat se encuentran en [**[dspace]/config/crosswalks/oai/metadataFormats**](https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks/oai/metadataFormats) 
 
-Previamente los campos pueden ser formateados para un conetexto en particular en los transformers. Los transformers se encuentran en [**[dspace]/config/crosswalks/oai/transformers**](https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks/oai/transformers)
+Previamente los campos pueden ser formateados para un contexto en particular en los transformers. Los transformers se encuentran en [**[dspace]/config/crosswalks/oai/transformers**](https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks/oai/transformers)
+
+Ejemplo donde el metadato se formatea el campo dc.identifier.uri para snrd:
+
+```xml
+	<!-- Formatting dc.identifier.uri--> 
+	<xsl:template match="/doc:metadata/doc:element[@name='dc']/doc:element[@name='identifier']/doc:element[@name='uri']/doc:element/doc:field[@name='value']/text()">
+		<xsl:variable name="handle" select="/doc:metadata/doc:element[@name='others']/doc:field[@name='handle']"/>
+			<xsl:value-of select="."/>
+	</xsl:template>
+```
+Una vez transformado los metadatos necesarios, se mapean los campos. 
+
+Ejemplo donde se mapea un campo `` dc.identifier.uri ``(formateado para driver) con `` dc:identifier `` en `` cic_oai_dc.xsl ``:
+
+```xml
+<xsl:stylesheet 
+	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+	xmlns:doc="http://www.lyncode.com/xoai"
+	version="1.0">
+	<xsl:output omit-xml-declaration="yes" method="xml" indent="yes" />
+	
+	<xsl:template match="/">
+		<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" 
+			
+			...
+			
+			<!-- dc.identifier.uri -->
+			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='identifier']/doc:element[@name='uri']/doc:element/doc:field[@name='value']">
+				<dc:identifier><xsl:value-of select="." /></dc:identifier>
+			</xsl:for-each>
+
+			...
+
+
+		</oai_dc:dc>
+	</xsl:template>
+</xsl:stylesheet>
+```
+
+### Uso del prefix OAI
+
+Para poder ver revisar los datos que están siendo indexados en el core OAI de solr, utilizar el prefix OAI
+
+Ejemplo:
+
+    http://uner.sedici.unlp.edu.ar/oai/snrd?verb=ListRecords&metadataPrefix=xoai
+
+### Agregar un nuevo tipo documento para OAI
+
+Para agregar un nuevo tipo de documento a OAI, modificar el archivo [xoai.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
+
+Ejemplo de mapeo del campo dc.type para SNRD:
+
+```xml
+<CustomCondition id="snrdDocumentsubtypeFilter">
+	<Class>org.dspace.xoai.filter.DSpaceAtLeastOneMetadataFilter</Class>
+	<Configuration>
+		<string name="field">dc.type</string>
+		<string name="operator">equal</string>
+		<list name="values">
+
+                        ...
+
+			<string>Artículo</string>
+
+			...
+
+		</list>
+	</Configuration>			
+</CustomCondition>
+```
+
+Después de haberse ejecutado los filtros, los campos pueden ser formateados para un contexto en particular en los transformers. Los transformers se encuentran en [**[dspace]/config/crosswalks/oai/transformers**](https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks/oai/transformers)
 
 Ejemplo donde el metadato dc.type se formatea para driver y para snrd:
 
@@ -661,39 +731,6 @@ Ejemplo donde se mapea un campo `` dc.type ``(formateado para driver) con `` dc:
 		</oai_dc:dc>
 	</xsl:template>
 </xsl:stylesheet>
-```
-
-### Uso del prefix OAI
-
-Para poder ver revisar los datos que están siendo indexados en el core OAI de solr, utilizar el prefix OAI
-
-Ejemplo:
-
-    http://uner.sedici.unlp.edu.ar/oai/snrd?verb=ListRecords&metadataPrefix=xoai
-
-### Agregar un nuevo tipo documento para OAI
-
-Para agregar un nuevo tipo de documento a OAI, modificar el archivo [xoai.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
-
-Ejemplo de mapeo del campo dc.type para SNRD:
-
-```xml
-<CustomCondition id="snrdDocumentsubtypeFilter">
-	<Class>org.dspace.xoai.filter.DSpaceAtLeastOneMetadataFilter</Class>
-	<Configuration>
-		<string name="field">dc.type</string>
-		<string name="operator">equal</string>
-		<list name="values">
-
-                        ...
-
-			<string>Artículo</string>
-
-			...
-
-		</list>
-	</Configuration>			
-</CustomCondition>
 ```
 
 ### Validar perfil de metadatos ante el SNRD
