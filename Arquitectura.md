@@ -15,11 +15,6 @@
     * [Google-analytics](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-analytics)
     * [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estadísticas)
   * [Línea de comandos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#línea-de-comandos)
-    * [Agregar un nuevo usuario](https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario)
-    * [Testear configuración de email](https://github.com/uner-digital/DSpace/wiki/Arquitectura#testear-configuraci%C3%B3n-de-email)
-    * [Re-indexar cores de discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai)
-    * [Cargar nuevos metadatos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#cargar-nuevos-metadatos-al-sistema)
-    * [Errores y accesos al log](https://github.com/uner-digital/DSpace/wiki/Arquitectura#errores-y-accesos-al-log)
 
 
 
@@ -255,43 +250,9 @@ https://wiki.duraspace.org/display/DSDOC4x/Managing+Usage+Statistics
 
 > Todas las acciones por línea de comandos deben ejecutarse en el directorio de instalación de DSpace, y no en el directorio del código fuente.
 
-### Agregar un nuevo usuario
-- Nuevo **Administrador** del sistema
-```bash
-./bin/dspace create-administrator
-```
-- Nuevo usuario común
-```bash
-./bin/dspace user --add -l es -g Nombre -s Apellido -m email@dominio.com -p <password>
-```
-### Testear configuración de email
-```bash
-./bin/dspace test-email
-```
-### Re-indexar cores discovery y oai
-#### Discovery
-Ante cambios en la configuración de Discovery, es necesario reconstruir todo el índice...
-```bash
-./bin/dspace index-discovery -bos
-```
-Sino simplemente basta con actualizarlo (sin parámetros `-bos`)
-```bash
-./bin/dspace index-discovery
-```
-#### OAI
-Ante cambios en el código de la aplicación OAI, es necesario reconstruir todo el índice...
-```bash
-./bin/dspace oai import -co
-```
-Sino simplemente basta con actualizarlo (sin los parámetros `-co`)
-```bash
-./bin/dspace oai import
-```
-### Cargar nuevos metadatos al sistema
-Para modificar la [registry de metadatos](https://wiki.duraspace.org/display/DSDOC6x/Metadata+and+Bitstream+Format+Registries) en DSpace
-```bash
-./bin/dspace registry-loader -metadata /path/to/new-metadata.xml
-```
+El DSpace command launcher o interfaz CLI ofrece la ejecución de diversas operaciones de mantenimiento. Este script se encuentra en [DSPACE_INSTALL_DIR]/dspace/bin.
+
+La [documentación ofical](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) explica todas las opciones que ofrece la CLI de DSpace.  
 
 ***
 Para una guía completa de todas las operaciones posibles a ejecutar desde línea de comandos, leer la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) en DSpace.
