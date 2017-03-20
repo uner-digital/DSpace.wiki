@@ -1,5 +1,6 @@
 
-![ri-uner](http://uner.sedici.unlp.edu.ar/themes/Mirage2//images/ri-uner-logo.png)
+[![UNER](https://cloud.githubusercontent.com/assets/11927172/24114631/b0cb926c-0d7f-11e7-860b-87676947fd27.png)
+](http://uner.sedici.unlp.edu.ar/themes/Mirage2//images/ri-uner-logo.png)
 
 RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos (UNER), creado con el fin de reunir, preservar y difundir en acceso abierto el material científico e institucional producido por cada una de las unidades académicas, incrementando así su accesibilidad y visibilidad.
 
