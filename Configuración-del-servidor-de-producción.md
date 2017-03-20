@@ -160,6 +160,8 @@ El uso de identificadores persistentes como los de Handle ofrece una identificac
 
 El protocolo de Handle esta basado en TCP, es por eso que la instalación en el servidor debe ser capaz de recibir y hacer brodcast en los puertos TCP 2641 y 8000. Si la instalación del servidor se encuentra detrás de un firewall, chequear que el puerto 2641 y el 8000 también estén abiertos en el firewall.
 
+### Activación del servicio de Handle
+
 Para configurar el repositorio para que corra el servidor handle, correr el siguiente comando:
 ```bash
     [dspace]/bin/dspace make-handle-config [dspace]/handle-server
@@ -179,6 +181,13 @@ Cuando CNRI le haya enviado el prefijo, sera necesario editar el archivo `config
 Ahora iniciar el servidor de handle:
 
 `[dspace]/bin/start-handle-server`
+
+### Log de handle
+
+Los archivos de log de handle se encuentran en:
+
+    [dspace]/log/handle-server.log
+    [dspace]/log/handle-plugin.log
 
 ## Actualizar aplicación
 
