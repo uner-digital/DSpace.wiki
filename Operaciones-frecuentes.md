@@ -1,7 +1,7 @@
 ### [Perfil de metadatos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#perfil-de-metadatos-1)
  * [Agregar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-metadato)
  * [Eliminar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#eliminar-un-metadato)
- * [Modificar metadatos del formulario de carga (intro+links)](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-metadatos-del-formulario-de-carga)
+ * [Modificar metadatos del formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-metadatos-del-formulario-de-carga)
    * [Agregar un nuevo tipo de documento](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-de-documento)
    * [Agregar campo al formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-campo-al-formulario-de-carga)
    * [Configurar obligatoriedad del campo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configurar-obligatoriedad-del-campo)
@@ -174,7 +174,7 @@ DELETE FROM metadatafieldregistry WHERE metadata_field_id  = 'XY';
 
 La desventaja de este método es que no realiza las eliminaciones en los archivos del sistema como se realiza en el _paso 3_ de la eliminación manual. 
 
-### Modificar metadatos del formulario de carga (intro+links)
+### Modificar metadatos del formulario de carga
 
 
 ### Agregar un nuevo tipo de documento
