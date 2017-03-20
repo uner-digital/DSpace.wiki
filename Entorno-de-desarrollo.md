@@ -80,6 +80,8 @@ psql -U postgres -h localhost dspace_repo -c "CREATE EXTENSION pgcrypto;"
 
 ## Mirage2
 
+Mirage2 es uno de los estilos visuales más modernos que ofrece el frontend de DSpace. Para instalarlo hay que seguir una serie de pasos.
+
 #### Dependencias
 **Mirage 2** hace uso de dos importantes dependencias: [Node.js](https://nodejs.org/) y [Ruby](https://www.ruby-lang.org/). Esto se debe a que utiliza un conjunto de librerías que dependen de ellas para el desarrollo de este nuevo tema:
 ```
