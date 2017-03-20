@@ -151,6 +151,7 @@ db.maxwait = 5000
 # Maximum number of idle connections in pool (default = -1, unlimited)
 db.maxidle = 20
 ```
+En la [documentación](https://wiki.postgresql.org/wiki/Number_Of_Database_Connections) de PostgreSQL puede encontrarse más información.
 
 ## Actualizar aplicación
 
