@@ -234,7 +234,7 @@ https://console.developers.google.com/iam-admin/projects
 https://www.google.com/analytics
 
 
-## Estadísticas
+### Estadísticas
 
 Paralelamente se cuenta con un módulo de estadísticas provisto por Apache SOLR que registra datos crudos de todos los accesos realizados al sistema. Para utilizar este modulo es necesario tener un mínimo conocimiento del lenguaje de consultas de SOLR
 
