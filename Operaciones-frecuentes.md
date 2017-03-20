@@ -46,10 +46,10 @@
 
 ### [Configuraciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-frecuentes)
  * [Configuraciones personalizadas del servidor](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-personalizadas-del-servidor)
- * [Cambiar hostname](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-hostname)
- * [Cambiar URL del servidor](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-url-del-servidor)
- * [Configuración de base de datos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-base-de-datos)
- * [Configuración de emails salientes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-emails-salientes)
+   * [Cambiar hostname](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-hostname)
+   * [Cambiar URL del servidor](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cambiar-url-del-servidor)
+   * [Configuración de base de datos](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-base-de-datos)
+   * [Configuración de emails salientes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuración-de-emails-salientes)
  * [Configuraciones generales del repositorio](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configuraciones-generales-del-repositorio)
    * [Agregar un idioma](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-idioma)
    * [Google Analytics](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#google-analytics)
@@ -919,15 +919,15 @@ Así, podremos ver el DRI luego de pasar por el transformer de internacionalizac
 
 Las configuraciones del servidor se encuentran en el archivo `local.cfg`. Se puede tomar como referencia [local.cfg.EXAMPLE](https://github.com/uner-digital/DSpace/blob/master/dspace/config/local.cfg.EXAMPLE)
 
-### Cambiar hostname
+#### Cambiar hostname
 
 Modificar en `local.cfg` la propiedad `dspace.hostname`
 
-### Cambiar URL del servidor
+#### Cambiar URL del servidor
 
 Modificar en `local.cfg` la propiedad `dspace.baseUrl`
 
-### Configuración de base de datos.
+#### Configuración de base de datos.
 
 Modificar en `local.cfg` las propiedades 
 
@@ -945,7 +945,7 @@ Modificar en `local.cfg` las propiedades
   * `db.password`
 
 
-### Configuración de emails salientes
+#### Configuración de emails salientes
 
 Las siguientes son configuraciones que deben modificarse para que funcione la salida de correos desde la aplicación DSpace:
 
@@ -996,11 +996,11 @@ mail.allowed.referrers = ${dspace.hostname}
 
 Las configuraciones generales se ubican en el archivo `local_custom.cfg`. En el se encuentran las configuraciones independientes del entorno de desarrollo.
 
-### Agregar un idioma
+#### Agregar un idioma
 
 Modificar la propiedad `webui.supported.locales` en `local_custom.cfg`
 
-### Google Analytics
+#### Google Analytics
 
 Para utilizar google analytics se deben seguir los siguientes pasos:
 
