@@ -248,15 +248,8 @@ https://wiki.duraspace.org/display/DSDOC4x/Managing+Usage+Statistics
 
 ## Línea de comandos
 
-> Todas las acciones por línea de comandos deben ejecutarse en el directorio de instalación de DSpace, y no en el directorio del código fuente.
+El DSpace command launcher o interfaz CLI ofrece la ejecución de diversas operaciones de mantenimiento. Este script se encuentra en [DSPACE_INSTALL_DIR]/dspace/bin/dspace. Ejecutando el comando `dspace/bin/dspace -h` se obtiene un listado de todos los comandos a ejecutar.
 
-El DSpace command launcher o interfaz CLI ofrece la ejecución de diversas operaciones de mantenimiento. Este script se encuentra en [DSPACE_INSTALL_DIR]/dspace/bin.
+La línea de comandos es utilizada en combinación con las cronjobs para que periódicamente se ejecuten tareas de mantenimiento automáticas.
 
-La [documentación ofical](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) explica todas las opciones que ofrece la CLI de DSpace.  
-
-***
 Para una guía completa de todas las operaciones posibles a ejecutar desde línea de comandos, leer la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Command+Line+Operations) en DSpace.
-
-## Errores y accesos al log
-
-Ver [Monitoreo del servidor](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
