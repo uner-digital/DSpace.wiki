@@ -108,7 +108,7 @@ Tomcat es el web container que normalmente se utiliza para alojar las [aplicacio
 
 ## Apache como Proxy reverso
 
-En un servidor de producción para aplicaciones DSpace, generalmente se utiliza un Apache Web Server como punto de entrada a DSpace. DSpace es levantado por un Web Container, por ejemplo, Apache Tomcat. Todas las solicitudes hacia Tomcat son primero manejadas por Apache Web Server y luego pasan a Tomcat.
+En un servidor de producción para aplicaciones DSpace, generalmente se utiliza un Apache Web Server como punto de entrada a DSpace. En este caso podemos configurar Apache Web como un *proxy reverso* o *inverso* para ocultar los servidores que contienen realmente las aplicaciones web. En este enfoque, DSpace es levantado por un Web Container, como por ejemplo Apache Tomcat, y todas las solicitudes hacia Tomcat son manejadas primero por Apache Web Server y luego son pasadas a Tomcat.
 
 ![Apache como Proxy Reverso](https://cloud.githubusercontent.com/assets/6214284/24049728/aceeb8ca-0b0b-11e7-8433-c81b4eb902bf.png)
 
@@ -138,4 +138,3 @@ Para la actualización del entorno de producción solo bastaría con ejecutar
 ```
 
 ## Monitoreo del servidor
-
