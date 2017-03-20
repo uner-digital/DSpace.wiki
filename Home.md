@@ -3,19 +3,19 @@
 
 RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos (UNER), creado con el fin de reunir, preservar y difundir en acceso abierto el material científico e institucional producido por cada una de las unidades académicas, incrementando así su accesibilidad y visibilidad.
 
-* Introducción a dspace
-  * [Arquitectura](https://github.com/uner-digital/DSpace/wiki/Arquitectura)
-    * Tecnología
-    * Modelo de contenidos
-    * Estructura de proyectos
-    * Aplicaciones
-    * Módulos
-    * Línea de comandos
-  * [Ingesta](https://github.com/uner-digital/DSpace/wiki/Ingesta)
-    * Proceso de carga (submission)
-    * Formularios de carga de metadatos (input-forms.xml)
-    * Flujos de trabajo (workflow)
-    * Importación / exportación de metadatos
+* [Arquitectura](https://github.com/uner-digital/DSpace/wiki/Arquitectura)
+  * Introducción a dspace
+  * Tecnología
+  * Modelo de contenidos
+  * Estructura de proyectos
+  * Aplicaciones
+  * Módulos
+  * Línea de comandos
+* [Ingesta](https://github.com/uner-digital/DSpace/wiki/Ingesta)
+  * Proceso de carga (submission)
+  * Formularios de carga de metadatos (input-forms.xml)
+  * Flujos de trabajo (workflow)
+  * Importación / exportación de metadatos
 * [Entorno de desarrollo](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo)
   * Dependencias
   * Descarga de fuentes
