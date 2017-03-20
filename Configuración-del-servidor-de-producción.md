@@ -184,12 +184,12 @@ Para la actualización del entorno de producción solo bastaría con ejecutar
 ```
 
 El script en modo producción realiza lo siguiente:
-  1. Backups de base de datos y archivos de configuración [dspace]/config.
-  2. Actualización de código fuente desde github.
-  3. Apagado e Inicio de Tomcat
-  4. Compilación e instalación de las apps.
-    a. Compilación de Mirage2 en modo producción (minificación de archivos .js y .css).
-  5. Borrado de antiguos directorios de backups.
+  * Backups de base de datos y archivos de configuración [dspace]/config.
+  * Actualización de código fuente desde github.
+  * Apagado e Inicio de Tomcat
+  * Compilación e instalación de las apps.
+    * Compilación de Mirage2 en modo producción (minificación de archivos .js y .css).
+  * Borrado de antiguos directorios de backups.
 
 ## Monitoreo del servidor
 
