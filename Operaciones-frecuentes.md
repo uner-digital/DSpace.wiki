@@ -1025,8 +1025,8 @@ Ejemplo:
 
 ### Mantenimiento del índice de búsqueda
 
-Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai)
+Ver [re-indexar cores discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai).
 
 ### Mantenimiento del índice de OAI
 
-Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#oai)
+Ver [re-indexar cores discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai).
