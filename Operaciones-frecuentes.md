@@ -27,8 +27,7 @@
 ### [OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#oai)
  * [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
  * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
- * [Modificar el mapeo de tipologías para el SNRD u OpenAire](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-el-mapeo-de-tipolog%C3%ADas-para-el-snrd-u-openaire)
- * [Agregar un nuevo tipo documento para OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-oai)
+ * [Agregar o modificar un nuevo tipo documento para OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-oai)
  * [Validar perfil de metadatos ante el SNRD](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#validar-perfil-de-metadatos-ante-el-snrd)
 
 ### [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#estadísticas)
@@ -671,10 +670,6 @@ Para poder ver revisar los datos que están siendo indexados en el core OAI de s
 Ejemplo:
 
     http://uner.sedici.unlp.edu.ar/oai/snrd?verb=ListRecords&metadataPrefix=xoai
-
-### Modificar el mapeo de tipologías para el SNRD u OpenAire
-
-
 
 ### Agregar un nuevo tipo documento para OAI
 
