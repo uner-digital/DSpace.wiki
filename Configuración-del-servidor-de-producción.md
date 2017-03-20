@@ -158,7 +158,7 @@ En la [documentación](https://wiki.postgresql.org/wiki/Number_Of_Database_Conne
 
 El uso de identificadores persistentes como los de Handle ofrece una identificación estable de los objetos en el repositorio, que pueden ser referenciados a lo largo del tiempo.
 
-El protocolo de Handle esta basado en TCP, es por eso que la instalación en el servidor debe ser capaz de recibir y hacer brodcast en el puerto TCP 2641. Si la instalación del servidor se encuentra detras de un firewall, chequear que el puerto 2641 también esté abierto en el firewall.
+El protocolo de Handle esta basado en TCP, es por eso que la instalación en el servidor debe ser capaz de recibir y hacer brodcast en los puertos TCP 2641 y 8000. Si la instalación del servidor se encuentra detrás de un firewall, chequear que el puerto 2641 y el 8000 también estén abiertos en el firewall.
 
 Para configurar el repositorio para que corra el servidor handle, correr el siguiente comando:
 ```bash
