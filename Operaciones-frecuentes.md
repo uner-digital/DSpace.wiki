@@ -915,8 +915,51 @@ Modificar en `local.cfg` las propiedades
 
 ### Configuración de emails salientes
 
-Ver [Plantillas de correo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#plantillas-de-correo)
+Las siguientes son configuraciones que deben modificarse para que funcione la salida de correos desde la aplicación DSpace:
 
+**dspace.cfg**
+```php
+##### Email settings ######
+
+mail.server.disabled = false
+
+# SMTP mail server (allows DSpace to send email notifications)
+mail.server = smtp.gmail.com
+
+# SMTP mail server authentication username and password (if required)
+mail.server.username = dspace@gmail.com
+mail.server.password = DSp4c31nst4nc3
+
+mail.charset = UTF-8
+
+# SMTP mail server alternate port (defaults to 25)
+mail.server.port = 465
+
+# Pass extra settings to the Java mail library. Comma-separated, equals sign between
+# the key and the value. For example:
+mail.extraproperties = mail.smtp.socketFactory.port=465, \
+                       mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory, \
+                       mail.smtp.socketFactory.fallback=false
+
+# From address for mail
+# All mail from the DSpace site will use this 'from' address
+mail.from.address = dspace-noreply@myu.edu
+
+# When feedback is submitted via the Feedback form, it is sent to this address
+# Currently limited to one recipient!
+feedback.recipient = dspace-help@myu.edu
+
+# General site administration (Webmaster) e-mail
+# System notifications/reports and other sysadmin emails are sent to this address
+mail.admin = dspace-help@myu.edu
+
+# Recipient for server errors and alerts (defaults to mail.admin)
+alert.recipient = ${mail.admin}
+
+# A comma-separated list of hostnames that are allowed to refer browsers to email forms.
+# Default behaviour is to accept referrals only from dspace.hostname
+mail.allowed.referrers = ${dspace.hostname}
+```
 ### Configuraciones generales del repositorio
 
 Las configuraciones generales se ubican en el archivo `local_custom.cfg`. En el se encuentran las configuraciones independientes del entorno de desarrollo.
