@@ -1019,7 +1019,7 @@ Para utilizar google analytics se deben seguir los siguientes pasos:
   * Seleccionar el tipo de clave P12 y descargar el archivo generado
   * Es importante anotar la clave que nos provee ya que es la clave de acceso del archivo que descargamos
 
-## Configuración
+##### Configuración GA
 
 En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que las siguientes configuraciones esten descomentadas
 
