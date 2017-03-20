@@ -12,7 +12,32 @@ RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos
     * Módulos
     * Línea de comandos
   * [Ingesta](https://github.com/uner-digital/DSpace/wiki/Ingesta)
+    * Proceso de carga (submission)
+    * Formularios de carga de metadatos (input-forms.xml)
+    * Flujos de trabajo (workflow)
+    * Importación / exportación de metadatos
 * [Entorno de desarrollo](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo)
+  * Dependencias
+  * Descarga de fuentes
+  * Base de datos
+  * Compilación y empaquetado: maven y ant
+  * IDE
+  * Deploy **(X)**
 * [Configuración del servidor de producción](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n)
+  * Cronjobs
+  * Rotación de logs
+  * Tomcat web container
+  * Apache como proxy reverso
+  * Base de Datos
+  * Actualización de aplicación
+  * Monitoreo del servidor: logs **(X)**
 * [Operaciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes)
+  * Operaciones sobre de metadatos
+  * Modificar mensajes de la aplicación
+  * Discovery
+  * OAI
+  * Estadísticas
+  * Modificación de la vista (Frontend XMLUI)
+  * Configuraciones frecuentes
+  * Otras acciones frecuentes
 * [Problemas frecuentes](https://github.com/uner-digital/DSpace/wiki/Problemas-frecuentes)
