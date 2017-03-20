@@ -672,11 +672,11 @@ Ejemplo:
 
     http://uner.sedici.unlp.edu.ar/oai/snrd?verb=ListRecords&metadataPrefix=xoai
 
-## Modificar el mapeo de tipologías para el SNRD u OpenAire
+### Modificar el mapeo de tipologías para el SNRD u OpenAire
 
 
 
-## Agregar un nuevo tipo documento para OAI
+### Agregar un nuevo tipo documento para OAI
 
 Para agregar un nuevo tipo de documento a OAI, modificar el archivo [xoai.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
 
