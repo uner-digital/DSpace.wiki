@@ -106,11 +106,11 @@ Ruby
 #### Instalación de dependencias
 *  ```curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.7/install.sh | bash```
 * Cerrar y abrir nuevamente la terminal
-* ```nvm install 6.7.0 && nvm alias default 6.7.0```
+* ```nvm install --lts=boron && nvm alias default lts/boron```
 
 > Si aparece el siguiente error:
-```nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/versions/node/v6.7.0"```
-ejecutar: ```nvm use --delete-prefix v6.7.0```
+```nvm is not compatible with the npm config "prefix" option: currently set to "~/.nvm/versions/node/v6.10.0"```
+ejecutar: ```nvm use --delete-prefix v6.10.0```. La v6.10.0 corresponde a una versión lts/boron...
 
 * ```npm install -g bower && npm install -g grunt && npm install -g grunt-cli```
 * ```curl -sSL https://get.rvm.io | bash -s stable --ruby``` 
