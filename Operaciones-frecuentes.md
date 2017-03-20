@@ -804,6 +804,10 @@ Observar que en este último archivo se encuentran los templates builHead, build
 
 ### Home
 
+Las modificaciones en el home se realizan en:
+
+* [page-structure.xsl](https://github.com/uner-digital/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/core/page-structure.xsl)
+* [[dspace]/config/news-xmlui.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/news-xmlui.xml)
 
 
 ### Community list
