@@ -251,7 +251,7 @@ Utilizar el campo **`<required>`** (además podemos indicar qué mensaje mostrar
 ```
 
 #### Configurar carga para usuario de Submission y Workflow
-Los formularios del [`input-forms.xml`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/input-forms.xml) son utilizados tanto en el proceso de [Submission](https://github.com/uner-digital/DSpace/wiki/Submission-y-Workflow#submission) como en el de [Workflow](https://github.com/uner-digital/DSpace/wiki/Submission-y-Workflow#workflow). 
+Los formularios del [`input-forms.xml`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/input-forms.xml) son utilizados tanto en el proceso de [Submission](https://github.com/uner-digital/DSpace/wiki/Arquitectura#submission) como en el de [Workflow](https://github.com/uner-digital/DSpace/wiki/Arquitectura#workflow). 
 
 Si quisiéramos ocultar el campo para el Submission configuramos para que sólo aparezca en el Workflow:
 ```xml
@@ -312,7 +312,7 @@ Utilizar el tag `<repeatable>`. Esta configuración acepta los valores `true` o 
 </field>
 ```
 
-### Permitir seleccionar el lenguaje relativo al metadato
+#### Permitir seleccionar el lenguaje relativo al metadato
 
 Es común que a veces un metadato almacene texto en un lenguaje distinto al propio, por ejemplo en Portugués. DSpace permite indicar para cada metadato almacenado en la base de datos el lenguaje correspondiente al mismo. Para permitir la selección del lenguaje desde el formulario, es necesario agregar el tag `<language>` indicando en el mismo el value-pair que tendrá los lenguajes.
 
@@ -573,7 +573,7 @@ Propiedades:
 
 Para más información, ir a la página de [Discovery](https://wiki.duraspace.org/display/DSDOC6x/Discovery) en el wiki de DSpace.
 
-### Cambiar cantidad de items listados por browse
+### Cambiar cantidad de items listados en resultados de búsqueda
 
 Modificar el valor en [discovery.xml](https://github.com/uner-digital/DSpace/blob/master/dspace/config/spring/api/discovery.xml) de la siguiente propiedad
 
