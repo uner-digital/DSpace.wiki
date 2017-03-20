@@ -35,7 +35,7 @@ Los siguientes son los requisitos comúnes de DSpace en su [v6.0](https://wiki.d
 sudo apt-get update; sudo apt-get install git maven ant openjdk-8-jdk git postgresql-9.4 tomcat8 postgresql-contrib postgresql-contrib-9.4
 ```
 
-Tener en cuenta que el nombre de algunos paquetes puede variar en distintas distribuciones Linux, además de que pueden cambiar las versiones explícitas en el nombre del paquete.
+Tener en cuenta que el nombre de algunos paquetes puede variar en distintas distribuciones Linux, además que pueden cambiar las versiones explícitas en el nombre del paquete.
 
 ##### (2) Obtener el código fuente
 
@@ -214,7 +214,7 @@ Podremos utilizar cualquiera de los dos entorno, sin embargo, el primero viene c
 Para instalar Eclipse disponemos de distintas opciones, entre ellas:
 
 * **Instalar desde consola**: 
-  * Instalar (o desinstalar) desde consola usando el gestor de paquetes es una de las formas más fáciles de instalarlo, pero tenemos la contra de que la aplicación se distribuye en varios lugares del sistema.
+  * Instalar (o desinstalar) desde consola usando el gestor de paquetes es una de las formas más fáciles de instalarlo, pero tenemos la contra que la aplicación se distribuye en varios lugares del sistema.
 ```bash
 ~$ sudo apt-get install eclipse
 ```
