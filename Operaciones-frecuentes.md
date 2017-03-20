@@ -129,7 +129,7 @@ Para utilizar estos elementos es necesario que el metadato en cuestión este con
 
 #### Uso del plugin de DSpace
 
-Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vocabulary>), asegurarse de que exista el xml en el directorio [`config/controlled-vocabularies`](https://github.com/uner-digital/DSpace/tree/master/dspace/config/controlled-vocabularies), con la estructura correspondiente.
+Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vocabulary>), asegurarse que exista el xml en el directorio [`config/controlled-vocabularies`](https://github.com/uner-digital/DSpace/tree/master/dspace/config/controlled-vocabularies), con la estructura correspondiente.
 
 #### Uso de Plungins personalizados
 
@@ -1028,7 +1028,7 @@ Para utilizar google analytics se deben seguir los siguientes pasos:
 
 ##### Configuración GA
 
-En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que las siguientes configuraciones esten descomentadas
+En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse que las siguientes configuraciones esten descomentadas
 
 * application.name = Dummy project 
 (la documentación de DSpace hace la siguiente aclaracion con respecto a este valor: _"Not sure if this property is required but it was in the example code provided by Google. Please do not delete."_, por lo que no deberia modificarse ese valor)
