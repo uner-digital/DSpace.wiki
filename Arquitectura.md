@@ -10,7 +10,7 @@
     * [Authorization](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authorization)
       * [Resource Policy](https://github.com/uner-digital/DSpace/wiki/Arquitectura#resource-policy)
       * [Grupos Anonymous, Administrator y UNER-ADMIN](https://github.com/uner-digital/DSpace/wiki/Arquitectura#grupos-anonymous-administrator-y-uner-admin)
-    * [Internazionalización](https://github.com/uner-digital/DSpace/wiki/Arquitectura#internazionalización)
+    * [Internacionalización](https://github.com/uner-digital/DSpace/wiki/Arquitectura#internacionalización)
     * [Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Arquitectura#submission-y-workflow)
     * [Google-analytics](https://github.com/uner-digital/DSpace/wiki/Arquitectura#google-analytics)
     * [Estadísticas](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estadísticas)
@@ -185,7 +185,7 @@ Los **grupos** (Group) en DSpace son entidades que agrupan usuarios (EPerson) y 
 
 * **UNER-ADMIN**: este grupo conteniene a todos los bibliotecarios propios de RIUNER. Estos usuarios tienen permiso de *Administrador* sobre todas las colecciones en el sitio, y pueden eliminar/crear/modificar cualquier Contenido (Comunidad-Colección-Item-Bundle-Bitstream) del repositorio.
 
-### Internazionalización
+### Internacionalización
 
 DSpace cuenta con una interfaz completamente internacionalizable. Además de proveer un amplio numero de idiomas en la que su interfaz esta internacionalizada (p.e. inglés, español, italiano, francés, alemán, etc...), provee mecanismos para modificar o crear nuevos mensajes de internacionalización para un idioma nuevo o ya existente.
 
