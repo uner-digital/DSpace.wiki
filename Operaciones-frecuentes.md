@@ -5,7 +5,7 @@
    * [Agregar un nuevo tipo de documento](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-de-documento)
    * [Agregar nuevo campo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-campo)
    * [Configurar obligatoriedad del campo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configurar-obligatoriedad-del-campo)
-   * [Configurar carga para usuario de Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Configurar-carga-para-usuario-de-Submission-y-Workflow)
+   * [Configurar carga para usuario de Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configurar-carga-para-usuario-de-submission-y-workflow)
    * [Configurar campo para que sea repetible](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configurar-campo-para-que-sea-repetible)
    * [Permitir seleccionar el lenguaje relativo al metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#permitir-seleccionar-el-lenguaje-relativo-al-metadato)
    * [Seleccionar valores de una lista desplegable](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#seleccionar-valores-de-una-lista-desplegable)
