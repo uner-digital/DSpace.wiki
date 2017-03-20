@@ -58,6 +58,9 @@
  * [Ver el valor actual de una propiedad de configuración](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#ver-el-valor-actual-de-una-propiedad-de-configuraci%C3%B3n)
  * [Mantenimiento del índice de búsqueda](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda)
  * [Mantenimiento del índice de OAI](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-oai)
+ * [Cargar nuevos metadatos al sistema](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#cargar-nuevos-metadatos-al-sistema)
+ * [Testear configuración de email](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#testear-configuraci%C3%B3n-de-email)
+
 ## Perfil de metadatos
 
 ### Agregar un metadato
@@ -1049,8 +1052,14 @@ En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que
 
 
 ### Agregar otro administrador del sistema
-
-Ver [https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario](https://github.com/uner-digital/DSpace/wiki/Arquitectura#agregar-un-nuevo-usuario)
+- Nuevo **Administrador** del sistema
+```bash
+./bin/dspace create-administrator
+```
+- Nuevo usuario común
+```bash
+./bin/dspace user --add -l es -g Nombre -s Apellido -m email@dominio.com -p <password>
+```
 
 ### Ver el valor actual de una propiedad de configuración
 
@@ -1060,9 +1069,31 @@ Ejemplo:
 ` ./dspace dsprop -p db.schema`
 
 ### Mantenimiento del índice de búsqueda
-
-Ver [re-indexar cores discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai).
+Ante cambios en la configuración de Discovery, es necesario reconstruir todo el índice...
+```bash
+./bin/dspace index-discovery -bos
+```
+Sino simplemente basta con actualizarlo (sin parámetros `-bos`)
+```bash
+./bin/dspace index-discovery
+```
 
 ### Mantenimiento del índice de OAI
+```bash
+./bin/dspace oai import -co
+```
+Sino simplemente basta con actualizarlo (sin los parámetros `-co`)
+```bash
+./bin/dspace oai import
+```
 
-Ver [re-indexar cores discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai).
+### Cargar nuevos metadatos al sistema
+Para modificar la [registry de metadatos](https://wiki.duraspace.org/display/DSDOC6x/Metadata+and+Bitstream+Format+Registries) en DSpace
+```bash
+./bin/dspace registry-loader -metadata /path/to/new-metadata.xml
+```
+
+### Testear configuración de email
+```bash
+./bin/dspace test-email
+```
