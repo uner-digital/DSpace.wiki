@@ -158,21 +158,21 @@ En la [documentación](https://wiki.postgresql.org/wiki/Number_Of_Database_Conne
 
 El uso de identificadores persistentes como los de Handle ofrece una identificación estable de los objetos en el repositorio, que pueden ser referenciados a lo largo del tiempo.
 
-Un servidor Handle corre como un proceso separado que recibe requerimientos TCP de otros servidores Handle y emite requerimientos a un servidor global en caso que un Handle ingresado localmente no corresponda al contenido local.
+Un servidor Handle corre como un proceso separado que recibe requerimientos TCP y emite requerimientos a un servidor global en caso que un Handle ingresado localmente no corresponda al contenido local.
 
-El protocolo de Handle esta basado en TCP, es por eso que la instalación en el servidor de ser capaz de recibir y hacer brodcast en el puerto TCP 2641. Si la instalación del servidor se encuentra detras de un firewall, chequear que el puerto 2641 también esté abierto en el firewall.
+El protocolo de Handle esta basado en TCP, es por eso que la instalación en el servidor debe ser capaz de recibir y hacer brodcast en el puerto TCP 2641. Si la instalación del servidor se encuentra detras de un firewall, chequear que el puerto 2641 también esté abierto en el firewall.
 
 Para configurar el repositorio para que corra el servidor handle, correr el siguiente comando:
-
+```bash
     [dspace]/bin/dspace make-handle-config [dspace]/handle-server
-
+```
 Asegurarse que `[dspace]/handle-server` coincida con el valor de la propiedad `handle.dir` en  `dspace.cfg` 
 
 Editar el archivo resultante `[dspace]/handle-server/config.dct` para incluir las siguientes líneas en `server_config`:
-
+```php
     "storage_type" = "CUSTOM"
     "storage_class" = "org.dspace.handle.HandlePlugin"
-
+```
 Esta configuración le dice al servidor Handle que tomé información sobre handles individuales desde el codigo en DSpace. Una vez creado el archivo de configuacion, es necesario ir a http://hdl.handle.net/4263537/5014 para subir el archivo sitebndl.zip generado. 
 
 La página donde se sube el archivo va a preguntar por cierta información de contacto. Luego un administrador va a crear el prefijo(nombre de autoridad) en el servicio raiz (conocido como Global Handle Registry), y le notificará cuando esto ocurra. No se puede continuar con la instalación del servidor hasta que se reciba mas información relacionado al nombre de autoridad
