@@ -8,7 +8,10 @@
   * [Archivos de log](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-log)
 * [Tomcat web container](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#tomcat-web-container)
 * [Apache como proxy reverso](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#apache-como-proxy-reverso)
-* BD
+* [Base de datos](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#base-de-datos)
+  * [Configurar database driver](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3nconfigurar-database-driver)
+  * [pgcrypto](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#pgcrypto)
+  * [Conexiones](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#configuraci%C3%B3n-de-conexiones)
 * [Actualizar aplicación](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#actualizar-aplicaci%C3%B3n)
 * [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
 
@@ -113,6 +116,41 @@ En un servidor de producción para aplicaciones DSpace, generalmente se utiliza 
 ![Apache como Proxy Reverso](https://cloud.githubusercontent.com/assets/6214284/24049728/aceeb8ca-0b0b-11e7-8433-c81b4eb902bf.png)
 
 Leer en la documentación de DSpace la sección [Using SSL on Apache HTTPD in front of Tomcat (running on ports 80 and 443)](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-UsingSSLonApacheHTTPDinfrontofTomcat(runningonports80and443)).
+
+## Base de datos
+
+#### Configurar database driver
+Cuando DSpace utiliza [PostgreSQL](https://www.postgresql.org/) como base de datos, hay que configurar agregar las siguientes configuraciones:
+```php
+# JDBC Driver
+db.driver = org.postgresql.Driver
+
+# Database Dialect (for Hibernate)
+db.dialect = org.dspace.storage.rdbms.hibernate.postgres.DSpacePostgreSQL82Dialect
+```
+Esta configuración es utilizada por [Hibernate](http://hibernate.org/) para saber qué dialecto utilizará para comunicarse con la base de la datos.
+
+#### pgcrypto
+Además sera necesario instalar la extensión [pgcrypto](https://www.postgresql.org/docs/9.4/static/pgcrypto.html) en la base de datos creada para DSpace:
+```sql
+CREATE EXTENSION pgcrypto;
+```
+
+Para poder instalar esta extensión será necesario previamente haberlo instalado las [dependencias](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo#1-instalaci%C3%B3n-de-dependencias) `postgresql-contrib postgresql-contrib-9.X`
+
+#### Configuración de conexiones
+
+Desde la configuración de DSpace puede configurarse el máximo de conexiones concurrentes y el máximo de conexiones activas pero oseosas (idle). Es necesario configurar estos parámetros considerando la cantidad memoria en el servidor de base de datos, logrando un balance entre la cantidad de conexiones máximas y conexiones idle.
+```php
+# Maximum number of DB connections in pool (default = 30)
+db.maxconnections = 30
+
+# Maximum time to wait before giving up if all connections in pool are busy (milliseconds) (default = 5000ms or 5 seconds)
+db.maxwait = 5000
+
+# Maximum number of idle connections in pool (default = -1, unlimited)
+db.maxidle = 20
+```
 
 ## Actualizar aplicación
 
