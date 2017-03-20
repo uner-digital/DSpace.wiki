@@ -12,6 +12,7 @@
   * [Configurar database driver](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#configurar-database-driver)
   * [pgcrypto](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#pgcrypto)
   * [Conexiones](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#configuraci%C3%B3n-de-conexiones)
+* [Handle (Identificadores persistentes)](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#handle)
 * [Actualizar aplicación](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#actualizar-aplicaci%C3%B3n)
 * [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
 
@@ -152,6 +153,12 @@ db.maxwait = 5000
 db.maxidle = 20
 ```
 En la [documentación](https://wiki.postgresql.org/wiki/Number_Of_Database_Connections) de PostgreSQL puede encontrarse más información.
+
+## Handle
+
+El uso de identificadores persistentes como los de Handle ofrece una identificación estable de los objetos en el repositorio, que pueden ser referenciados a lo largo del tiempo.
+
+Un servidor Handle corre como un proceso separado que recibe requerimientos TCP de otros servidores Handle y emite requerimientos a un servidor global en caso de que un Handle ingresado localmente no corresponda al contenido local.
 
 ## Actualizar aplicación
 
