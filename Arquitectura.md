@@ -208,7 +208,7 @@ Se pueden obtener informes como el seguimiento de usuarios exclusivos, el rendim
 
 #### Configuración
 
-En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse de que las siguientes configuraciones esten descomentadas
+En el archivo {dspace.dir}/config/modules/google-analytics.cfg asegurarse que las siguientes configuraciones esten descomentadas
 
 * application.name = Dummy project 
 (la documentación de DSpace hace la siguiente aclaracion con respecto a este valor: _"Not sure if this property is required but it was in the example code provided by Google. Please do not delete."_, por lo que no deberia modificarse ese valor)
