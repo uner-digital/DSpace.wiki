@@ -3,7 +3,7 @@
  * [Eliminar un metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#eliminar-un-metadato)
  * [Modificar metadatos del formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#modificar-metadatos-del-formulario-de-carga)
    * [Agregar un nuevo tipo de documento](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-de-documento)
-   * [Agregar campo al formulario de carga](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-campo-al-formulario-de-carga)
+   * [Agregar nuevo campo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#agregar-campo)
    * [Configurar obligatoriedad del campo](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configurar-obligatoriedad-del-campo)
    * [Configurar carga para usuario de Submission y Workflow](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#Configurar-carga-para-usuario-de-Submission-y-Workflow)
    * [Configurar campo para que sea repetible](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#configurar-campo-para-que-sea-repetible)
