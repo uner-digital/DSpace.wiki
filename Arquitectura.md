@@ -6,7 +6,7 @@
   * [Módulos](https://github.com/uner-digital/DSpace/wiki/Arquitectura#módulos)
     * [Discovery](https://github.com/uner-digital/DSpace/wiki/Arquitectura#discovery)
     * [Embargo](https://github.com/uner-digital/DSpace/wiki/Arquitectura#embargo)
-    * [Authority Managment](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authority)
+    * [Authority Managment](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authority-managment)
     * [Authorization](https://github.com/uner-digital/DSpace/wiki/Arquitectura#authorization)
       * [Resource Policy](https://github.com/uner-digital/DSpace/wiki/Arquitectura#resource-policy)
       * [Grupos Anonymous, Administrator y UNER-ADMIN](https://github.com/uner-digital/DSpace/wiki/Arquitectura#grupos-anonymous-administrator-y-uner-admin)
