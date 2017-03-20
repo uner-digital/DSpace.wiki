@@ -133,8 +133,8 @@ Esta configuración es utilizada por [Hibernate](http://hibernate.org/) para sab
 
 #### pgcrypto
 Además sera necesario instalar la extensión [pgcrypto](https://www.postgresql.org/docs/9.4/static/pgcrypto.html) en la base de datos creada para DSpace:
-```sql
-CREATE EXTENSION pgcrypto;
+```bash
+psql -U postgres -h localhost <dspace_database_name> -c "CREATE EXTENSION pgcrypto;"
 ```
 
 Para poder instalar esta extensión será necesario previamente haberlo instalado las [dependencias](https://github.com/uner-digital/DSpace/wiki/Entorno-de-desarrollo#1-instalaci%C3%B3n-de-dependencias) `postgresql-contrib postgresql-contrib-9.X`
