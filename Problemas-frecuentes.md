@@ -1,16 +1,22 @@
-* No se ven los cambios realizados en los XSL de OAI
+##### No se ven los cambios realizados en los XSL de OAI
   * Para limpiar la cache sin reiniciar el contenedor web:
     * loguearse como administrador
     * click en "Control Panel"
     * click en el tab "Java Information"
     * click en el link "Clear Cache Immediately"
 
-* Los documentos borrados siguen apareciendo en los resultados de búsqueda
-  * [Re-indexar cores de discovery y oai](https://github.com/uner-digital/DSpace/wiki/Arquitectura#re-indexar-cores-discovery-y-oai)
+##### Los documentos borrados siguen apareciendo en los resultados de búsqueda
+  * Leer documentación sobre [Mantenimiento del índice de búsqueda](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda)
 
-* Solr no permite ejecutar actualizaciones
+##### Solr no permite ejecutar actualizaciones
   * revisar espacio libre en disco. Tener en cuenta que para el funcionamiento normal se debe tener al menos la misma cantidad de espacio libre que lo que ocupa el core más grande.
 
-* Un UNER-ADMIN no puede enviar un item a una nueva Comunidad Padre "XXY"
+##### Un UNER-ADMIN no puede enviar un item a una nueva Comunidad Padre "XXY"
   > Una comunidad padre es aquella que no tiene ancestros, es decir, está "arriba de todo" en la jerarquía.
   * En este caso falta agregar el permiso de **ADMIN** sobre la Comunidad "XXY" para el grupo "UNER-ADMIN".
+
+##### Al ejecutar `rvm` salta la excepción `RVM is not a function`...
+  * Setear la terminal (*gnome-terminal* o la que sea) para que ejecute los comandos como una login shell (ver [documentación rvm](https://rvm.io/integration/gnome-terminal)).
+  * Si no se puede lo anterior, 
+    1. ejecutar el comando`/bin/bash --login` previo al comando `rvm`... ó
+    2. ejecutar el comando en alguna terminal no gráfica (`Ctrl`+`Alt`+`F1 a F6`).
