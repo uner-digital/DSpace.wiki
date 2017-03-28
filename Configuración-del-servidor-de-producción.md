@@ -108,7 +108,7 @@ Los siguientes son archivos de logs a considerar para su rotación cuando se tra
 
 ## Tomcat Web Container
 
-Tomcat es el web container que normalmente se utiliza para alojar las [aplicaciones](https://github.com/uner-digital/DSpace/wiki/Arquitectura#aplicaciones) que DSpace ofrece. Al momento de instalarlo hay que tener una serie de consideraciones para evitar problemas posteriormente. Leer en la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-ServletEngine(ApacheTomcat7orlater,Jetty,CauchoResinorequivalent)) para averiguar las configuraciones recomendadas para Tomcat.
+Tomcat es el web container que normalmente se utiliza para hacer un *deploy* de las [aplicaciones](https://github.com/uner-digital/DSpace/wiki/Arquitectura#aplicaciones) que DSpace ofrece. Al momento de instalarlo hay que tener una serie de consideraciones para evitar problemas posteriormente. Leer en la [documentación oficial](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-ServletEngine(ApacheTomcat7orlater,Jetty,CauchoResinorequivalent)) para averiguar las configuraciones recomendadas para Tomcat.
 
 ## Apache como Proxy reverso
 
