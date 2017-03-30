@@ -25,5 +25,5 @@
 * Posiblemente esté faltando instalar la extensión **pgcrypto** en la base de datos utilizada:
 ```bash
 # Login to the database as a superuser, and enable the pgcrypto extension on this database
-psql -U postgres -h localhost dspace_repo -c "CREATE EXTENSION pgcrypto;"
+psql -U postgres -h localhost <dspace_db> -c "CREATE EXTENSION pgcrypto;"
 ```
