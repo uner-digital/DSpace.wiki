@@ -27,3 +27,6 @@
 # Login to the database as a superuser, and enable the pgcrypto extension on this database
 psql -U postgres -h localhost <dspace_db> -c "CREATE EXTENSION pgcrypto;"
 ```
+
+##### El home y la busqueda en el repositorio están "vacíos"
+* Si se tienen datos en el repositorio y no se ven desde el frontend web, posiblemente puede estar faltando [re-indexar el índice de Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda).
