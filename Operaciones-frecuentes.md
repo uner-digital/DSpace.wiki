@@ -69,7 +69,7 @@
 
 Existen situaciones donde será necesario agregar un nuevo metadato al repositorio, y que no se encuentre en la base de datos. Generalmente, un metadato tiene la siguiente forma: `<schema>.<element>.<qualifier>`. El tercer elemento `<qualifier>` puede ser opcional.
 
-### 1. Agregar el metadato a registries. 
+#### 1. Agregar el metadato a registries. 
 
  1. Agregar todos los metadatos propios de la instancia de DSpace actual en [`config/registries/uner-types.xml`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/registries/uner-types.xml)
 
@@ -92,7 +92,7 @@ Existen situaciones donde será necesario agregar un nuevo metadato al repositor
 ```
 En éste caso, la presencia de corchetes en el elemento `<qualifier>` indica que, durante el agregado de un metadato, este elemento es optativo.
 
-### 2. Agregar metadato en el formulario de Submission
+#### 2. Agregar metadato en el formulario de Submission
  1. Abrir el archivo [`config/input-forms.xml`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/input-forms.xml).
  2. Ubicar la página (etiqueta `<page>`) en la que el campo debe mostrarse.
  3. Agregar el siguiente fragmento de código, completando u omitiendo según corresponda:
@@ -125,23 +125,23 @@ En éste caso, la presencia de corchetes en el elemento `<qualifier>` indica que
     ```
 Para utilizar estos elementos es necesario que el metadato en cuestión este configurado como `<dc-type value-pairs-name="...">dropdown</dc-type>` o `<dc-type value-pairs-name="...">qualdrop-value</dc-type>`.
 
-### 3. Verificar el uso de vocabularios controlados
+#### 3. Verificar el uso de vocabularios controlados
 
-#### Uso del plugin de DSpace
+##### Uso del plugin de DSpace
 
 Si se utiliza un vocabulario controlado usando el plugin de DSpace (elemento <vocabulary>), asegurarse que exista el xml en el directorio [`config/controlled-vocabularies`](https://github.com/uner-digital/DSpace/tree/master/dspace/config/controlled-vocabularies), con la estructura correspondiente.
 
-#### Uso de Plungins personalizados
+##### Uso de Plungins personalizados
 
 Si el metadato será controlado usando otros plugins (Autores, jerarquias, tesauros, etc), hay que configurarlo en el archivo [`config/dspace.cfg`](https://github.com/uner-digital/DSpace/blob/master/dspace/config/dspace.cfg), en la sección Authority Control Settings
 
-### 4. Editar la visualización del ítem
+#### 4. Editar la visualización del ítem
 
 Ver [Páginas de un item](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#páginas-de-un-item)
 
  4. Agregar las traducciones necesarias (por lo menos el label del campo) en el archivo [`dspace/modules/xmlui/src/main/webapp/i18n/messages[_XX].xml`](https://github.com/uner-digital/DSpace/tree/master/dspace/modules/xmlui/src/main/webapp/i18n) correspondiente. El 'XX' indica el lenguaje en el que se encuentran los traducciones de un archivo en particular, p.e. 'messages_es.xml' contiene las traducciones en español.
 
-### 5. Editar los mapeos o crosswalks de metadatos
+#### 5. Editar los mapeos o crosswalks de metadatos
  Si corresponde, editar los archivos de mapeos ubicados en [https://github.com/uner-digital/DSpace/tree/master/dspace/config/crosswalks](config/crosswalks) para incluir el nuevo metadato en la lista de mapeos (OAI, Google Scholar, Sword, RSS/Atom/OpenSearch).
 
 Ver [Mapear un nuevo metadato](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
@@ -156,7 +156,7 @@ Eliminar un metadato implica básicamente 2 acciones a nivel de base de datos:
 
 Según la forma de eliminación que se utilice, estas acciones se pueden realizar automáticamente o manualmente. 
 
-## Eliminación manual
+#### Eliminación manual
  1 - Primero se debe saber cuál es el `metadata_field_id` del metadato a eliminar (supongamos 'XY') y luego ejecutar la siguiente eliminación SQL:
 ```sql
 DELETE FROM metadatavalue WHERE metadata_field_id  = 'XY';
@@ -167,7 +167,7 @@ DELETE FROM metadatafieldregistry WHERE metadata_field_id  = 'XY';
 ```
  3 - Luego eliminar cada referencia al metadato en los archivos del sistema correspondientes a: registries, crosswalks, input-forms, y vista de XMLUI.
 
-## Eliminación automática mediante interfaz web (UI)
+#### Eliminación automática mediante interfaz web (UI)
 1. Loguearse en DSpace como un administrador del sitio.
 2. Acceder a la opción *Registros > Metadatos* del menú de administración (URL admin/metadata-registry).
 3. Seguir el enlace sobre el schema correspondiente al metadato a eliminar.
@@ -179,7 +179,7 @@ La desventaja de este método es que no realiza las eliminaciones en los archivo
 ### Modificar metadatos del formulario de carga
 
 
-### Agregar un nuevo tipo de documento
+#### Agregar un nuevo tipo de documento
 
 Para agregar un nuevo tipo de documento, modificar [input-forms.xml]()
 
@@ -772,8 +772,9 @@ Para agregar nuevos archivos, es necesario modificar [solr-statistics.cfg](https
 
 Como se registran todos los accesos es necesario correr los siguientes comandos para filtrar las ips con el flag de bot. 
 
-`[dspace]/bin/dspace stats-util -m` (para marcar el flag de bot)
-`[dspace]/bin/dspace stats-util -f` (para eliminar las ips con el flag de bot)
+>`[dspace]/bin/dspace stats-util -m` (para marcar el flag de bot)
+
+>`[dspace]/bin/dspace stats-util -f` (para eliminar las ips con el flag de bot)
 
 ### Modificar la visualización de la página de estadísticas
 
