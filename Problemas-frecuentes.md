@@ -20,3 +20,10 @@
   * Si no se puede lo anterior, 
     1. ejecutar el comando`/bin/bash --login` previo al comando `rvm`... ó
     2. ejecutar el comando en alguna terminal no gráfica (`Ctrl`+`Alt`+`F1 a F6`).
+
+##### Error de la base de datos al ejecutar un `ant update` o `ant fresh_install`
+* Posiblemente esté faltando instalar la extensión **pgcrypto** en la base de datos utilizada:
+```bash
+# Login to the database as a superuser, and enable the pgcrypto extension on this database
+psql -U postgres -h localhost dspace_repo -c "CREATE EXTENSION pgcrypto;"
+```
