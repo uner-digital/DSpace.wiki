@@ -34,5 +34,5 @@ psql -U postgres -h localhost <dspace_db> -c "CREATE EXTENSION pgcrypto;"
 ##### Salta una excepción como la siguiente `Exception: Error while configuring authority control, metadata field: dc.type.version could not be found`
 * Se olvidó de instalar la registry de metadatos propios de RIUNER
 ```bash
-./[DSPACE_INSTALL]/bin/dspace registry-loader -metadata ../config/registries/cic-types.xml
+./[DSPACE_INSTALL]/bin/dspace registry-loader -metadata ../config/registries/uner-types.xml
 ```
