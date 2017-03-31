@@ -30,3 +30,9 @@ psql -U postgres -h localhost <dspace_db> -c "CREATE EXTENSION pgcrypto;"
 
 ##### El home y la busqueda en el repositorio están "vacíos"
 * Si se tienen datos en el repositorio y no se ven desde el frontend web, posiblemente puede estar faltando [re-indexar el índice de Discovery](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes#mantenimiento-del-%C3%ADndice-de-b%C3%BAsqueda).
+
+##### Salta una excepción como la siguiente `Exception: Error while configuring authority control, metadata field: dc.type.version could not be found`
+* Se olvidó de instalar la registry de metadatos propios de RIUNER
+```bash
+./[DSPACE_INSTALL]/bin/dspace registry-loader -metadata ../config/registries/cic-types.xml
+```
