@@ -14,7 +14,7 @@
   * [Conexiones](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#configuraci%C3%B3n-de-conexiones)
 * [Handle (Identificadores persistentes)](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#handle)
 * [Actualizar aplicación](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#actualizar-aplicaci%C3%B3n)
-* [Monitoreo del servidor: logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#monitoreo-del-servidor)
+* [Revisión de logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n/revisi%C3%B3n-de-logs)
 
 
 ## Cronjobs
@@ -220,7 +220,7 @@ El script en modo producción realiza lo siguiente:
     * Compilación de Mirage2 en modo producción (minificación de archivos .js y .css).
   * Borrado de antiguos directorios de backups.
 
-## Monitoreo del servidor
+## Revisión de logs
 
 * DSpace log: 
   * **[dspace]/log/dspace.log** (generalmente)
