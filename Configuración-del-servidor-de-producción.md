@@ -14,7 +14,7 @@
   * [Conexiones](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#configuraci%C3%B3n-de-conexiones)
 * [Handle (Identificadores persistentes)](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#handle)
 * [Actualizar aplicación](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#actualizar-aplicaci%C3%B3n)
-* [Revisión de logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n/revisi%C3%B3n-de-logs)
+* [Revisión de logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#revisi%C3%B3n-de-logs)
 
 
 ## Cronjobs
