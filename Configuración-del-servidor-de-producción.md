@@ -191,7 +191,7 @@ Los archivos de log de handle se encuentran en:
 
 ## Actualizar aplicación
 
-Existe un script de actualización automática de la aplicación, ubicado en `$[DSPACE_SRC_DIR]/build.sh`. Sólo requiere la clave del usuario cada vez que se ejecuta (debido al apagado e reinicio de servidor Tomcat que debe ejecutarse mediante `sudo`).
+Existe un script de actualización automática de la aplicación, ubicado en [`$[DSPACE_SRC_DIR]/build.sh`](https://github.com/uner-digital/DSpace/blob/master/build.sh). Sólo requiere la clave del usuario cada vez que se ejecuta (debido al apagado e reinicio de servidor Tomcat que debe ejecutarse mediante `sudo`).
 
 ```bash
 ##########################
