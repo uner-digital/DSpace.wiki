@@ -226,8 +226,12 @@ El script en modo producción realiza lo siguiente:
   * **[dspace]/log/dspace.log** (generalmente)
 * Solr log: 
   * **[dspace]/log/solr.log** (generalmente)
-* Tomcat log directory: **[tomcat]/logs** (generalmente)
-  *  **[tomcat]** instalación de tomcat.
+* Tomcat log directory: 
+  * **[tomcat]/logs** (generalmente)
+  
+
+  > **[tomcat]** instalación de tomcat.
+
 * (Sólo para XMLUI) Cocoon log: 
   * **[dspace]/log/cocoon.log**
 
