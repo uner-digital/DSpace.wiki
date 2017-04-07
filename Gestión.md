@@ -57,7 +57,7 @@ Por ejemplo: para la Facultad de Bromatología se creó el grupo “BROMATOLOGIA
 
 ### Permisos 
 
-DSpace tiene un sistema de permisos o authorisation system que permite asociar determinadas acciones sobre determinados tipos de objetos (DSpaceObjects) para determinados usuarios en DSpace.
+DSpace tiene un sistema de permisos o authorization system que permite asociar determinadas acciones sobre determinados tipos de objetos (DSpaceObjects) para determinados usuarios en DSpace.
 Las entidades que representan los permisos son llamadas Resource Policies.
 
 Las acciones adjudicadas a un permiso son las que se muestran en la tabla.
@@ -65,14 +65,14 @@ Un container es una comunidad o colección.
 
 | Permiso | Acción |
 | --- | --- |
-|READ (0) | Action of reading, viewing or downloading something|
-|WRITE (1) | Action of modifying something|
-|ADD (3) | Action of adding something to a container.|
-|REMOVE (4) | Action of removing something from a container. Different from deletion.|
-|DEFAULT_BITSTREAM_READ (9) | Default Read policies for Bitstreams submitted to container.|
-|DEFAULT_ITEM_READ (10) | Default Read policies for Items submitted to container.|
-|ADMIN (11) | Administrative actions - System Admin, Community Admin, Collection Admin|
-|WITHDRAWN_READ (12) | Action of reading, viewing or downloading an embargoed item.|
+|READ (0) | Acción de leer, ver o descargar algo|
+|WRITE (1) | Acción de modificar algo |
+|ADD (3) | Acción de agregar algo al container .|
+|REMOVE (4) | Acción de remover algo del container. Difiere del borrado.|
+|DEFAULT_BITSTREAM_READ (9) | Policies de lectura por default para Bitstreams subidas al container.|
+|DEFAULT_ITEM_READ (10) | Policies de lectura por default para Items subidos al container.|
+|ADMIN (11) | Acciones administrativas  - System Admin, Community Admin, Collection Admin|
+|WITHDRAWN_READ (12) | Acciones para leer, ver o descargar un item embargado.|
 
 Los objetos se referencian desde los permisos mediante las siguientes constantes:
 
@@ -237,13 +237,13 @@ La ultima opcion tambien importante es la de borrar un usuario. Solo se la podr�
 
 Un administrador también puede ver/modificar los datos de los grupos existentes en el sistema.
 Además puede modificar la composición del grupo, agregar/eliminar usuarios o subgrupos.
-La opcion de eliminacion de un grupo se puede realizar sobre todos los grupos, excepto para Anonymous y Administrator.
+La opción de eliminación de un grupo se puede realizar sobre todos los grupos, excepto para Anonymous y Administrator.
 
 ![7](https://cloud.githubusercontent.com/assets/11927172/24799383/3d8e15b8-1b71-11e7-931e-51d26b2ccd4d.png)
 
 ### Autorizaciones
 
-Desde la vista de autorizaciones se pueden asociar permisos a una determinada Comunidad/Coleccion.
+Desde la vista de autorizaciones se pueden asociar permisos a una determinada Comunidad/Colección.
 Por cada autorización se selecciona:
 
 * Una acción a realizar
@@ -285,7 +285,7 @@ Otra de las herramientas administrativas es la  importación de metadatos median
 Un administrador puede modificar la registry de DSpace.
 Puede agregar nuevos esquemas y metadatos, además de modificar los existentes.
 Si se quiere eliminar un metadato/esquema, antes hay que eliminar todas sus instancias en los ítems del repositorio.
-[!] La modificación de la registry desde la interfaz web no refleja estos cambios en los archivos de configuracion de DSpace, simplemente en la base de datos.
+[!] La modificación de la registry desde la interfaz web no refleja estos cambios en los archivos de configuración de DSpace, simplemente en la base de datos.
 
 ![12](https://cloud.githubusercontent.com/assets/11927172/24799389/3dad9c6c-1b71-11e7-8e5f-c9ff6dd026e8.png)
 ![13](https://cloud.githubusercontent.com/assets/11927172/24799390/3dae006c-1b71-11e7-860c-db43f73e7732.png)
