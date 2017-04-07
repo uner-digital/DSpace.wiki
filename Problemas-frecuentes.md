@@ -11,9 +11,9 @@
 ##### Solr no permite ejecutar actualizaciones
   * revisar espacio libre en disco. Tener en cuenta que para el funcionamiento normal se debe tener al menos la misma cantidad de espacio libre que lo que ocupa el core más grande.
 
-##### Un UNER-ADMIN no puede enviar un item a una nueva Comunidad Padre "XXY"
+##### Un UNER-ADMIN no puede enviar un item a una nueva Comunidad Padre "XYZ"
   > Una comunidad padre es aquella que no tiene ancestros, es decir, está "arriba de todo" en la jerarquía.
-  * En este caso falta agregar el permiso de **ADMIN** sobre la Comunidad "XXY" para el grupo "UNER-ADMIN".
+  * En este caso falta agregar el permiso de **ADMIN** sobre la Comunidad "XYZ" para el grupo "UNER-ADMIN".
 
 ##### Al ejecutar `rvm` salta la excepción `RVM is not a function`...
   * Setear la terminal (*gnome-terminal* o la que sea) para que ejecute los comandos como una login shell (ver [documentación rvm](https://rvm.io/integration/gnome-terminal)).
