@@ -35,6 +35,20 @@ RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos
 * [Gestión](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n)
   * Grupos, Usuarios y Permisos
   * Workflows
+    * Workflow autoarchivo
+    * Workflow Dependiente
+    * Workflow Comunidad Independiente
+    * Configuración
+  * Backend de administración
+    * Menu administrativo
+    * Panel de control
+    * Curation tasks
+    * Estado del Workflow
+    * Grupos y usuarios
+    * Autorizaciones
+  * Items
+  * Registry de metadatos
+
 * [Operaciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes)
   * Operaciones sobre de metadatos
   * Modificar mensajes de la aplicación
