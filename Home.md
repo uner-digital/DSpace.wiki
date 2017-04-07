@@ -32,6 +32,9 @@ RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos
   * Base de Datos
   * Actualización de aplicación
   * Monitoreo del servidor: logs **(X)**
+* [Gestión](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n)
+  * Grupos, Usuarios y Permisos
+  * Workflows
 * [Operaciones frecuentes](https://github.com/uner-digital/DSpace/wiki/Operaciones-frecuentes)
   * Operaciones sobre de metadatos
   * Modificar mensajes de la aplicación
