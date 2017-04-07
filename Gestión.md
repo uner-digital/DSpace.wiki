@@ -14,7 +14,8 @@ Cada EPerson consta mínimamente de:
 * Email
 * Password
 * Conjunto de permisos 
-* Los visitantes del repositorio que no fueron autenticados tienen pertenencia a un grupo de usuarios anonymous.
+
+Los visitantes del repositorio que no fueron autenticados tienen pertenencia a un grupo de usuarios anonymous.
 
 ### Grupos
 
