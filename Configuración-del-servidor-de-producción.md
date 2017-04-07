@@ -22,12 +22,12 @@
 Dentro de las tareas de línea de comandos, existen un conjunto de ellas que necesitan ejecutarse frecuentemente a través del uso de [cronjobs](https://en.wikipedia.org/wiki/Cron#Overview). En sistemas basados en Debian, existen [configuraciones de cronjobs](https://debian-administration.org/article/56/Command_scheduling_with_cron) a distintos niveles, pero en particular, nuestras configuraciones de cronjobs las tendremos *centralizadas* en archivos bajo el directorio `/etc/cron.d/`.
 
 #### Archivos de cronjobs
-El sistema ejecutará las cronjobs configuradas bajo el direcotrio `/etc/cron.d/`. Existen 2 archivos de cronjbos cuyo contenido se encuentran en los siguientes archivos:
+El sistema ejecutará las cronjobs configuradas bajo el directorio `/etc/cron.d/`. Existen 2 archivos de cronjobs cuyo contenido se encuentran en los siguientes archivos:
 * [cron.d-backups](https://github.com/uner-digital/DSpace/blob/master/dspace/config/cron.d-backups)
 * [cron.d-dspace](https://github.com/uner-digital/DSpace/blob/master/dspace/config/cron.d-dspace)
 
 #### Validar sintaxis de cronjobs
-Para validar las sintaxis de las cronjobs de forma inmediata, podemos utilizar una herramienta llamada [chkcrontab](https://pypi.python.org/pypi/chkcrontab). Por defecto, el script sólo valida sintaxis y retorna los errores encontrados a la salida estandar.
+Para validar las sintaxis de las cronjobs de forma inmediata, podemos utilizar una herramienta llamada [chkcrontab](https://pypi.python.org/pypi/chkcrontab). Por defecto, el script sólo valida sintaxis y retorna los errores encontrados a la salida estándar.
 
 Para usarlo hay que:
 1. Descargar el [.tar.gz](https://pypi.python.org/packages/0b/d9/43d725bea993478b12858a3b56de0b97c1f932083372a60ef8f376d5b9fc/chkcrontab-1.7.tar.gz) y descomprimirlo.
@@ -73,7 +73,7 @@ Para más información dirigirse a la página sobre las [CLI operations](https:/
 
 ## Rotación de logs
 
-Periodicamente en el servidor es necesario hacer una rotación de los archivos de logs (o [log rotation](https://en.wikipedia.org/wiki/Log_rotation)) debido a que éstos pueden llegar a crecer execesivamente de tamaño (varias decenas de GBs) y consumir el espacio libre disponible. Rotar los archivos siginifica un conjunto de acciones:
+Periódicamente en el servidor es necesario hacer una rotación de los archivos de logs (o [log rotation](https://en.wikipedia.org/wiki/Log_rotation)) debido a que éstos pueden llegar a crecer excesivamente de tamaño (varias decenas de GBs) y consumir el espacio libre disponible. Rotar los archivos significa un conjunto de acciones:
 * reducir el tamaño del archivo original
 * almacenar antiguas entradas de logs en distintos archivos de rotación
 * eliminar archivos de logs rotados a medida que pasa el tiempo
@@ -141,7 +141,7 @@ Para poder instalar esta extensión será necesario previamente haberlo instalad
 
 #### Configuración de conexiones
 
-Desde la configuración de DSpace puede configurarse el máximo de conexiones concurrentes y el máximo de conexiones activas pero oseosas (idle). Es necesario configurar estos parámetros considerando la cantidad memoria en el servidor de base de datos, logrando un balance entre la cantidad de conexiones máximas y conexiones idle.
+Desde la configuración de DSpace puede configurarse el máximo de conexiones concurrentes y el máximo de conexiones activas pero ociosas (idle). Es necesario configurar estos parámetros considerando la cantidad memoria en el servidor de base de datos, logrando un balance entre la cantidad de conexiones máximas y conexiones idle.
 ```php
 # Maximum number of DB connections in pool (default = 30)
 db.maxconnections = 30
@@ -158,7 +158,7 @@ En la [documentación](https://wiki.postgresql.org/wiki/Number_Of_Database_Conne
 
 El uso de identificadores persistentes como los de Handle ofrece una identificación estable de los objetos en el repositorio, que pueden ser referenciados a lo largo del tiempo.
 
-El protocolo de Handle esta basado en TCP, es por eso que la instalación en el servidor debe ser capaz de recibir y hacer brodcast en los puertos TCP 2641 y 8000. Si la instalación del servidor se encuentra detrás de un firewall, chequear que el puerto 2641 y el 8000 también estén abiertos en el firewall.
+El protocolo de Handle esta basado en TCP, es por eso que la instalación en el servidor debe ser capaz de recibir y hacer broadcast en los puertos TCP 2641 y 8000. Si la instalación del servidor se encuentra detrás de un firewall, chequear que el puerto 2641 y el 8000 también estén abiertos en el firewall.
 
 ### Activación del servicio de Handle
 
@@ -173,11 +173,11 @@ Editar el archivo resultante `[dspace]/handle-server/config.dct` para incluir la
     "storage_type" = "CUSTOM"
     "storage_class" = "org.dspace.handle.HandlePlugin"
 ```
-Esta configuración le dice al servidor Handle que tomé información sobre handles individuales desde el codigo en DSpace. Una vez creado el archivo de configuacion, es necesario ir a http://hdl.handle.net/4263537/5014 para subir el archivo sitebndl.zip generado. 
+Esta configuración le dice al servidor Handle que tomé información sobre handles individuales desde el código en DSpace. Una vez creado el archivo de configurar, es necesario ir a http://hdl.handle.net/4263537/5014 para subir el archivo sitebndl.zip generado. 
 
 La página donde se sube el archivo va a preguntar por cierta información de contacto. Luego un administrador va a crear el prefijo(nombre de autoridad) en el servicio raiz (conocido como Global Handle Registry), y le notificará cuando esto ocurra. No se puede continuar con la instalación del servidor hasta que se reciba mas información relacionado al nombre de autoridad
 
-Cuando CNRI le haya enviado el prefijo, sera necesario editar el archivo `config.dct`. Este archivo se puede encontrar en `/[dspace]/handle-server`. Buscar por `"300:0.NA/YOUR_NAMING_AUTHORITY"`. Remplzara `YOUR_NAMING_AUTHORITY` con el prefijo recibido.
+Cuando CNRI le haya enviado el prefijo, sera necesario editar el archivo `config.dct`. Este archivo se puede encontrar en `/[dspace]/handle-server`. Buscar por `"300:0.NA/YOUR_NAMING_AUTHORITY"`. Remplazar `YOUR_NAMING_AUTHORITY` con el prefijo recibido.
 Ahora iniciar el servidor de handle:
 
 `[dspace]/bin/start-handle-server`
