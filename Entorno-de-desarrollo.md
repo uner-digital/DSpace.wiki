@@ -247,13 +247,15 @@ Una vez instalado, es necesario referenciar la instancia dónde tenemos instalad
 * Indicar dónde se encuentra el *Tomcat home* (si tomcat se instaló usando apt-get, entonces el home es /usr/share/tomcatX).
 * Seleccionar el _Context Declaration Mode_: cómo XMLUI se instaló como contexto de Catalina, entonces seleccionar _Context files_.
 
-![tomcat_plugin_panel](http://i570.photobucket.com/albums/ss142/adornofacundo/tomcat_plugin_zpsykqnf3lt.png)
+![tomcat-plugin-buttons-menu](https://cloud.githubusercontent.com/assets/6214284/24800745/c474717a-1b77-11e7-86ee-5af7a2441662.png)
+
+![tomcat_plugin_configurar_catalina](https://cloud.githubusercontent.com/assets/6214284/24800874/54f1eeda-1b78-11e7-946f-5f6ec211c4a7.png)
 
 ##### Configurando Eclipse
 
 Al iniciar por primera vez eclipse, se nos preguntará dónde queremos crear nuestro workspace. En éste se guardarán información relativa a eclipse. No es necesario que sea el directorio git donde se encuentra el codigo del repositorio, sino que puede ser cualquier directorio en nuestro filesystem.
 
-![seleccionar_eclipse_workspace](http://i570.photobucket.com/albums/ss142/adornofacundo/eclipse_select_workspace_zpskyrhk0so.png)
+![eclipse_select_workspace](https://cloud.githubusercontent.com/assets/6214284/24800816/1d139478-1b78-11e7-9c4d-6756fc8389e8.png)
 
 Luego, tendremos que importar los [proyectos de DSpace](https://github.com/uner-digital/DSpace/wiki/Arquitectura#estructura-de-proyectos) sobre los que nos interese trabajar. Para esto usamos la opción *Import* en el tab de _Package Explorer_. Seleccionamos sólo aquellos proyectos sobre los que queremos desarrollar, por ejemplo: dspace-xmlui, dspace-api, etc.
 
@@ -262,8 +264,7 @@ Luego, tendremos que importar los [proyectos de DSpace](https://github.com/uner-
 3. En el input _Root Directory_ localizar el directorio base sobre el que se encuentra el fuente de DSpace. Luego dejar seleccionado todos los proyectos reconocidos, o importar sólo aquellos sobre los que vamos a desarrollar.
 4. El siguiente paso es esperar a que Eclipse termine de configurar los proyectos y baje cualquier dependencia restante.
 
-
-![Import_Menu_eclipse](http://i570.photobucket.com/albums/ss142/adornofacundo/Import_menu_eclipse_zpsj2oq5sj9.png)
+![import_menu_eclipse](https://cloud.githubusercontent.com/assets/6214284/24800982/bcee204e-1b78-11e7-96c9-58ae0e8d3405.png)
 
 Luego, podremos visualizar en nuestro _Package Explorer_ todos los proyectos Maven importados.
 
