@@ -278,3 +278,20 @@ Una amplia [lista de IDEs](https://en.wikibooks.org/wiki/Java_Programming/Java_I
 * [NetBeans](https://netbeans.org/)
 * [IntelliJ IDEA](https://www.jetbrains.com/idea/)
 * [BlueJ](http://www.bluej.org/about.html)
+
+## Deployment
+
+Una vez instalado, se deben levantar las [aplicaciones](https://github.com/uner-digital/DSpace/wiki/Arquitectura#aplicaciones) de DSpace, existen 2 alternativas:
+#### Enlace simbólico en el directorio webapps de Tomcat
+```bash
+ln -s ${dspace.dir}/webapps/xmlui ${TOMCAT_WEBAPPS}/xmlui
+ln -s ${dspace.dir}/webapps/solr ${TOMCAT_WEBAPPS}/solr
+ln -s ${dspace.dir}/webapps/oai ${TOMCAT_WEBAPPS}/oai
+```
+
+#### Como archivos de contexto en conf/Catalina/localhost
+```bash
+cat > ${TOMCAT_CONF}/Catalina/localhost/xmlui.xml
+ <?xml version='1.0'?>
+ <Context path="/xmlui" docBase="${dspace.dir}/webapps/xmlui"/>
+```
