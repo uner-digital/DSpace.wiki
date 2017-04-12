@@ -23,7 +23,7 @@ RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos
   * Base de datos
   * Compilación y empaquetado: maven y ant
   * IDE
-  * Deploy **(X)**
+  * Deploy
 * [Configuración del servidor de producción](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n)
   * Cronjobs
   * Rotación de logs
@@ -31,7 +31,7 @@ RIUNER es el Repositorio Institucional de la Universidad Nacional de Entre Ríos
   * Apache como proxy reverso
   * Base de Datos
   * Actualización de aplicación
-  * Monitoreo del servidor: logs **(X)**
+  * Monitoreo del servidor: logs
 * [Gestión](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n)
   * Grupos, Usuarios y Permisos
   * Workflows
