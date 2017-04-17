@@ -27,38 +27,11 @@ El sistema ejecutará las cronjobs configuradas bajo el directorio `/etc/cron.d/
 * [cron.d-dspace](https://github.com/uner-digital/DSpace/blob/master/dspace/config/cron.d-dspace)
 
 #### Validar sintaxis de cronjobs
-Para validar las sintaxis de las cronjobs de forma inmediata, podemos utilizar una herramienta llamada [chkcrontab](https://pypi.python.org/pypi/chkcrontab). Por defecto, el script sólo valida sintaxis y retorna los errores encontrados a la salida estándar.
-
-Para usarlo hay que:
-1. Descargar el [.tar.gz](https://pypi.python.org/packages/0b/d9/43d725bea993478b12858a3b56de0b97c1f932083372a60ef8f376d5b9fc/chkcrontab-1.7.tar.gz) y descomprimirlo.
-2. Ejecutar el siguiente comando en el directorio de descompresión:
+Para validar las sintaxis de las cronjobs de forma inmediata, podemos utilizar una herramienta llamada [chkcrontab](https://pypi.python.org/pypi/chkcrontab). Ej
 ```bash
-./chkcrontab /path/to/cronjob/file
+./chkcrontab /etc/cron.d/backups-dspace
 ```
 
-Si hay un error, simplemente lo indicará en la salida sin realizar ninguna otra acción, por ejemplo:
-```
-Checking correctness of test_crontab
-E: 3: Bad comment
-e:    LINE_ERROR: Failed to parse line.
-W: 7: BAD=$VAR
-w:    SHELL_VAR: Variable assignments in crontabs are not like shell.  $VAR is not expanded.
-
-``` 
-
-#### Logs de cronjobs
-A medida que las cronjobs se van ejecutando, su salida se guarda en el archivo de log del sistema ubicado en **/var/log/syslog**:
-```bash
-user@machine:~$ cat /var/log/syslog
-Mar 15 07:19:46 machine rsyslogd: [origin software="rsyslogd" swVersion="8.4.2" x-pid="874" x-info="http://www.rsyslog.com"] rsyslogd was HUPed
-Mar 15 07:39:01 machine CRON[27669]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
-Mar 15 08:00:01 machine CRON[27722]: (dspace_user) CMD ($DSPACE/bin/dspace generate-sitemaps > /dev/null)
-Mar 15 08:39:01 machine CRON[27848]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
-Mar 15 09:01:01 machine CRON[27902]: (dspace_user) CMD ($DSPACE/bin/dspace oai import > /dev/null)
-Mar 15 09:39:01 machine CRON[28026]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
-Mar 15 10:39:01 machine CRON[28168]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
-Mar 15 11:39:01 machine CRON[28312]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
-```
 #### Cronjobs de DSpace
 Algunas de las tareas ejecutadas desde las cronjobs son las siguientes
 * `./bin/dspace packager -d -a -t AIP -e alira@sedici.unlp.edu.ar -u -i 11746/0 $DSPACE_BACKUP_DIR/backups/aip/aip-site.zip`: a través de este comando se generan AIPs una vez por semana de todos los DSpaceObjects del sitio (11746/0).
@@ -73,29 +46,18 @@ Para más información dirigirse a la página sobre las [CLI operations](https:/
 
 ## Rotación de logs
 
-Periódicamente en el servidor es necesario hacer una rotación de los archivos de logs (o [log rotation](https://en.wikipedia.org/wiki/Log_rotation)) debido a que éstos pueden llegar a crecer excesivamente de tamaño (varias decenas de GBs) y consumir el espacio libre disponible. Rotar los archivos significa un conjunto de acciones:
-* reducir el tamaño del archivo original
-* almacenar antiguas entradas de logs en distintos archivos de rotación
-* eliminar archivos de logs rotados a medida que pasa el tiempo
-* comprimir archivos de rotación
-* etc.
+Periódicamente en el servidor es necesario hacer una rotación de los archivos de logs (o [log rotation](https://en.wikipedia.org/wiki/Log_rotation)) debido a que éstos pueden llegar a crecer excesivamente de tamaño  y consumir el espacio libre disponible. 
+Rotar los archivos puede implicar:
+* reducir el tamaño del archivo original,
+* almacenar antiguas entradas de logs en distintos archivos de rotación,
+* eliminar archivos de logs rotados a medida que pasa el tiempo,
+* comprimir archivos de rotación, entre otras acciones. 
 
 #### logrotate
-Mediante [logrotate](https://linux.die.net/man/8/logrotate) se pueden realizar rotaciones de forma automática. Por ejemplo, podemos especificar que se rote periódicamente el archivo `solr.log` (que con el paso del tiempo crece excesivamente):
-**/etc/logrotate.d/dspace**
-```bash
-/path/to/solr.log
-{
-  su dspace dspace
-  missingok
-  notifempty
-  weekly
-  size 100M
-  rotate 5
-  copytruncate
-  compress
-  delaycompress
-}
+Mediante [logrotate](https://linux.die.net/man/8/logrotate) se pueden realizar rotaciones de forma automática a partir de la validación periódica de condiciones sobre los archivos de logs y de acciones específicas de rotación. 
+En /etc/logrotate.conf se encuentra la configuración general del programa y en /etc/logrotate.d/* están las configuraciones de revisión y rotación para cada aplicación monitoreada.
+
+Ver por ejemplo : [TODO: LINK A archivos de logrotate de RIUNER ]
 ```
 
 #### Archivos de log
@@ -103,8 +65,10 @@ Mediante [logrotate](https://linux.die.net/man/8/logrotate) se pueden realizar r
 Los siguientes son archivos de logs a considerar para su rotación cuando se trabaja con DSpace:
 * $[DSPACE_INSTALL_DIR]/log/dspace.log
 * $[DSPACE_INSTALL_DIR]/log/solr.log
+* $[DSPACE_INSTALL_DIR]/log/cocoon.log (para xmlui)
 * $[DSPACE_INSTALL_DIR]/log/checker.log
-* /var/log/tomcatX/catalina.out 
+* /var/log/tomcat8/* 
+* /var/log/apache2/*
 
 ## Tomcat Web Container
 
