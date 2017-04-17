@@ -58,7 +58,6 @@ Mediante [logrotate](https://linux.die.net/man/8/logrotate) se pueden realizar r
 En /etc/logrotate.conf se encuentra la configuración general del programa y en /etc/logrotate.d/* están las configuraciones de revisión y rotación para cada aplicación monitoreada.
 
 Ver por ejemplo : [TODO: LINK A archivos de logrotate de RIUNER ]
-```
 
 #### Archivos de log
 
