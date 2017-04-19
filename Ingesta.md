@@ -1,6 +1,10 @@
 * [Proceso de carga (submission)](https://github.com/uner-digital/DSpace/wiki/Ingesta#submission)
 * [Formularios de carga de metadatos (input-forms.xml)](https://github.com/uner-digital/DSpace/wiki/Ingesta#input-formsxml)
-* [Flujos de trabajo (workflow)](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflow)
+* [Workflows en Uner](https://github.com/uner-digital/DSpace/wiki/Ingesta/workflows-en-uner)
+  * [Workflow autoarchivo](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-autoarchivo)
+  * [Workflow Dependiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-dependiente)
+  * [Workflow Comunidad Independiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-comunidad-independiente)
+* [Configuración de Workflows](https://github.com/uner-digital/DSpace/wiki/Ingesta/configuraci%C3%B3n-de-workflows)
 * [Importación / exportación de metadatos](https://github.com/uner-digital/DSpace/wiki/Ingesta#importaci%C3%B3n--exportaci%C3%B3n-de-metadatos)
 
 El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Person) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
@@ -152,7 +156,43 @@ Para más información, ir a la página de [Submission User Interface](https://w
 
 ------
 
-### Workflow
+## Workflows en Uner
+
+* Submission
+  * Proceso que permite enviar un nuevo item al repositorio a través de un formulario de envío. El formulario consta consta de un conjunto de páginas que permiten describir los metadatos de un ítem. 
+* Workflow
+  * Proceso que permite la revisión de los ítems enviados mediante el Submission. 
+  * Determina cuándo un envío está apto o no para su archivo en el repositorio. 
+  * Define un conjunto de pasos o steps a seguir. 
+  * Cuando todos los pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
+
+En RIUNER se crearon 3 workflows específicos
+* Autoarchivo
+* Comunidad Dependiente (default)
+* Comunidad Independiente
+
+### Workflow autoarchivo 
+
+Un usuario registrado (pero sin ningún tipo de permiso) envía un item al repositorio, y luego es revisado por un UNER-ADMIN.
+
+* La única colección en la que puede realizar envíos es en la llamada "Autoarchivo"
+
+![1](https://cloud.githubusercontent.com/assets/11927172/24769355/9547c582-1adc-11e7-997f-634bb4ca01df.png)
+
+### Workflow Dependiente
+
+Es el workflow por defecto, y presenta un flujo de trabajo mediado, primero, por un ADMIN de FACULTAD y, luego, por un UNER-ADMIN, centralizando la decisión de publicar un ítem en manos de un UNER-ADMIN.
+
+![2](https://cloud.githubusercontent.com/assets/11927172/24769589/685a594e-1add-11e7-9264-6590b8fc5996.png)
+
+### Workflow Comunidad Independiente
+
+Este circuito permite la publicación directa a los ADMIN de FACULTAD, sin la necesidad de una revisión central por parte de un UNER-ADMIN.
+Hasta ahora ningun ADMIN de FACULTAD tiene configurado este workflow.
+
+![3](https://cloud.githubusercontent.com/assets/11927172/24769588/685755dc-1add-11e7-948e-558da70876d9.png)
+
+### Configuración de Workflows
 
 Para gestionar la carga de items en un repositorio, DSpace ofrece un mecanismo de revisión para determinar cuándo un envío de una publicación está apto o no para su archivo en el repositorio. Este mecanimos recibe el nombre de "Workflow" y básicamente define un conjunto de pasos a seguir. Cuando estos pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
 
