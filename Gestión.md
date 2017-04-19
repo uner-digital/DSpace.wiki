@@ -2,11 +2,6 @@
   * [Usuarios](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#usuario)
   * [Grupos](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#grupos)
   * [Permisos](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#permisos)
-* [Workflows](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflows)
-  * [Workflow autoarchivo](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-autoarchivo)
-  * [Workflow Dependiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-dependiente)
-  * [Workflow Comunidad Independiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-comunidad-independiente)
-  * [Configuración](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#configuraci%C3%B3n)
 * [Backend de administración](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#backend-administraci%C3%B3n---administrador)
   * [Menu administrativo ](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#menu-administrativo)
   * [Panel de control](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#panel-de-control)
@@ -87,72 +82,6 @@ Los objetos se referencian desde los permisos mediante las siguientes constantes
 | GROUP | 6 |
 | EPERSON | 7 |
 
-## Workflows
-
-* Submission
-  * Proceso que permite enviar un nuevo item al repositorio a través de un formulario de envío. El formulario consta consta de un conjunto de páginas que permiten describir los metadatos de un ítem. 
-* Workflow
-  * Proceso que permite la revisión de los ítems enviados mediante el Submission. 
-  * Determina cuándo un envío está apto o no para su archivo en el repositorio. 
-  * Define un conjunto de pasos o steps a seguir. 
-  * Cuando todos los pasos son ejecutados sin interrupción hasta el final, entonces el envío es archivado en el repositorio.
-
-En RIUNER se crearon 3 workflows específicos
-* Autoarchivo
-* Comunidad Dependiente (default)
-* Comunidad Independiente
-
-### Workflow autoarchivo 
-
-Un usuario registrado (pero sin ningún tipo de permiso) envía un item al repositorio, y luego es revisado por un UNER-ADMIN.
-
-* La única colección en la que puede realizar envíos es en la llamada "Autoarchivo"
-
-![1](https://cloud.githubusercontent.com/assets/11927172/24769355/9547c582-1adc-11e7-997f-634bb4ca01df.png)
-
-### Workflow Dependiente
-
-Es el workflow por defecto, y presenta un flujo de trabajo mediado, primero, por un ADMIN de FACULTAD y, luego, por un UNER-ADMIN, centralizando la decisión de publicar un ítem en manos de un UNER-ADMIN.
-
-![2](https://cloud.githubusercontent.com/assets/11927172/24769589/685a594e-1add-11e7-9264-6590b8fc5996.png)
-
-### Workflow Comunidad Independiente
-
-Este circuito permite la publicación directa a los ADMIN de FACULTAD, sin la necesidad de una revisión central por parte de un UNER-ADMIN.
-Hasta ahora ningun ADMIN de FACULTAD tiene configurado este workflow.
-
-![3](https://cloud.githubusercontent.com/assets/11927172/24769588/685755dc-1add-11e7-948e-558da70876d9.png)
-
-### Configuración
-
-Estos workflows fueron creados mediante el módulo Configurable (XML)Workflow en DSpace.
-En el archivo workflow.xml se encuentra documentación sobre los workflows creados.
-
-```xml
-<workflow-map>
-    <!-- Comunidad Dependiente  -->
-    <name-map collection="default" workflow="comm_workflow_dependiente"/>
-    <!-- Comunidad Independiente -->
-    <name-map collection="123456789/XY" workflow="comm_workflow_independiente"/>
-    <!-- Comunidad Autoarchivo -->
-    <name-map collection="123456789/XZ" workflow="autoarchive"/>
-</workflow-map>
-```
-
-### Ejemplo 
-
-> Configurar para la comunidad de Facultad de Cs. Económicas (123456789/7) un workflow del tipo ‘comunidad independiente’ y actualizar el mapeo de autoarchivo a una nueva colección 123456789/222…
-
-Para esto, agregar los siguiente <name-map> en el archivo workflow.xml:
-```xml
-<workflow-map>
-    <!-- … … … -->
-    <!-- Facultad Cs. Económicas Comunidad Independiente -->
-    <name-map collection="123456789/7" workflow="comm_workflow_independiente"/>
-    <!-- Nueva Comunidad de Autoarchivo -->
-    <name-map collection="123456789/222" workflow="autoarchive"/>
-</workflow-map>
-```
 
 ## Backend administración - Administrador
 
