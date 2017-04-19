@@ -1,10 +1,10 @@
 * [Proceso de carga (submission)](https://github.com/uner-digital/DSpace/wiki/Ingesta#submission)
 * [Formularios de carga de metadatos (input-forms.xml)](https://github.com/uner-digital/DSpace/wiki/Ingesta#input-formsxml)
-* [Workflows en Uner](https://github.com/uner-digital/DSpace/wiki/Ingesta/workflows-en-uner)
+* [Workflows en Uner](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflows-en-uner)
   * [Workflow autoarchivo](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-autoarchivo)
   * [Workflow Dependiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-dependiente)
   * [Workflow Comunidad Independiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-comunidad-independiente)
-* [Configuración de Workflows](https://github.com/uner-digital/DSpace/wiki/Ingesta/configuraci%C3%B3n-de-workflows)
+* [Configuración de Workflows](https://github.com/uner-digital/DSpace/wiki/Ingesta#configuraci%C3%B3n-de-workflows)
 * [Importación / exportación de metadatos](https://github.com/uner-digital/DSpace/wiki/Ingesta#importaci%C3%B3n--exportaci%C3%B3n-de-metadatos)
 
 El _Submission_ y el _Workflow_ son los mecanismos más importantes que provee para permitir el ingreso de bitstreams al repositorio de parte de los usuarios (E-Person) vinculados al repositorio, a través de una interfaz web, amigable y guiada.
