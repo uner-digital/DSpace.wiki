@@ -1,9 +1,9 @@
 * [Proceso de carga (submission)](https://github.com/uner-digital/DSpace/wiki/Ingesta#submission)
 * [Formularios de carga de metadatos (input-forms.xml)](https://github.com/uner-digital/DSpace/wiki/Ingesta#input-formsxml)
 * [Workflows en Uner](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflows-en-uner)
-  * [Workflow autoarchivo](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-autoarchivo)
-  * [Workflow Dependiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-dependiente)
-  * [Workflow Comunidad Independiente](https://github.com/uner-digital/DSpace/wiki/Gesti%C3%B3n#workflow-comunidad-independiente)
+  * [Workflow autoarchivo](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflow-autoarchivo)
+  * [Workflow Dependiente](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflow-dependiente)
+  * [Workflow Comunidad Independiente](https://github.com/uner-digital/DSpace/wiki/Ingesta#workflow-comunidad-independiente)
 * [Configuración de Workflows](https://github.com/uner-digital/DSpace/wiki/Ingesta#configuraci%C3%B3n-de-workflows)
 * [Importación / exportación de metadatos](https://github.com/uner-digital/DSpace/wiki/Ingesta#importaci%C3%B3n--exportaci%C3%B3n-de-metadatos)
 
