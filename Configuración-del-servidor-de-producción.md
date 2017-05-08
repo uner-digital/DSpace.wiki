@@ -43,6 +43,7 @@ service postgresql restart
 ```
 
 ### Servidor de aplicación
+#### 1. Dependencias
 ```bash
 apt-get update && apt-get upgrade
 
@@ -62,7 +63,7 @@ mkdir /var/dspace
 useradd --home-dir /var/dspace --shell /bin/bash dspace
 chown dspace.dspace /var/dspace/ -R
 
-#### DEPENDENCIAS DE MIRAGE2
+# DEPENDENCIAS DE MIRAGE2
 
 #permiso temporal de sudoer para dspace, necesario para instalar dependencias de Mirage2
 echo "dspace ALL= NOPASSWD:ALL" > /etc/sudoers.d/rvm
@@ -84,7 +85,7 @@ su --login dspace
 #eliminamos los permisos de sudo para el user dspace porque ya no son necesarios
 rm  /etc/sudoers.d/rvm
 ```
-### Configuración de tomcat
+#### 2. Configuración de tomcat
 ```bash
 service tomcat8 stop
 CATALINA_HOME=/var/lib/tomcat8
@@ -103,7 +104,7 @@ service tomcat8 start
 #habilita al user dspace para controlar la ejecución del tomcat
 echo "dspace ALL= NOPASSWD:/etc/init.d/tomcat8 *" > /etc/sudoers.d/dspace
 ```
-### Instalación DSpace
+#### 3. Instalación DSpace
 ```bash
 su dspace
 > # Ajusta configuración
@@ -123,7 +124,7 @@ ln -s /var/dspace/install/webapps/xmlui /var/lib/tomcat8/webapps/ROOT
 ln -s /var/dspace/install/webapps/solr /var/lib/tomcat8/webapps/solr
 ln -s /var/dspace/install/webapps/oai /var/lib/tomcat8/webapps/oai
 ```
-### Proxy reverso
+#### 4. Proxy reverso
 ```bash
 #Apache como proxy reverso
 # agrego vhost en base a https://github.com/uner-digital/DSpace/blob/master/dspace/config/vhost.conf
@@ -132,7 +133,7 @@ a2enmod rewrite proxy proxy_ajp
 a2ensite dspace.conf 
 service apache2 restart
 ```
-### Otras configuraciones
+#### 5. Otras configuraciones
 ```bash
 #Ajustar configuración de logrotate de acuerdo a https://github.com/uner-digital/DSpace/blob/master/dspace/config/logrotate.conf
 nano /etc/logrotate.d/tomcat8 
@@ -141,7 +142,7 @@ nano /etc/logrotate.d/dspace
 #testear archivos de configuración
 logrotate -f /etc/logrotate.conf 
 
-TODO instalar fail2ban
+#TODO instalar y configurar fail2ban
 ```
 ## Cronjobs
 
