@@ -57,9 +57,6 @@ apt-get install -y unattended-upgrades apt-listchanges
 echo "APT::Periodic::Update-Package-Lists \"1\";"  >> /etc/apt/apt.conf.d/20auto-upgrades2
 echo "APT::Periodic::Unattended-Upgrade \"1\";"  >> /etc/apt/apt.conf.d/20auto-upgrades2
 
-#test db connection
-psql --host=200.61.248.18 --username=dspace --password
-
 #crea HOME del usuario
 mkdir /var/dspace
 useradd --home-dir /var/dspace --shell /bin/bash dspace
@@ -86,7 +83,9 @@ su --login dspace
 > echo '[[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*' >> ~/.bashrc
 #eliminamos los permisos de sudo para el user dspace porque ya no son necesarios
 rm  /etc/sudoers.d/rvm
-
+```
+### Configuración de tomcat
+```bash
 service tomcat8 stop
 CATALINA_HOME=/var/lib/tomcat8
 rm -fr $CATALINA_HOME/webapps/ROOT $CATALINA_HOME/webapps/manager $CATALINA_HOME/webapps/examples $CATALINA_HOME/webapps/docs
@@ -103,10 +102,17 @@ service tomcat8 start
 
 #habilita al user dspace para controlar la ejecución del tomcat
 echo "dspace ALL= NOPASSWD:/etc/init.d/tomcat8 *" > /etc/sudoers.d/dspace
-
-
+```
+### Instalación DSpace
+```bash
 su dspace
+> # Ajusta configuración
+> edit /var/dspace/source/dspace/config/local.cfg
+> #test db connection
+> psql --host=$DB_HOST --username=dspace --password
+> #Compila 
 > mvn -Dmirage2.on=true -Dmirage2.deps.included=false -P \!dspace-jspui,\!dspace-rdf,\!dspace-sword,\!dspace-swordv2  package 
+> #Instala
 > cd dspace/target/dspace-installer
 > ant fresh_install
 > #inicializa los índices solr de oai y search
@@ -116,14 +122,18 @@ su dspace
 ln -s /var/dspace/install/webapps/xmlui /var/lib/tomcat8/webapps/ROOT
 ln -s /var/dspace/install/webapps/solr /var/lib/tomcat8/webapps/solr
 ln -s /var/dspace/install/webapps/oai /var/lib/tomcat8/webapps/oai
-
+```
+### Proxy reverso
+```bash
 #Apache como proxy reverso
 # agrego vhost en base a https://github.com/uner-digital/DSpace/blob/master/dspace/config/vhost.conf
 nano /etc/apache2/sites-available/dspace.conf
 a2enmod rewrite proxy proxy_ajp
 a2ensite dspace.conf 
 service apache2 restart
-
+```
+### Otras configuraciones
+```bash
 #Ajustar configuración de logrotate de acuerdo a https://github.com/uner-digital/DSpace/blob/master/dspace/config/logrotate.conf
 nano /etc/logrotate.d/tomcat8 
 nano /etc/logrotate.d/dspace 
