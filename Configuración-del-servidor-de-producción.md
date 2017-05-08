@@ -16,7 +16,123 @@
 * [Actualizar aplicación](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#actualizar-aplicaci%C3%B3n)
 * [Revisión de logs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#revisi%C3%B3n-de-logs)
 
+## Instalación rápida
 
+### Servidor de base de datos
+```bash
+apt-get update && apt-get upgrade
+
+#habilitar actualizaciones automáticas
+apt-get install -y unattended-upgrades apt-listchanges 
+echo "APT::Periodic::Update-Package-Lists \"1\";"  >> /etc/apt/apt.conf.d/20auto-upgrades2
+echo "APT::Periodic::Unattended-Upgrade \"1\";"  >> /etc/apt/apt.conf.d/20auto-upgrades2
+
+#instalar y configurar BD
+apt-get install --no-install-recommends postgresql postgresql-contrib 
+su postgres
+> createuser --createdb --no-superuser --no-createrole --no-createdb --pwprompt dspace
+> dropdb --if-exists dspace
+> createdb --encoding=UNICODE --owner=dspace dspace
+> psql --dbname=dspace --command="CREATE EXTENSION pgcrypto;"
+#test db connection
+psql --host=localhost --username=dspace --password
+
+echo "host    dspace          dspace          200.61.248.18/24        md5" >> /etc/postgresql/9.4/main/pg_hba.conf
+echo "listen_addresses = '*'" >> /etc/postgresql/9.4/main/postgresql.conf
+service postgresql restart
+```
+
+### Servidor de aplicación
+```bash
+apt-get update && apt-get upgrade
+
+#dependencias
+apt-get install --no-install-recommends -t jessie-backports openjdk-8-jre-headless ca-certificates-java
+apt-get install --no-install-recommends maven ant-contrib tomcat8 postgresql-client apache2 git ghostscript imagemagick
+apt-get install --no-install-recommends sudo mlocate less nano curl build-essential apt-utils 
+apt-get autoremove -y && apt-get clean
+
+#actualizaciones automáticas
+apt-get install -y unattended-upgrades apt-listchanges 
+echo "APT::Periodic::Update-Package-Lists \"1\";"  >> /etc/apt/apt.conf.d/20auto-upgrades2
+echo "APT::Periodic::Unattended-Upgrade \"1\";"  >> /etc/apt/apt.conf.d/20auto-upgrades2
+
+#test db connection
+psql --host=200.61.248.18 --username=dspace --password
+
+#crea HOME del usuario
+mkdir /var/dspace
+useradd --home-dir /var/dspace --shell /bin/bash dspace
+chown dspace.dspace /var/dspace/ -R
+
+#### DEPENDENCIAS DE MIRAGE2
+
+#permiso temporal de sudoer para dspace, necesario para instalar dependencias de Mirage2
+echo "dspace ALL= NOPASSWD:ALL" > /etc/sudoers.d/rvm
+su --login dspace
+> curl -sSL https://get.rvm.io | bash -s stable --auto-dotfiles
+> #Si tira error de claves pgp usar
+> #gpg --keyserver hkp://keys.gnupg.net:80 --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+> curl -sSL https://get.rvm.io | bash -s stable --auto-dotfiles
+> rvm install ruby --default
+> source ~/.rvm/scripts/rvm 
+> rvm install ruby --default
+> gem install sass -v 3.3.14 && gem install compass -v 1.0.1
+> wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.33.2/install.sh | bash 
+> source ~/.bashrc && nvm install --lts
+> npm install -g grunt
+> npm install -g grunt-cli
+> echo 'export PATH="\$PATH:\$HOME/.rvm/bin"' >> ~/.bash_profile
+> echo '[[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*' >> ~/.bashrc
+#eliminamos los permisos de sudo para el user dspace porque ya no son necesarios
+rm  /etc/sudoers.d/rvm
+
+service tomcat8 stop
+CATALINA_HOME=/var/lib/tomcat8
+rm -fr $CATALINA_HOME/webapps/ROOT $CATALINA_HOME/webapps/manager $CATALINA_HOME/webapps/examples $CATALINA_HOME/webapps/docs
+# cambiar user y group por dspace
+nano /etc/tomcat8/server.xml 
+# cambiar Xmx y agregar Xms
+nano /etc/default/tomcat8 
+#buscar archivos del user tomcat8 y pasarlo a dspace
+find / -user tomcat8 -exec chown dspace {} \;
+#buscar archivos del grupo tomcat8 y pasarlo a dspace
+find / -group tomcat8 -exec chown dspace {} \;
+service tomcat8 start
+#revisar /var/log/tomcat8/catalina.out por errores
+
+#habilita al user dspace para controlar la ejecución del tomcat
+echo "dspace ALL= NOPASSWD:/etc/init.d/tomcat8 *" > /etc/sudoers.d/dspace
+
+
+su dspace
+> mvn -Dmirage2.on=true -Dmirage2.deps.included=false -P \!dspace-jspui,\!dspace-rdf,\!dspace-sword,\!dspace-swordv2  package 
+> cd dspace/target/dspace-installer
+> ant fresh_install
+> #inicializa los índices solr de oai y search
+> /var/dspace/install/bin/dspace oai import
+> dspace index-discovery
+
+ln -s /var/dspace/install/webapps/xmlui /var/lib/tomcat8/webapps/ROOT
+ln -s /var/dspace/install/webapps/solr /var/lib/tomcat8/webapps/solr
+ln -s /var/dspace/install/webapps/oai /var/lib/tomcat8/webapps/oai
+
+#Apache como proxy reverso
+# agrego vhost en base a https://github.com/uner-digital/DSpace/blob/master/dspace/config/vhost.conf
+nano /etc/apache2/sites-available/dspace.conf
+a2enmod rewrite proxy proxy_ajp
+a2ensite dspace.conf 
+service apache2 restart
+
+#Ajustar configuración de logrotate de acuerdo a https://github.com/uner-digital/DSpace/blob/master/dspace/config/logrotate.conf
+nano /etc/logrotate.d/tomcat8 
+nano /etc/logrotate.d/dspace 
+
+#testear archivos de configuración
+logrotate -f /etc/logrotate.conf 
+
+TODO instalar fail2ban
+```
 ## Cronjobs
 
 Dentro de las tareas de línea de comandos, existen un conjunto de ellas que necesitan ejecutarse frecuentemente a través del uso de [cronjobs](https://en.wikipedia.org/wiki/Cron#Overview). En sistemas basados en Debian, existen [configuraciones de cronjobs](https://debian-administration.org/article/56/Command_scheduling_with_cron) a distintos niveles, pero en particular, nuestras configuraciones de cronjobs las tendremos *centralizadas* en archivos bajo el directorio `/etc/cron.d/`.
