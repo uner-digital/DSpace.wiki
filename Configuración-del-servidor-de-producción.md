@@ -1,3 +1,4 @@
+* [Instalación Rápida](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#instalaci%C3%B3n-r%C3%A1pida)
 * [Cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#cronjobs)
   * [Archivos de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-cronjobs)
   * [Validar sintaxis de cronjobs](https://github.com/uner-digital/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#validar-sintaxis-de-cronjobs)
