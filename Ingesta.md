@@ -357,4 +357,4 @@ Ejemplo:
 
 `Caballos||Perros||Gatos`
 
-Mas info en [Dspace - Batch Metadata Editing](https://wiki.duraspace.org/display/DSDOC5x/Batch+Metadata+Editing)
+Mas info en [Dspace - Batch Metadata Editing](https://wiki.duraspace.org/display/DSDOC6x/Batch+Metadata+Editing)
